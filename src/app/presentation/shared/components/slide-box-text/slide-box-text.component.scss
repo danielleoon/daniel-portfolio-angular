@@ -1,0 +1,102 @@
+:host {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+// Reserva el espacio exacto del texto: las cajas y el texto animado se
+// posicionan encima sin afectar el layout.
+.sizer {
+  display: block;
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+
+.box {
+  position: absolute;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.box--visible {
+  inset: 2px;
+  background-color: var(--box-color, #2e2e2e);
+}
+
+.box--cover {
+  inset: 0;
+  background-color: var(--cover-color, #f9f9f9);
+}
+
+:host(.is-underlined) .sizer,
+:host(.is-underlined) .slide {
+  text-decoration: underline;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide {
+  display: block;
+  transform: translateY(100%);
+  white-space: pre-wrap;
+}
+
+:host(.is-playing) {
+  .box--visible {
+    animation: slide-box-grow var(--box-visible) forwards,
+      slide-box-fade var(--box-fade) forwards;
+  }
+
+  .box--cover {
+    animation: slide-box-grow var(--box-cover) forwards,
+      slide-box-fade var(--box-fade) forwards;
+  }
+
+  .slide {
+    animation: slide-box-text var(--text-slide) forwards;
+  }
+}
+
+@keyframes slide-box-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slide-box-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-box-text {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    display: none;
+  }
+
+  .slide {
+    transform: none;
+  }
+}

@@ -1,0 +1,54 @@
+<footer
+  class="footer"
+  [style.height.px]="height()"
+  [appRevealOnScroll]="0.1"
+  #reveal="reveal"
+>
+  <span class="spacer spacer--2"></span>
+
+  <div class="headline" [style.height.px]="circleSize()">
+    <app-slide-up
+      class="circle"
+      [play]="reveal.visible()"
+      [delay]="0"
+      [duration]="500"
+      [style.right.px]="circleRight()"
+      [style.width.px]="circleSize()"
+    >
+      <app-tinted-icon
+        [src]="circleSrc"
+        [color]="'#ffffff'"
+        [width]="circleSize()"
+        [height]="circleSize()"
+      />
+    </app-slide-up>
+
+    <app-slide-up class="title" [play]="reveal.visible()" [delay]="0" [duration]="500">
+      <span [style.font-size.px]="titleSize()">{{ i18n.translate('WORK_TOGETHER') }}</span>
+    </app-slide-up>
+  </div>
+
+  <span class="spacer"></span>
+
+  <app-slide-up
+    class="subtitle"
+    [play]="reveal.visible()"
+    [delay]="0"
+    [duration]="500"
+    [heightFactor]="2"
+  >
+    <span>{{ i18n.translate('AVAILABLE_FOR_FREELANCE') }}</span>
+  </app-slide-up>
+
+  <app-bubble-button
+    class="cta"
+    [title]="i18n.translate('SAY_HELLO').toUpperCase()"
+    (tapped)="contactTap.emit()"
+  />
+
+  <span class="spacer spacer--3"></span>
+
+  <app-simple-footer />
+
+  <span class="spacer"></span>
+</footer>

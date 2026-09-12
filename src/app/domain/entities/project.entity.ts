@@ -1,0 +1,44 @@
+/** Un proyecto del portafolio. Puerto del `ProjectItemData` de Flutter. */
+export interface Project {
+  readonly id: string;
+  /** Slug usado en la URL `/project-detail/:routeId`. */
+  readonly routeId: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly category: string;
+  readonly platform: string;
+  readonly portfolioDescription: string;
+  readonly technologyUsed?: string;
+  readonly designer?: string;
+
+  /** Portada mostrada en las listas. */
+  readonly image: string;
+  readonly coverUrl: string;
+  readonly projectAssets: readonly string[];
+
+  /** Color que pinta el bloque bajo la portada al hacer hover. */
+  readonly primaryColor: string;
+  readonly navTitleColor: string;
+  readonly navSelectedTitleColor: string;
+  readonly appLogoColor: string;
+
+  readonly isPublic: boolean;
+  readonly isOnPlayStore: boolean;
+  readonly isLive: boolean;
+  readonly hasBeenReleased: boolean;
+  readonly gitHubUrl?: string;
+  readonly playStoreUrl?: string;
+  readonly appStoreUrl?: string;
+  readonly webUrl?: string;
+}
+
+/** Convierte un título en slug, igual que `ProjectItemData._slugify`. */
+export function slugifyProjectTitle(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/_/g, '-')
+    .replace(/-+/g, '-');
+}

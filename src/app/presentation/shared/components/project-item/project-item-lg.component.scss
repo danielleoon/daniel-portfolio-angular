@@ -1,0 +1,118 @@
+@use '../../../theme' as theme;
+
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  // El `Stack` de Flutter recorta: en reposo la portada queda fuera del marco.
+  overflow: hidden;
+}
+
+.text-block {
+  width: 100%;
+  background-color: rgba(238, 238, 238, 0.35);
+  transition: background-color 300ms theme.$curve-ease;
+}
+
+:host(.is-hovered) .text-block {
+  background-color: theme.$color-primary;
+}
+
+.project-data {
+  display: flex;
+  align-items: flex-start;
+  opacity: 0.5;
+  transition: opacity 300ms theme.$curve-ease;
+}
+
+:host(.is-hovered) .project-data {
+  opacity: 1;
+}
+
+.leading {
+  display: flex;
+  align-items: flex-start;
+  margin-right: 38px;
+}
+
+.indicator {
+  display: block;
+  height: 1px;
+  // 8 px del margen + los 4 px del separador del original.
+  margin-right: 12px;
+  background-color: theme.$color-grey-550;
+  transition: width 400ms theme.$curve-ease;
+}
+
+.number {
+  font-family: theme.$font-visuelt;
+  font-weight: 300;
+  color: theme.$color-grey-550;
+  transition:
+    font-size 300ms theme.$curve-ease,
+    font-weight 300ms theme.$curve-ease;
+}
+
+:host(.is-hovered) .number {
+  font-weight: 400;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 600;
+  color: theme.$color-letter;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  font-family: theme.$font-visuelt;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: theme.$color-grey-700;
+}
+
+.colored-block {
+  position: absolute;
+  display: block;
+  width: 0;
+  transition: width 450ms theme.$curve-fast-out-slow-in;
+}
+
+:host(.is-hovered) .colored-block {
+  width: var(--block-width);
+}
+
+// `setEntry(3, 2, 0.0095)` equivale a una perspectiva de ~105 px y
+// `rotateY(0.075 rad)` a 4.3°. El signo se invierte respecto a Flutter porque
+// las dos plataformas usan convenciones opuestas para la matriz de perspectiva:
+// así el borde derecho es el que se acerca, como en el original.
+//
+// El origen arranca muy a la izquierda, lo que dispara la ampliación en
+// perspectiva y empuja la portada fuera del marco; al hacer hover vuelve a la
+// esquina superior izquierda y la imagen entra en su tamaño real.
+.cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  object-fit: cover;
+  max-width: none;
+  transform: perspective(105px) rotateY(-4.3deg);
+  transform-origin: var(--origin-x) 0;
+  transition: transform-origin 300ms theme.$curve-fast-out-slow-in;
+}
+
+:host(.is-hovered) .cover {
+  transform-origin: 0 0;
+}
+
+.view-btn {
+  position: absolute;
+}

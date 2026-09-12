@@ -1,0 +1,64 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 520px;
+  background-color: theme.$color-letter;
+  overflow: hidden;
+}
+
+.spacer {
+  flex: 1 1 0;
+}
+
+.spacer--2 {
+  flex-grow: 2;
+}
+
+.spacer--3 {
+  flex-grow: 3;
+}
+
+.headline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.circle {
+  position: absolute;
+  top: 0;
+}
+
+.title {
+  position: relative;
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  color: theme.$color-accent;
+  text-align: center;
+}
+
+.subtitle {
+  font-family: theme.$font-visuelt;
+  font-size: 18px;
+  font-weight: 400;
+  color: theme.$color-grey-550;
+  text-align: center;
+}
+
+.cta {
+  margin-top: 40px;
+}
+
+app-simple-footer {
+  padding: 0 20px;
+}

@@ -1,0 +1,67 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+  flex: none;
+}
+
+.works-intro__title {
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  line-height: 2;
+  color: theme.$color-letter;
+}
+
+.works-intro__body {
+  margin-top: 16px;
+}
+
+.works-intro__body p {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 400;
+  line-height: 2;
+  color: theme.$color-secondary;
+}
+
+// Las tarjetas se solapan: cada una avanza solo el 75 % de su propia altura.
+.projects--overlapped {
+  position: relative;
+  width: 100%;
+}
+
+.projects--overlapped app-project-item-lg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.more__label {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: theme.$color-secondary;
+}
+
+.more__link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  line-height: 2;
+  color: theme.$color-letter;
+  transform: translateX(0);
+  transition: transform 300ms theme.$curve-ease;
+}
+
+.more__link:hover {
+  // El original desplaza el enlace un 5 % al pasar el ratón.
+  transform: translateX(5%);
+}

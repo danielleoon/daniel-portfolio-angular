@@ -1,0 +1,50 @@
+name: Deploy Angular to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # El sitio se sirve bajo https://<usuario>.github.io/<repo>/, así que el
+      # base-href tiene que coincidir con el nombre del repositorio.
+      - name: Build
+        run: npm run build -- --configuration production --base-href "/${GITHUB_REPOSITORY#*/}/"
+
+      # GitHub Pages sirve 404.html cuando la ruta no existe como archivo.
+      # Al ser una SPA con rutas propias (/about, /works...), se reutiliza
+      # index.html para que Angular resuelva la ruta en el cliente.
+      - name: Add SPA fallback
+        run: cp dist/portfolio_daniel_leon/browser/index.html dist/portfolio_daniel_leon/browser/404.html
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist/portfolio_daniel_leon/browser
+          publish_branch: gh-pages
+          force_orphan: true

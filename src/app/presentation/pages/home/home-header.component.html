@@ -1,0 +1,108 @@
+<header class="hero" [style.min-height.px]="minHeight()" [style.padding]="padding()">
+  <!-- Las dos franjas blancas en diagonal del fondo (`DiagonalLinesPainter`). -->
+  <div class="diagonals" aria-hidden="true">
+    <span class="diagonal diagonal--first"></span>
+    <span class="diagonal diagonal--second"></span>
+  </div>
+
+  <div class="hero__content" [class.is-compact]="isCompact()">
+    <div class="about" [style.width.px]="textColumnWidth()">
+      <app-slide-box-text
+        class="about__title"
+        [text]="i18n.translate('WELCOME')"
+        [play]="play()"
+        [maxWidth]="textColumnWidth()"
+        [style.font-size.px]="headerFontSize()"
+      />
+
+      <app-slide-box-text
+        class="about__lead"
+        [text]="i18n.translate('INTRODUCTION')"
+        [play]="play()"
+        [maxWidth]="textColumnWidth()"
+        [style.font-size.px]="textFontSize()"
+      />
+
+      <app-slide-box-text
+        class="about__lead"
+        [text]="i18n.translate('DESCRIPTION')"
+        [play]="play()"
+        [maxWidth]="descriptionWidth()"
+        [style.font-size.px]="textFontSize()"
+      />
+
+      <div class="logos" [style.width.px]="logosWidth()">
+        @for (logo of companyLogos(); track logo.src) {
+          <app-slide-up
+            class="logos__item"
+            [play]="play()"
+            [fade]="true"
+            [delay]="logo.delay"
+            [duration]="196"
+          >
+            <img
+              [src]="logo.src"
+              [alt]="logo.alt"
+              [style.width.px]="logoWidth()"
+              [style.padding.px]="logo.padding"
+            />
+          </app-slide-up>
+        }
+      </div>
+
+      <app-slide-up class="about__body" [play]="play()" [heightFactor]="2">
+        <p [style.font-size.px]="bodyFontSize()">{{ i18n.translate('DESCRIPTION2') }}</p>
+      </app-slide-up>
+
+      <app-slide-up class="about__cta" [play]="play()">
+        <app-bubble-button
+          [title]="i18n.translate('SEE_MY_WORKS').toUpperCase()"
+          [targetWidth]="200"
+          [height]="60"
+          [borderRadius]="100"
+          [color]="'#e8e8e8'"
+          [imageColor]="'#2e2e2e'"
+          [titleColor]="'#2e2e2e'"
+          [titleSize]="ctaFontSize()"
+          (tapped)="worksTap.emit()"
+        />
+      </app-slide-up>
+
+      <div class="about__socials">
+        @for (social of socials(); track social.url; let last = $last) {
+          <app-line-through-text
+            [text]="social.name"
+            [play]="play()"
+            [hasSlideBoxAnimation]="true"
+            [hasOffsetAnimation]="true"
+            [underlinedByDefault]="true"
+            [lineColor]="'#2e2e2e'"
+            (tapped)="openSocial(social.url)"
+          />
+          @if (!last) {
+            <span class="slash">/</span>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="portrait">
+      <img
+        [src]="profileSrc"
+        alt="Daniel León"
+        [style.width.px]="isCompact() ? null : viewport.width() * 0.33"
+      />
+    </div>
+  </div>
+
+  @if (!isCompact()) {
+    <button
+      type="button"
+      class="scroll-down"
+      (click)="scrollDownTap.emit()"
+      [attr.aria-label]="i18n.translate('SCROLL_DOWN')"
+    >
+      <app-scroll-down-button />
+    </button>
+  }
+</header>

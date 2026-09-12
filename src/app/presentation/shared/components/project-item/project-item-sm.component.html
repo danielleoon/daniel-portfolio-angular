@@ -1,0 +1,52 @@
+<div class="stack" [style.height.px]="stackHeight()">
+  <span
+    class="colored-block"
+    [style.top.px]="blockTop()"
+    [style.width.px]="blockWidth()"
+    [style.height.px]="blockHeight()"
+    [style.background-color]="project().primaryColor"
+    aria-hidden="true"
+  ></span>
+
+  <img
+    class="cover"
+    [src]="project().image"
+    [alt]="project().title"
+    loading="lazy"
+    [style.width.px]="coverWidth()"
+    [style.height.px]="coverHeight()"
+  />
+</div>
+
+<div class="project-data">
+  <div class="leading" [style.margin-top.px]="leadingTop()">
+    <span
+      class="indicator"
+      [style.width.px]="indicatorWidth()"
+      [style.margin-top.px]="indicatorTop()"
+      aria-hidden="true"
+    ></span>
+    <span class="number" [style.font-size.px]="numberSize()">{{ projectNumber() }}</span>
+  </div>
+
+  <div class="titles">
+    <h3 class="title">{{ project().title.toLowerCase() }}</h3>
+    <p class="subtitle">{{ project().category }}</p>
+  </div>
+</div>
+
+<div class="actions">
+  <app-bubble-button
+    [title]="i18n.translate('VIEW_PROJECT').toUpperCase()"
+    [titleColor]="'#2e2e2e'"
+    [titleSize]="14"
+    [hovering]="hovered()"
+    [startWidth]="buttonStartWidth"
+    [height]="buttonStartWidth"
+    [targetWidth]="buttonTargetWidth"
+    [borderRadius]="100"
+    [color]="'#e8e8e8'"
+    [imageColor]="'#2e2e2e'"
+    (tapped)="opened.emit()"
+  />
+</div>

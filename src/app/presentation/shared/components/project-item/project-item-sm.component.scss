@@ -1,0 +1,86 @@
+@use '../../../theme' as theme;
+
+:host {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.colored-block {
+  position: absolute;
+  left: 0;
+  display: block;
+}
+
+// Mismo giro en 3D que la tarjeta grande, con el ángulo del original (0.085 rad).
+.cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  object-fit: cover;
+  max-width: none;
+  transform: perspective(105px) rotateY(-4.9deg);
+  transform-origin: 0 0;
+}
+
+.project-data {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.leading {
+  display: flex;
+  align-items: flex-start;
+  margin-right: 38px;
+}
+
+.indicator {
+  display: block;
+  height: 1px;
+  margin-right: 12px;
+  background-color: theme.$color-grey-550;
+  transition: width 350ms theme.$curve-ease;
+}
+
+.number {
+  font-family: theme.$font-visuelt;
+  font-weight: 300;
+  color: theme.$color-grey-550;
+  transition: font-size 350ms theme.$curve-ease;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 26px;
+  font-weight: 600;
+  color: theme.$color-letter;
+}
+
+.subtitle {
+  margin: 16px 0 0;
+  font-family: theme.$font-visuelt;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: theme.$color-grey-700;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-right: 30px;
+}

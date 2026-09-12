@@ -1,0 +1,46 @@
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  background-color: var(--slider-color, #2e2e2e);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 90;
+}
+
+// Modo "unveil": el panel cubre la pantalla y se retira hacia la derecha.
+:host(:not(.is-forward)) {
+  transform-origin: right center;
+  transform: scaleX(1);
+}
+
+:host(.is-forward.is-playing) {
+  animation: slider-forward var(--slider-duration, 1250ms) var(--slider-easing)
+    forwards;
+}
+
+:host(:not(.is-forward).is-playing) {
+  animation: slider-backward var(--slider-duration, 1250ms) var(--slider-easing)
+    forwards;
+}
+
+@keyframes slider-forward {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slider-backward {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

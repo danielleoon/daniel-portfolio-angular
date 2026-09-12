@@ -1,0 +1,51 @@
+@use '../../theme' as theme;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  font-family: theme.$font-visuelt;
+  font-size: 14px;
+  font-weight: 300;
+  color: theme.$color-accent;
+}
+
+.credits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.design-link {
+  color: theme.$color-accent;
+}
+
+.built-with {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.heart {
+  width: 14px;
+  height: 14px;
+  fill: theme.$color-error-red;
+}
+
+// En móvil el original apila el copyright y el crédito de diseño.
+@include theme.mobile-or-tablet {
+  :host {
+    gap: 12px;
+  }
+
+  .credits {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

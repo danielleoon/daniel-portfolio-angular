@@ -1,0 +1,52 @@
+:host {
+  display: inline-block;
+  width: var(--pill-target);
+  height: var(--pill-height);
+}
+
+.bubble {
+  position: relative;
+  display: block;
+  width: var(--pill-target);
+  height: var(--pill-height);
+  transform: translateX(0);
+  transition: transform var(--pill-duration, 300ms) var(--pill-easing);
+}
+
+:host(.is-hovered) .bubble {
+  transform: translateX(var(--pill-shift, 10%));
+}
+
+.pill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pill-start);
+  height: var(--pill-height);
+  background-color: var(--pill-color);
+  border-radius: var(--pill-radius);
+  transition: width var(--pill-duration, 300ms) var(--pill-easing);
+}
+
+:host(.is-hovered) .pill {
+  width: var(--pill-target);
+}
+
+.label {
+  position: absolute;
+  top: var(--label-top);
+  left: 0;
+  width: var(--pill-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.title {
+  white-space: nowrap;
+  font-family: 'VisueltPro', sans-serif;
+  font-size: var(--label-size, 16px);
+  font-weight: 500;
+  color: var(--label-color, #ffffff);
+}

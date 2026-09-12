@@ -1,0 +1,60 @@
+// Paleta portada de `values/colors.dart`.
+$color-primary: #f9f9f9;
+$color-secondary: #757575;
+$color-accent: #ffffff;
+$color-accent-2: #eeeeee;
+$color-letter: #2e2e2e;
+
+$color-white: #ffffff;
+$color-black: #000000;
+$color-black-100: #303030;
+$color-text-selection: #1c00ff;
+
+$color-grey: #e1e1e1;
+$color-grey-100: #e8e8e8;
+$color-grey-300: #b6b7b9;
+$color-grey-500: #868585;
+$color-grey-550: #8f8e8e;
+$color-grey-600: #757575;
+$color-grey-700: #515151;
+$color-grey-750: #474747;
+$color-grey-800: #3d3d3d;
+
+$color-light-green: #e4ffe1;
+$color-error-red: #ff2019;
+
+// Tipografías
+$font-visuelt: 'VisueltPro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+// Breakpoints (espejo de core/layout/breakpoints.ts)
+$bp-tablet-small: 600px;
+$bp-tablet-normal: 768px;
+$bp-md: 1024px;
+$bp-lg: 1440px;
+$bp-xl: 1920px;
+
+// Curvas de Flutter
+$curve-fast-out-slow-in: cubic-bezier(0.4, 0, 0.2, 1);
+$curve-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+$curve-ease-in: cubic-bezier(0.42, 0, 1, 1);
+$curve-ease-out: cubic-bezier(0, 0, 0.58, 1);
+$curve-fast-linear-to-slow-ease-in: cubic-bezier(0.18, 1, 0.04, 1);
+
+@mixin mobile {
+  @media (max-width: #{$bp-tablet-small}) {
+    @content;
+  }
+}
+
+@mixin mobile-or-tablet {
+  @media (max-width: #{$bp-tablet-normal}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-tablet-normal + 1px}) {
+    @content;
+  }
+}

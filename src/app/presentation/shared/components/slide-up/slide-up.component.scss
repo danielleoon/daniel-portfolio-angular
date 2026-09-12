@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.clip {
+  display: block;
+  overflow: hidden;
+  // Reserva el alto extra del `factor` del original, con el texto arriba.
+  height: var(--slide-box-height, auto);
+}
+
+.slide {
+  display: block;
+  transform: translateY(100%);
+}
+
+:host(.with-fade) .slide {
+  opacity: 0;
+}
+
+:host(.is-playing) .slide {
+  animation: slide-up var(--slide-duration, 280ms) var(--slide-easing)
+    var(--slide-delay, 420ms) forwards;
+}
+
+:host(.with-fade.is-playing) .slide {
+  animation:
+    slide-up var(--slide-duration, 280ms) var(--slide-easing) var(--slide-delay, 420ms)
+      forwards,
+    slide-up-fade var(--slide-duration, 280ms) var(--slide-easing)
+      var(--slide-delay, 420ms) forwards;
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transform: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,43 @@
+:host {
+  display: inline-block;
+}
+
+.target {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  text-align: left;
+  transform: translateX(0);
+  transition: transform var(--line-duration, 300ms) var(--line-easing);
+}
+
+:host(.has-offset) .target:hover,
+:host(.has-offset) .target:focus-visible {
+  transform: translateX(var(--offset-shift, 15%));
+}
+
+:host(.is-underlined) .label {
+  text-decoration: underline;
+}
+
+.line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: var(--line-thickness, 2px);
+  margin-top: calc(var(--line-thickness, 2px) * -1);
+  background-color: var(--line-color, #2e2e2e);
+  transform: scaleX(0);
+  // Al salir, el origen vuelve a la derecha y la línea se "borra" desde la
+  // izquierda, igual que la línea de cobertura del widget original.
+  transform-origin: right center;
+  transition: transform var(--line-duration, 300ms) var(--line-easing);
+  pointer-events: none;
+}
+
+.target:hover .line,
+.target:focus-visible .line {
+  transform: scaleX(1);
+  transform-origin: left center;
+}

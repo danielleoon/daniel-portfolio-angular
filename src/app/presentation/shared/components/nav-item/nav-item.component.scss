@@ -1,0 +1,54 @@
+@use '../../../theme' as theme;
+
+:host {
+  display: inline-block;
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--nav-item-color, #{theme.$color-grey-600});
+}
+
+:host(.is-selected) {
+  color: var(--nav-item-selected-color, #{theme.$color-letter});
+  font-weight: 400;
+}
+
+// Variante del drawer móvil
+:host(.is-mobile) {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 6px 0;
+  text-align: center;
+}
+
+.index {
+  display: block;
+  font-family: theme.$font-visuelt;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 1;
+  color: theme.$color-grey-600;
+  opacity: 0;
+  transition: opacity 200ms theme.$curve-ease;
+}
+
+:host(.is-mobile.is-selected) .index,
+:host(.is-mobile):hover .index {
+  opacity: 1;
+}
+
+.mobile-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 400;
+  color: theme.$color-accent;
+}
+
+:host(.is-mobile:not(.is-selected)) .mobile-title {
+  color: theme.$color-grey-600;
+}

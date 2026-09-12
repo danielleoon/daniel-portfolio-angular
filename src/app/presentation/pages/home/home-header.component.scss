@@ -1,0 +1,159 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  // `AppColors.accentColor2.withOpacity(0.35)`
+  background-color: rgba(238, 238, 238, 0.35);
+  overflow: hidden;
+}
+
+.diagonals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+// Trazos de 150 px a 45°, cruzando el borde superior en x = 85 y x = 735,
+// exactamente donde los dibujaba el `CustomPainter`.
+.diagonal {
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 300vh;
+  margin-left: -75px;
+  background-color: theme.$color-white;
+  transform-origin: top center;
+  transform: rotate(-45deg);
+}
+
+.diagonal--first {
+  left: 85px;
+}
+
+.diagonal--second {
+  left: 735px;
+}
+
+.hero__content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4%;
+}
+
+.hero__content.is-compact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+.about__title,
+.about__lead {
+  // Flutter mide el texto contra `width` completo aunque el contenedor lleve
+  // 16 px de margen; el margen negativo reproduce ese ancho de composición.
+  margin-left: 16px;
+  margin-right: -16px;
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  // Flutter compone VisueltPro con un interlineado de 1.18; el `normal` del
+  // navegador es ~1.27 y desplazaba todo el hero hacia abajo.
+  line-height: 1.18;
+  color: theme.$color-letter;
+}
+
+.about__title {
+  margin-bottom: 16px;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 30px;
+  max-width: 100%;
+}
+
+// Igual que los `Flexible` del `Row` original: se encogen en una sola fila.
+.logos__item {
+  min-width: 0;
+}
+
+.logos__item img {
+  height: auto;
+  object-fit: contain;
+  // El `width` del original es el del logo; el `Padding` va por fuera.
+  box-sizing: content-box;
+}
+
+.about__body {
+  margin: 30px 0 0 16px;
+}
+
+.about__body p {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 400;
+  line-height: 2;
+  color: theme.$color-letter;
+}
+
+.about__cta {
+  margin-top: 30px;
+}
+
+.about__socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  // El original no deja separación entre el botón y las redes.
+  margin: 0 0 0 16px;
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: theme.$color-grey-750;
+}
+
+.slash {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.portrait {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.is-compact .portrait {
+  width: 100%;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.portrait img {
+  height: auto;
+}
+
+.scroll-down {
+  position: absolute;
+  right: 24px;
+  bottom: 40px;
+}
+
+@include theme.mobile {
+  .logos__item img {
+    max-width: 100%;
+  }
+}

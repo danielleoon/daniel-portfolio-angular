@@ -1,0 +1,96 @@
+<app-page-wrapper
+  #wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('HOME')"
+  [hasSideTitle]="false"
+  [hasUnveilAnimation]="hasUnveilAnimation()"
+  (loadingDone)="onEntered()"
+>
+  @if (!hasUnveilAnimation()) {
+    <app-loading-home
+      loadingAnimation
+      (done)="onEntered(); wrapper.finishEntrance()"
+    />
+  }
+
+  <app-home-header
+    [play]="entered()"
+    (worksTap)="goToWorks()"
+    (scrollDownTap)="scrollToWorks()"
+  />
+
+  <div class="spacer" [style.height.px]="spacer(0.1)"></div>
+
+  <section
+    class="works-intro"
+    #worksAnchor
+    [style.margin-left.px]="sideMargin()"
+    [appRevealOnScroll]="0.18"
+    [immediate]="isCompact()"
+    #worksReveal="reveal"
+  >
+    <app-slide-box-text
+      class="works-intro__title"
+      [text]="i18n.translate('CRAFTED_WITH_LOVE')"
+      [play]="worksReveal.visible()"
+      [style.font-size.px]="sectionTitleSize()"
+    />
+    <app-slide-up class="works-intro__body" [play]="worksReveal.visible()">
+      <p [style.font-size.px]="bodyFontSize()">{{ i18n.translate('SELECTION') }}</p>
+    </app-slide-up>
+  </section>
+
+  <div class="spacer" [style.height.px]="spacer(0.1)"></div>
+
+  @if (isCompact()) {
+    <div class="projects projects--stacked">
+      @for (project of projects(); track project.routeId; let i = $index) {
+        <app-project-item-sm
+          [project]="project"
+          [projectNumber]="projectNumber(i)"
+          (opened)="openProject(project)"
+        />
+        <div class="spacer" [style.height.px]="spacer(0.1)"></div>
+      }
+    </div>
+  } @else {
+    <div class="projects projects--overlapped" [style.height.px]="stackHeight()">
+      @for (project of projects(); track project.routeId; let i = $index) {
+        <app-project-item-lg
+          [style.top.px]="subHeight() * i"
+          [style.z-index]="stackZIndex(i)"
+          [project]="project"
+          [projectNumber]="projectNumber(i)"
+          [itemHeight]="itemHeight()"
+          [subHeight]="subHeight()"
+          (opened)="openProject(project)"
+        />
+      }
+    </div>
+  }
+
+  <div class="spacer" [style.height.px]="spacer(0.05)"></div>
+
+  <section class="more" [style.margin-left.px]="sideMargin()">
+    <p class="more__label" [style.font-size.px]="moreLabelSize()">
+      {{ i18n.translate('THERES_MORE').toUpperCase() }}
+    </p>
+    <button type="button" class="more__link" (click)="goToWorks()">
+      <span [style.font-size.px]="linkFontSize()">
+        {{ i18n.translate('VIEW_ALL_PROJECTS').toLowerCase() }}
+      </span>
+      <app-tinted-icon
+        class="more__arrow"
+        [src]="arrowRightSrc"
+        [color]="'#2e2e2e'"
+        [width]="25"
+        [height]="25"
+        [style.margin-top.px]="linkFontSize() / 2"
+      />
+    </button>
+  </section>
+
+  <div class="spacer" [style.height.px]="spacer(0.15)"></div>
+
+  <app-animated-footer (contactTap)="goToContact()" />
+</app-page-wrapper>

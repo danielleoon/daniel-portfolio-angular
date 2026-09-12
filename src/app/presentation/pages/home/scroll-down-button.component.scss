@@ -1,0 +1,26 @@
+@use '../../theme' as theme;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 300ms theme.$curve-ease;
+}
+
+:host(:hover) {
+  // El original desplaza el botón un 10 % de su alto al pasar el ratón.
+  transform: translateY(10%);
+}
+
+// `RotatedBox(quarterTurns: 1)`
+.label {
+  writing-mode: vertical-rl;
+  font-family: theme.$font-visuelt;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  color: theme.$color-secondary;
+}

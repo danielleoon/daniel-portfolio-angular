@@ -1,0 +1,68 @@
+@if (viewport.isMobileOrTablet()) {
+  <div class="bar bar--mobile">
+    <button type="button" class="logo-link" (click)="onNavigate('/home')" aria-label="Inicio">
+      <app-logo [color]="appLogoColor()" />
+    </button>
+    <button type="button" class="menu-btn" (click)="menuTap.emit()" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true" [style.stroke]="appLogoColor()">
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+} @else {
+  <div class="bar bar--desktop">
+    <button type="button" class="logo-link" (click)="onNavigate('/home')" aria-label="Inicio">
+      <app-logo [color]="appLogoColor()" />
+    </button>
+
+    <nav class="nav-items">
+      @for (item of menuItems(); track item.route; let i = $index) {
+        <app-nav-item
+          [title]="item.name"
+          [index]="i + 1"
+          [selected]="item.route === selectedRoute()"
+          [play]="play()"
+          [titleColor]="titleColor()"
+          [selectedColor]="selectedTitleColor()"
+          [style.--nav-item-color]="titleColor()"
+          [style.--nav-item-selected-color]="selectedTitleColor()"
+          (tapped)="onNavigate(item.route)"
+        />
+      }
+    </nav>
+
+    <div class="language" [style.color]="appLogoColor()">
+      <select
+        [value]="i18n.language()"
+        (change)="onLanguageChange($event)"
+        [attr.aria-label]="i18n.translate('LANGUAGE_LABEL')"
+      >
+        @for (option of i18n.options; track option.code) {
+          <option [value]="option.code">{{ option.label }}</option>
+        }
+      </select>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" [style.stroke]="appLogoColor()">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </div>
+
+    <app-outline-button
+      class="download"
+      [title]="i18n.translate('DOWNLOAD').toUpperCase()"
+      [width]="150"
+      [height]="36"
+      [buttonColor]="'#ffffff'"
+      [borderColor]="appLogoColor()"
+      [onHoverColor]="appLogoColor()"
+      (pressed)="onDownload()"
+    />
+  </div>
+
+  @if (hasSideTitle()) {
+    <div class="side-title" aria-hidden="true">
+      <app-slide-box-text [text]="selectedRouteTitle().toUpperCase()" [play]="play()" />
+    </div>
+  }
+}

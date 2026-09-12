@@ -1,0 +1,145 @@
+@use '../../theme' as theme;
+
+// Misma línea de tiempo que `LoadingHomePageAnimation` en Flutter.
+$scale-duration: 750ms;
+$line-delay: 750ms;
+$line-duration: 2000ms;
+$reveal-delay: 2750ms;
+$reveal-duration: 750ms;
+$panel-delay: 3500ms;
+$panel-duration: 750ms;
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+:host(.is-finished) {
+  display: none;
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: theme.$color-primary;
+  animation: panel-collapse #{$panel-duration} theme.$curve-ease #{$panel-delay} forwards;
+}
+
+.panel--top {
+  top: 0;
+  transform-origin: top center;
+}
+
+.panel--bottom {
+  bottom: 0;
+  transform-origin: bottom center;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.logo {
+  opacity: 0.5;
+  transform: scale(7.2);
+  animation:
+    logo-zoom #{$scale-duration} theme.$curve-fast-out-slow-in forwards,
+    logo-appear #{$scale-duration} theme.$curve-ease-in forwards,
+    logo-fade #{$reveal-duration} theme.$curve-ease-in #{$reveal-delay} forwards;
+}
+
+.lines {
+  display: flex;
+  align-items: center;
+  width: 100vw;
+}
+
+.line {
+  height: 2px;
+  background-color: theme.$color-letter;
+  transform: scaleX(0);
+}
+
+.line--left {
+  flex: 1;
+  transform-origin: right center;
+  animation: line-grow #{$reveal-duration} theme.$curve-ease #{$reveal-delay} forwards;
+}
+
+.line--right {
+  flex: 1;
+  transform-origin: left center;
+  animation: line-grow #{$reveal-duration} theme.$curve-ease #{$reveal-delay} forwards;
+}
+
+// El ancho lo fija el propio nombre, igual que el `textWidth` medido en Flutter.
+.line--center {
+  display: inline-block;
+  overflow: hidden;
+  transform-origin: left center;
+  animation: line-grow #{$line-duration} theme.$curve-ease #{$line-delay} forwards;
+}
+
+.sizer {
+  display: block;
+  visibility: hidden;
+  white-space: nowrap;
+  font-family: theme.$font-visuelt;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+@keyframes logo-zoom {
+  from {
+    transform: scale(7.2);
+  }
+  to {
+    transform: scale(4);
+  }
+}
+
+@keyframes logo-appear {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes panel-collapse {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}

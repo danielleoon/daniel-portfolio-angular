@@ -1,0 +1,104 @@
+@use 'tokens' as *;
+
+// Pesos declarados en pubspec.yaml: Black = 700 y Bold = 800 (así lo usa el
+// diseño original, se conserva el mapeo tal cual).
+@each $name, $weight, $style in
+  (('Thin', 100, normal), ('ThinItalic', 100, italic), ('ExtraLight', 200, normal),
+   ('ExtraLightItalic', 200, italic), ('Light', 300, normal), ('LightItalic', 300, italic),
+   ('Regular', 400, normal), ('Italic', 400, italic), ('Medium', 500, normal),
+   ('MediumItalic', 500, italic), ('Black', 700, normal), ('BlackItalic', 700, italic),
+   ('Bold', 800, normal), ('BoldItalic', 800, italic))
+{
+  @font-face {
+    font-family: 'VisueltPro';
+    src: url('../../../assets/fonts/visuelt/VisueltPro-#{$name}.ttf') format('truetype');
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}
+
+// Escala tipográfica portada de `AppTheme._textTheme`.
+@mixin display-large {
+  font-family: $font-visuelt;
+  font-size: 96px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin display-medium {
+  font-family: $font-visuelt;
+  font-size: 60px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin display-small {
+  font-family: $font-roboto;
+  font-size: 48px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin headline-medium {
+  font-family: $font-visuelt;
+  font-size: 34px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin headline-small {
+  font-family: $font-roboto;
+  font-size: 24px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin title-large {
+  font-family: $font-visuelt;
+  font-size: 20px;
+  font-weight: 700;
+  color: $color-black;
+}
+
+@mixin title-medium {
+  font-family: $font-visuelt;
+  font-size: 16px;
+  font-weight: 600;
+  color: $color-secondary;
+}
+
+@mixin title-small {
+  font-family: $font-roboto;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-secondary;
+}
+
+@mixin body-large {
+  font-family: $font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: $color-secondary;
+}
+
+@mixin body-medium {
+  font-family: $font-roboto;
+  font-size: 14px;
+  font-weight: 300;
+  color: $color-secondary;
+}
+
+@mixin label-large {
+  font-family: $font-roboto;
+  font-size: 14px;
+  font-weight: 500;
+  color: $color-secondary;
+}
+
+@mixin body-small {
+  font-family: $font-visuelt;
+  font-size: 12px;
+  font-weight: 400;
+  color: $color-white;
+}

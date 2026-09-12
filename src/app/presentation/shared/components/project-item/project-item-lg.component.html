@@ -1,0 +1,55 @@
+<div class="text-block" [style.height.px]="subHeight()" [style.padding-top.px]="subHeight() / 4">
+  <div class="project-data">
+    <div class="leading" [style.margin-top.px]="leadingTop()">
+      <span
+        class="indicator"
+        [style.width.px]="indicatorWidth()"
+        [style.margin-top.px]="indicatorTop()"
+        aria-hidden="true"
+      ></span>
+      <span class="number" [style.font-size.px]="numberSize()">{{ projectNumber() }}</span>
+    </div>
+
+    <div class="titles">
+      <h3 class="title" [style.font-size.px]="titleSize()">{{ project().title.toLowerCase() }}</h3>
+      <p class="subtitle">{{ project().category }}</p>
+    </div>
+  </div>
+</div>
+
+<span
+  class="colored-block"
+  [style.top.px]="coloredBlockTop()"
+  [style.right.px]="rightInset()"
+  [style.height.px]="containerHeight()"
+  [style.--block-width.px]="containerWidth()"
+  [style.background-color]="project().primaryColor"
+  aria-hidden="true"
+></span>
+
+<img
+  class="cover"
+  [src]="project().image"
+  [alt]="project().title"
+  loading="lazy"
+  [style.width.px]="imageWidth()"
+  [style.height.px]="containerHeight()"
+  [style.--origin-x.px]="imageOrigin()"
+/>
+
+<app-bubble-button
+  class="view-btn"
+  [style.top.px]="buttonTop()"
+  [style.right.px]="rightInset()"
+  [title]="i18n.translate('VIEW_PROJECT').toUpperCase()"
+  [titleColor]="'#2e2e2e'"
+  [titleSize]="buttonFontSize()"
+  [hovering]="hovered()"
+  [startWidth]="buttonWidth()"
+  [height]="buttonWidth()"
+  [targetWidth]="buttonTargetWidth()"
+  [borderRadius]="100"
+  [color]="'#e8e8e8'"
+  [imageColor]="'#2e2e2e'"
+  (tapped)="opened.emit()"
+/>

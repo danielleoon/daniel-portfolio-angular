@@ -1,0 +1,44 @@
+:host {
+  display: inline-block;
+}
+
+.outline-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btn-width, 120px);
+  height: var(--btn-height, 44px);
+  background-color: var(--btn-hover, #2e2e2e);
+  border: 1px solid var(--btn-border, #2e2e2e);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--btn-fill, #ffffff);
+  transition: width 200ms var(--btn-easing);
+}
+
+.outline-btn:hover .fill,
+.outline-btn:focus-visible .fill {
+  width: 0;
+}
+
+.label {
+  position: relative;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--btn-hover, #2e2e2e);
+  transition: color 200ms var(--btn-easing);
+}
+
+.outline-btn:hover .label,
+.outline-btn:focus-visible .label {
+  color: var(--btn-fill, #ffffff);
+}
