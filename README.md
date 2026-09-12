@@ -88,6 +88,34 @@ Dos cosas vienen así del portafolio en Flutter y conviene resolverlas:
 
 ## Despliegue
 
+El mismo commit en `main` publica en dos sitios a la vez. Ambos compilan el
+mismo código, pero con parámetros distintos porque se sirven desde rutas
+distintas.
+
+### Vercel (raíz del dominio)
+
+`vercel.json` define el build y cómo se sirve el resultado:
+
+- `buildCommand` apunta a `npm run build:vercel`, que compila en producción y
+  después ejecuta `scripts/resolve-site-url.mjs`.
+- `rewrites` manda cualquier ruta que no sea un archivo a `index.html`, para que
+  el router de Angular resuelva `/about`, `/works`, etc. al entrar directamente
+  o al recargar.
+- `headers` marca como inmutables los bundles y las fuentes (`/media`), que
+  llevan hash en el nombre. El resto queda con el revalidado por defecto de
+  Vercel, así que reemplazar una imagen de `assets/` se ve al instante.
+
+`resolve-site-url.mjs` sustituye `__SITE_URL__` en `index.html` por el dominio
+de producción que Vercel expone en `VERCEL_PROJECT_PRODUCTION_URL`. Se usa el
+dominio de producción incluso en las previews para que la tarjeta de Open Graph
+apunte siempre a la URL canónica. Para reproducirlo en local:
+
+```bash
+SITE_URL=https://tu-dominio/ npm run build:vercel
+```
+
+### GitHub Pages (subruta `/<repo>/`)
+
 `.github/workflows/deploy-gh-pages.yml` compila y publica en la rama `gh-pages`
 en cada push a `main`. El `--base-href` se toma del nombre del repositorio, y se
 copia `index.html` como `404.html` para que las rutas de la SPA funcionen al
