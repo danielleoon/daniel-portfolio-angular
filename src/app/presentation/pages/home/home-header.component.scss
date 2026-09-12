@@ -84,16 +84,18 @@
   max-width: 100%;
 }
 
-// Igual que los `Flexible` del `Row` original: se encogen en una sola fila.
+// Igual que los `Flexible` del `Row` original: la fila se mantiene en una sola
+// línea y los logos se reducen en proporción cuando no cabe el ancho nominal.
 .logos__item {
   min-width: 0;
 }
 
 .logos__item img {
+  // El ancho nominal llega por binding; `max-width` lo reduce si la fila
+  // no da de sí, en vez de recortar el logo.
+  max-width: 100%;
   height: auto;
   object-fit: contain;
-  // El `width` del original es el del logo; el `Padding` va por fuera.
-  box-sizing: content-box;
 }
 
 .about__body {
@@ -152,8 +154,4 @@
   bottom: 40px;
 }
 
-@include theme.mobile {
-  .logos__item img {
-    max-width: 100%;
-  }
-}
+

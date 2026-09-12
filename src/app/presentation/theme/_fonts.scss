@@ -1,0 +1,27 @@
+// Declaraciones de VisueltPro.
+//
+// Este archivo lo importa únicamente `src/styles.scss`. Si se incluyera desde
+// los componentes, Angular repetiría los `@font-face` en cada hoja inline y
+// esas copias resuelven `url()` contra la URL de la página en lugar de la del
+// CSS, con lo que los pesos dejan de cargar y el navegador acaba aplicando
+// negrita sintética.
+//
+// El pubspec del proyecto Flutter declaraba Black = 700 y Bold = 800, pero al
+// medir el sitio publicado el titular del hero cae en Bold (373 px para
+// "Hola, soy Daniel" a 50 px; con Black serían 386 px). Se usa por tanto el
+// mapeo estándar, que además es el que reproduce el original.
+@each $name, $weight, $style in
+  (('Thin', 100, normal), ('ThinItalic', 100, italic), ('ExtraLight', 200, normal),
+   ('ExtraLightItalic', 200, italic), ('Light', 300, normal), ('LightItalic', 300, italic),
+   ('Regular', 400, normal), ('Italic', 400, italic), ('Medium', 500, normal),
+   ('MediumItalic', 500, italic), ('Bold', 700, normal), ('BoldItalic', 700, italic),
+   ('Black', 900, normal), ('BlackItalic', 900, italic))
+{
+  @font-face {
+    font-family: 'VisueltPro';
+    src: url('../../../assets/fonts/visuelt/VisueltPro-#{$name}.ttf') format('truetype');
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+  }
+}

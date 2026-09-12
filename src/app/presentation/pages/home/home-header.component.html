@@ -39,13 +39,9 @@
             [fade]="true"
             [delay]="logo.delay"
             [duration]="196"
+            [style.padding.px]="logo.padding"
           >
-            <img
-              [src]="logo.src"
-              [alt]="logo.alt"
-              [style.width.px]="logoWidth()"
-              [style.padding.px]="logo.padding"
-            />
+            <img [src]="logo.src" [alt]="logo.alt" [style.width.px]="logoWidth()" />
           </app-slide-up>
         }
       </div>
