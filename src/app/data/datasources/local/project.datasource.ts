@@ -50,6 +50,7 @@ function toProject(seed: ProjectSeed, language: LanguageCode): Project {
     designer: seed.designer,
     image: seed.image,
     coverUrl: seed.coverUrl ?? seed.image,
+    hasCover: seed.image !== AssetPath.works,
     projectAssets: seed.projectAssets ?? [],
     primaryColor: seed.primaryColor,
     navTitleColor: seed.navTitleColor ?? DEFAULT_NAV_TITLE,
@@ -69,8 +70,8 @@ function toProject(seed: ProjectSeed, language: LanguageCode): Project {
 const REFAC: ProjectSeed = {
   id: 'refac',
   title: 'Refac',
-  platform: 'Android / iOS / Web',
-  category: { en: 'E-commerce', es: 'Ecommerce' },
+  platform: 'Web',
+  category: { en: 'Marketplace', es: 'Marketplace' },
   designer: 'Daniel León',
   primaryColor: '#2E5086',
   navSelectedTitleColor: '#2E5086',
@@ -83,12 +84,12 @@ const REFAC: ProjectSeed = {
     AssetPath.refac4,
   ],
   portfolioDescription: {
-    en: 'Refac is a platform designed to facilitate the buying and selling of auto parts through real-time auctions. It allows users to bid online for specific parts, offering a secure and competitive market.',
-    es: 'Refac es una plataforma diseñada para facilitar la compra y venta de autopartes a través de subastas en tiempo real. Permite a los usuarios pujar en línea por partes específicas, ofreciendo un mercado seguro y competitivo.',
+    en: 'A marketplace for collision auto parts, built end to end on my own: public site and seller/admin panel in React, Node.js and Express backend, MySQL database. It ships 14 functional modules — catalog, faceted search, cart, authentication, seller panel, order tracking, escrow-style payments released after delivery, refunds and fraud prevention, buyer-seller chat and an admin panel — behind a versioned REST API (/api/v1) with Bearer Token authentication. It runs on DigitalOcean with Nginx, PM2 and Spaces, separate DEV and PROD environments and automated deployments through GitHub Actions. Currently an MVP in development.',
+    es: 'Marketplace de autopartes de colisión, construido de extremo a extremo por mí: sitio público y panel de vendedor y administración en React, backend en Node.js y Express, base de datos MySQL. Incluye 14 módulos funcionales —catálogo, búsqueda con filtros, carrito, autenticación, panel de vendedor, seguimiento de pedidos, pagos en garantía que se liberan tras la entrega, reembolsos y prevención de fraude, chat entre comprador y vendedor y panel de administración— detrás de una API REST versionada (/api/v1) con autenticación por Bearer Token. Corre en DigitalOcean con Nginx, PM2 y Spaces, con entornos DEV y PROD separados y despliegues automáticos por GitHub Actions. Hoy es un MVP en desarrollo.',
   },
   isLive: true,
   webUrl: 'https://refac.mx',
-  technologyUsed: 'Flutter',
+  technologyUsed: 'React · Node.js · Express · MySQL · DigitalOcean',
 };
 
 const BOSCH_INV: ProjectSeed = {
@@ -102,10 +103,10 @@ const BOSCH_INV: ProjectSeed = {
   image: AssetPath.boschInvCover,
   projectAssets: [AssetPath.boschInv2, AssetPath.boschInv1, AssetPath.boschInv3],
   portfolioDescription: {
-    en: 'Bosch Inventory App is designed to enhance productivity by optimizing inventory management in industrial plants.',
-    es: 'La aplicación de inventario de Bosch está diseñada para mejorar la productividad optimizando la gestión de inventarios en plantas industriales.',
+    en: 'Real-time inventory management for the Querétaro and Florence (USA) plants, integrated with SAP. I led and built it, and it cut processing time by 2 days. Plant staff capture on mobile and the data lands straight in the system the business already ran on.',
+    es: 'Gestión de inventario en tiempo real para las plantas de Querétaro y Florence (EE. UU.), integrada con SAP. Lo lideré y construí, y redujo 2 días el tiempo de proceso. El personal captura desde el móvil y el dato entra directo al sistema con el que ya operaba el negocio.',
   },
-  technologyUsed: 'Flutter',
+  technologyUsed: 'Flutter · PHP · SAP',
 };
 
 const BOSCH_SS: ProjectSeed = {
@@ -164,8 +165,8 @@ const LEANCEAF: ProjectSeed = {
   image: AssetPath.leanceafCover,
   projectAssets: [AssetPath.leanceaf1, AssetPath.leanceaf2, AssetPath.leanceaf3],
   portfolioDescription: {
-    en: 'LeanCe AF App is designed for detailed asset inventory in plants, optimizing workflow in foreign trade.',
-    es: 'LeanCe AF App está diseñada para inventarios detallados de activos en plantas, optimizando el flujo de trabajo en comercio exterior.',
+    en: 'Asset inventory inside industrial plants, published on Google Play. Built to keep working with intermittent connectivity, with IoT devices integrated for real-time tracking and data capture on the floor.',
+    es: 'Inventario de activos dentro de plantas industriales, publicada en Google Play. Construida para seguir funcionando con conectividad intermitente, con dispositivos IoT integrados para rastreo y captura de datos en tiempo real en piso.',
   },
   isOnPlayStore: true,
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.leance.af_app',
@@ -209,7 +210,7 @@ const NOUMI: ProjectSeed = {
   image: AssetPath.noumi1,
   projectAssets: [AssetPath.noumi2],
   portfolioDescription:
-    'Aplicacion enfocada en gestion emocional diaria, journaling y tracking personal. La experiencia busca sentirse intima, segura y ligera, con espacios amplios, tipografia amigable y transiciones suaves sin saturacion visual.',
+    'Aplicación de bienestar emocional con seguimiento diario, journaling y métricas personales. Publicada en Google Play y App Store, con web acompañante. El reto fue que se sintiera íntima y segura: espacios amplios, tipografía amigable y transiciones suaves, sin saturación visual.',
   isOnPlayStore: true,
   isLive: true,
   webUrl: 'https://www.noumi.mx/inicio',
@@ -230,7 +231,7 @@ const LULUNET_VENTAS: ProjectSeed = {
   image: AssetPath.lulunetSales1,
   projectAssets: [AssetPath.lulunetSales2],
   portfolioDescription:
-    'Herramienta para vendedores en campo enfocada en cerrar ventas rapido. La prioridad es velocidad operativa, alto contraste, botones grandes, flujo paso a paso y feedback inmediato para trabajar incluso bajo el sol.',
+    'Herramienta de venta en campo publicada en Google Play. Está diseñada para cerrar una venta en la calle y bajo el sol: alto contraste, objetivos táctiles grandes, flujo paso a paso y respuesta inmediata en cada acción.',
   isOnPlayStore: true,
   playStoreUrl:
     'https://play.google.com/store/apps/details?id=mx.lulunet.sales.app&hl=es',
@@ -249,7 +250,7 @@ const LULUNET_CLIENTES: ProjectSeed = {
   image: AssetPath.works,
   projectAssets: [AssetPath.works],
   portfolioDescription:
-    'Portal para clientes residenciales de internet con una experiencia moderna, simple y accesible. La propuesta visual se apoya en una UI limpia con cards de consumo, pagos y plan, usando un lenguaje cercano y amigable.',
+    'Portal de autoservicio para clientes de internet residencial: consumo, pagos y plan contratado en un mismo lugar. El objetivo era reducir las llamadas a soporte, así que la interfaz evita la jerga técnica y resuelve cada consulta en una pantalla.',
   technologyUsed: 'Flutter',
 };
 
@@ -265,7 +266,7 @@ const IENTC_LANDING_PAGE: ProjectSeed = {
   image: AssetPath.works,
   projectAssets: [AssetPath.works],
   portfolioDescription:
-    'Landing corporativa para una empresa de telecomunicaciones empresariales. El enfoque es transmitir confianza, capacidad operativa y soporte, con secciones claras, mensajes directos y una presencia visual B2B fuerte.',
+    'Landing corporativa para telecomunicaciones empresariales. El encargo era transmitir capacidad operativa y respaldo ante clientes B2B, con mensajes directos y una jerarquía que lleva a contacto sin rodeos.',
   technologyUsed: 'Web',
 };
 
@@ -281,24 +282,26 @@ const LULUNET_LANDING_PAGE: ProjectSeed = {
   image: AssetPath.works,
   projectAssets: [AssetPath.works],
   portfolioDescription:
-    'Landing enfocada en internet residencial con una comunicacion mas dinamica y directa. La prioridad es destacar velocidad, precio y facilidad de contratacion mediante beneficios claros y CTAs visibles.',
+    'Landing de internet residencial con una comunicación más directa que la corporativa. Prioriza lo que decide una contratación: velocidad, precio y lo fácil que es empezar.',
   technologyUsed: 'Web',
 };
 
 const ARSE_POLIZAS_JURIDICAS: ProjectSeed = {
   id: 'arse-polizas-juridicas',
-  title: 'Arse Polizas Juridicas',
-  platform: 'Web App',
-  category: 'SaaS legal documental',
+  title: { en: 'Contract Automation System', es: 'Automatización de Contratos' },
+  platform: 'Web + Mobile App',
+  category: { en: 'Legal document SaaS', es: 'SaaS legal documental' },
   primaryColor: '#0F172A',
   navTitleColor: '#0F172A',
   navSelectedTitleColor: '#0F172A',
   appLogoColor: '#0F172A',
   image: AssetPath.works,
-  projectAssets: [AssetPath.works],
-  portfolioDescription:
-    'Sistema documental y legal para contratos y polizas juridicas. La experiencia esta pensada para transmitir orden, seguridad y formalidad mediante tablas limpias, jerarquia clara y cero distracciones.',
-  technologyUsed: 'Web',
+  projectAssets: [],
+  portfolioDescription: {
+    en: 'A full-stack system for a legal insurance firm that automates generating and managing contracts and legal policies, replacing a process that was done document by document. I designed the SQL data architecture and built two interfaces on a shared Node.js backend — a Flutter app for the field and an Angular panel for the office — with infrastructure on DigitalOcean and S3 storage for the documents.',
+    es: 'Sistema full stack para una firma de seguros jurídicos que automatiza la generación y gestión de contratos y pólizas, sustituyendo un proceso que se hacía documento por documento. Diseñé la arquitectura de datos en SQL y construí dos interfaces sobre un mismo backend en Node.js —una app en Flutter para campo y un panel en Angular para oficina—, con infraestructura en DigitalOcean y almacenamiento S3 para los documentos.',
+  },
+  technologyUsed: 'Flutter · Angular · Node.js · SQL · DigitalOcean',
 };
 
 /** Mismo orden que `Data.projects` en el proyecto Flutter. */

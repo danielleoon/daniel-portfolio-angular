@@ -10,7 +10,15 @@
   >
     <!-- Portada a pantalla completa -->
     <header class="cover">
-      <img class="cover__image" [src]="info.project.coverUrl" [alt]="info.project.title" />
+      @if (info.project.hasCover) {
+        <img class="cover__image" [src]="info.project.coverUrl" [alt]="info.project.title" />
+      } @else {
+        <span
+          class="cover__image cover__image--branded"
+          [style.background-color]="info.project.primaryColor"
+          aria-hidden="true"
+        ></span>
+      }
       <span class="cover__scrim" aria-hidden="true"></span>
 
       <div class="cover__plate" [style.bottom.px]="waveHeight + 40">
@@ -133,7 +141,7 @@
           @if (info.project.webUrl) {
             <app-slide-up [play]="about.visible()">
               <app-bubble-button
-                [title]="'Ir a sitio web'"
+                [title]="i18n.translate('VISIT_SITE')"
                 [startWidth]="linkButtonStart()"
                 [height]="linkButtonStart()"
                 [targetWidth]="linkButtonWidth()"

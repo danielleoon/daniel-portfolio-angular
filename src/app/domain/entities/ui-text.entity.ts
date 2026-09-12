@@ -6,23 +6,18 @@
  * al agregar una clave aquí el compilador obliga a traducirla.
  */
 export const UI_TEXT_KEYS = [
-  // Generales / navegación
-  'APP_NAME',
+  // Navegación
   'HOME',
   'ABOUT',
   'WORKS',
   'EXPERIENCE',
   'PRIVACY_POLICY',
   'PROJECT',
-  'SERVICES',
   'CONTACT',
-  'PHONE_NUMBER',
   'DOWNLOAD',
-  'CERTIFICATIONS',
   'LANGUAGE_LABEL',
 
   // Home
-  'VIEW',
   'WELCOME',
   'INTRODUCTION',
   'DESCRIPTION',
@@ -39,19 +34,12 @@ export const UI_TEXT_KEYS = [
   'CONTACT_MSG',
   'YOUR_NAME',
   'NAME_ERROR_MSG',
-  'YOUR_EMAIL',
   'EMAIL_ERROR_MSG',
   'SUBJECT',
   'SUBJECT_ERROR_MSG',
   'MESSAGE',
   'MESSAGE_ERROR_MSG',
   'SEND_MESSAGE',
-  'EMAIL_RESPONSE',
-  'EMAIL_FAILED_RESPONSE',
-  'NAME_HINT_TEXT',
-  'PHONE_HINT_TEXT',
-  'EMAIL_HINT_TEXT',
-  'MESSAGE_HINT_TEXT',
 
   // Footer
   'COPYRIGHT',
@@ -61,7 +49,6 @@ export const UI_TEXT_KEYS = [
   'SAY_HELLO',
 
   // Sobre mí
-  'ABOUT_DEV_CATCH_LINE',
   'ABOUT_DEV_CATCH_LINE_1',
   'ABOUT_DEV_CATCH_LINE_2',
   'ABOUT_DEV_CATCH_LINE_4',
@@ -84,32 +71,21 @@ export const UI_TEXT_KEYS = [
 
   // Trabajos y detalle de proyecto
   'VIEW_PROJECT',
-  'MY_WORKS',
-  'NOTE_WORTHY_PROJECTS',
-  'NOTE_WORTHY_PROJECTS_DESC',
   'ABOUT_PROJECT',
   'PLATFORM',
   'CATEGORY',
   'AUTHOR',
   'DESIGNER',
   'TECHNOLOGY_USED',
-  'LAUNCH_APP',
   'SOURCE_CODE',
+  'VISIT_SITE',
   'NEXT_PROJECT',
 
-  // Redes y varios
-  'CONNECT',
+  // Varios
   'EMAIL',
   'LINKED_IN',
-  'TWITTER',
-  'INSTAGRAM',
-  'TELEGRAM',
   'GITHUB',
   'DEV_NAME',
-  'PUNCH_LINE',
-  'SPECIALITY',
-  'DESIGNED_IN',
-  'BUILT_BY',
 ] as const;
 
 export type TranslationKey = (typeof UI_TEXT_KEYS)[number];

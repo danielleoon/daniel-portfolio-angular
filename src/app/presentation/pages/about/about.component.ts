@@ -63,7 +63,9 @@ export class AboutComponent {
   protected readonly socials = computed(() =>
     this.getSocialLinks.execute(this.i18n.language()),
   );
-  protected readonly technologies = computed(() => this.getTechnologies.execute());
+  protected readonly technologyGroups = computed(() =>
+    this.getTechnologies.execute(this.i18n.language()),
+  );
 
   protected readonly isCompact = computed(() => this.viewport.isMobile());
 

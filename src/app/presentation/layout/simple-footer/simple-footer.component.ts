@@ -16,7 +16,7 @@ import { SocialsComponent } from '../../shared/components/socials/socials.compon
     <app-socials [links]="socials()" [size]="18" [color]="'#ffffff'" />
 
     <div class="credits">
-      <span class="copyright">{{ i18n.translate('COPYRIGHT') }}</span>
+      <span class="copyright">© {{ year }} {{ i18n.translate('COPYRIGHT') }}</span>
     </div>
 
     <p class="built-with">
@@ -32,6 +32,8 @@ import { SocialsComponent } from '../../shared/components/socials/socials.compon
 })
 export class SimpleFooterComponent {
   protected readonly i18n = inject(LanguageStore);
+  /** Se calcula al vuelo: un año fijo delata un sitio abandonado. */
+  protected readonly year = new Date().getFullYear();
   protected readonly viewport = inject(ViewportService);
   private readonly getSocialLinks = inject(GetSocialLinksUseCase);
 

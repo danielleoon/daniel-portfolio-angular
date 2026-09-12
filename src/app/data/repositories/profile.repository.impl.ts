@@ -3,8 +3,10 @@ import {
   Certification,
   Experience,
   LanguageCode,
+  LegalSection,
   NavItem,
   SocialLink,
+  TechnologyGroup,
 } from '../../domain/entities';
 import { ProfileRepository } from '../../domain/repositories';
 import { ProfileDataSource } from '../datasources/local/profile.datasource';
@@ -27,15 +29,15 @@ export class ProfileRepositoryImpl extends ProfileRepository {
     return ProfileDataSource.certifications(language);
   }
 
-  getMobileTechnologies(): readonly string[] {
-    return ProfileDataSource.mobileTechnologies();
-  }
-
-  getOtherTechnologies(): readonly string[] {
-    return ProfileDataSource.otherTechnologies();
+  getTechnologyGroups(language: LanguageCode): readonly TechnologyGroup[] {
+    return ProfileDataSource.technologyGroups(language);
   }
 
   getResume(): { path: string; fileName: string } {
     return ProfileDataSource.resume();
+  }
+
+  getPrivacyPolicy(language: LanguageCode): readonly LegalSection[] {
+    return ProfileDataSource.privacyPolicy(language);
   }
 }

@@ -84,3 +84,20 @@
   margin-top: 16px;
   padding-right: 30px;
 }
+
+.cover--branded {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cover__word {
+  font-family: theme.$font-visuelt;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: theme.$color-white;
+  mix-blend-mode: difference;
+}

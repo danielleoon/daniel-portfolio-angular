@@ -3,69 +3,62 @@ import { LocalizedText, TranslationKey } from '../../../domain/entities';
 const DEV_NAME = 'Daniel León';
 
 /**
- * Textos de interfaz en español e inglés. Portado 1:1 desde `StringConst`.
- * El tipo `Record<TranslationKey, LocalizedText>` garantiza que no falte ninguna
- * clave declarada por el dominio.
+ * Textos de interfaz en español e inglés.
+ *
+ * El tipo `Record<TranslationKey, LocalizedText>` garantiza que no falte
+ * ninguna clave declarada por el dominio.
  */
 export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
-  // Generales / navegación
-  APP_NAME: { en: 'Daniel Leon Portfolio', es: 'Portafolio de Daniel León' },
+  // Navegación
   HOME: { en: 'Home', es: 'Inicio' },
   ABOUT: { en: 'About Me', es: 'Sobre mí' },
   WORKS: { en: 'Works', es: 'Trabajos' },
   EXPERIENCE: { en: 'Experience', es: 'Experiencia' },
   PRIVACY_POLICY: { en: 'Privacy Policy', es: 'Política de Privacidad' },
   PROJECT: { en: 'Project', es: 'Proyecto' },
-  SERVICES: { en: 'Services', es: 'Servicios' },
   CONTACT: { en: 'Contact', es: 'Contacto' },
-  PHONE_NUMBER: { en: 'Phone Number', es: 'Número de Teléfono' },
   DOWNLOAD: { en: 'Download CV', es: 'Descarga CV' },
-  CERTIFICATIONS: { en: 'Certifications', es: 'Certificaciones' },
   LANGUAGE_LABEL: { en: 'Language', es: 'Idioma' },
 
-  // Home
-  VIEW: { en: 'View', es: 'Ver' },
-  WELCOME: { en: "Hello, I'm Daniel", es: 'Hola, soy Daniel' },
+  // Home. El titular no menciona años de experiencia a propósito: son los
+  // logos de las empresas los que hacen el trabajo de credibilidad.
+  WELCOME: { en: "Hi, I'm Daniel", es: 'Hola, soy Daniel' },
   INTRODUCTION: {
-    en: 'Engineer with more than 3 years of experience in companies like:',
-    es: 'Ingeniero con más de 3 años de experiencia en empresas como:',
+    en: 'Software engineer. I take mobile and web applications from idea to production for',
+    es: 'Ingeniero de software. Llevo aplicaciones móviles y web de la idea a producción para',
   },
   DESCRIPTION: {
-    en: 'Bosch, Siemens, LeanCe and IENTC',
-    es: 'Bosch, Siemens, LeanCe e IENTC',
+    en: 'Bosch, Siemens, LeanCe and IENTC.',
+    es: 'Bosch, Siemens, LeanCe e IENTC.',
   },
   DESCRIPTION2: {
-    en: 'Specialized in creating mobile and web applications to ensure continuous improvement in daily processes.',
-    es: 'Especializado en la creación de aplicaciones móviles y web para garantizar una mejora constante en los procesos diarios.',
+    en: 'I work end to end: architecture, interface, backend and integration with the systems already running on the plant floor.',
+    es: 'Trabajo de extremo a extremo: arquitectura, interfaz, backend e integración con los sistemas que ya operan en planta.',
   },
-  SEE_MY_WORKS: { en: 'See My Works', es: 'Ve mis trabajos' },
+  SEE_MY_WORKS: { en: 'See my work', es: 'Ver mis proyectos' },
   SCROLL_DOWN: { en: 'Scroll Down', es: 'Desliza' },
   CRAFTED_WITH_LOVE: {
-    en: 'Crafted with love and dedication.',
-    es: 'Hecho con amor y dedicación.',
+    en: 'Software that ships.',
+    es: 'Software que está en producción.',
   },
   SELECTION: {
-    en: 'Here is a selection of my most important works.',
-    es: 'Aquí hay una selección de mis trabajos más importantes.',
+    en: 'A selection of projects I built that real teams use every day.',
+    es: 'Una selección de proyectos que construí y que hoy usan equipos reales.',
   },
   THERES_MORE: { en: "There's more", es: 'Hay más' },
-  VIEW_ALL_PROJECTS: {
-    en: 'View All Projects',
-    es: 'Ver todos mis proyectos',
-  },
+  VIEW_ALL_PROJECTS: { en: 'View all projects', es: 'Ver todos mis proyectos' },
 
   // Contacto
   GET_IN_TOUCH: { en: 'Get in Touch', es: 'Contáctame' },
   CONTACT_MSG: {
-    en: 'Contact me for job offers or inquiries.',
-    es: 'Contáctame para ofertas laborales o consultas.',
+    en: 'If you have a project or a role in mind, write to me.',
+    es: 'Si tienes un proyecto o una vacante en mente, escríbeme.',
   },
   YOUR_NAME: { en: 'Your Name', es: 'Nombre' },
   NAME_ERROR_MSG: {
     en: '* Please enter your name',
     es: '* Por favor ingrese su nombre',
   },
-  YOUR_EMAIL: { en: 'Your Email', es: 'Correo Electrónico' },
   EMAIL_ERROR_MSG: {
     en: '* Please enter a valid email',
     es: '* Por favor ingrese un correo válido',
@@ -81,80 +74,61 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
     es: '* Por favor ingrese un mensaje',
   },
   SEND_MESSAGE: { en: 'Send Message', es: 'Enviar Mensaje' },
-  EMAIL_RESPONSE: {
-    en: 'Thanks for reaching out to me! I will get back to you ASAP.',
-    es: '¡Gracias por contactarme! Te responderé lo antes posible.',
-  },
-  EMAIL_FAILED_RESPONSE: {
-    en: 'Something went wrong. Please send me an email manually.',
-    es: 'Algo salió mal. Por favor, envíame un correo manualmente.',
-  },
-  NAME_HINT_TEXT: { en: 'Name', es: 'Nombre' },
-  PHONE_HINT_TEXT: { en: 'Phone (Optional)', es: 'Teléfono (Opcional)' },
-  EMAIL_HINT_TEXT: { en: 'Email', es: 'Correo' },
-  MESSAGE_HINT_TEXT: { en: 'Message', es: 'Mensaje' },
 
-  // Footer
+  // Footer. El año lo pone el componente para que no envejezca solo.
   COPYRIGHT: {
-    en: `© 2024 Built by ${DEV_NAME}`,
-    es: `© 2024 Desarrollado por ${DEV_NAME}`,
+    en: `Built by ${DEV_NAME}`,
+    es: `Desarrollado por ${DEV_NAME}`,
   },
   BUILT_WITH: { en: 'Built with Angular', es: 'Desarrollado con Angular' },
   WORK_TOGETHER: { en: 'Get in Touch', es: 'Ponte en contacto conmigo' },
   AVAILABLE_FOR_FREELANCE: {
-    en: 'Available to hear you',
-    es: 'Disponible para escucharte',
+    en: 'Open to new opportunities',
+    es: 'Abierto a nuevas oportunidades',
   },
   SAY_HELLO: { en: 'Say Hello', es: 'Contacto' },
 
   // Sobre mí
-  ABOUT_DEV_CATCH_LINE: {
-    en: 'I am a passionate front-end developer and UI/UX designer with a keen eye for detail.',
-    es: 'Soy un desarrollador front-end y diseñador UI/UX apasionado, con un gran ojo para los detalles.',
-  },
   ABOUT_DEV_CATCH_LINE_1: {
-    en: 'I specialize in building ',
-    es: 'Me especializo en construir ',
+    en: 'I build software that runs',
+    es: 'Construyo software que sostiene',
   },
   ABOUT_DEV_CATCH_LINE_2: {
-    en: 'high-quality mobile and web applications.',
-    es: 'aplicaciones móviles y web de alta calidad.',
+    en: 'industrial plant operations and digital products.',
+    es: 'la operación de plantas industriales y productos digitales.',
   },
   ABOUT_DEV_CATCH_LINE_4: {
-    en: 'I also have a great',
-    es: 'También tengo una gran',
+    en: 'From the first sketch in Figma',
+    es: 'Del primer trazo en Figma',
   },
   ABOUT_DEV_CATCH_LINE_5: {
-    en: 'passion for details.',
-    es: 'pasión por los detalles.',
+    en: 'to the production release.',
+    es: 'al despliegue en producción.',
   },
   ABOUT_DEV_STORY: { en: 'Story', es: 'Historia' },
   ABOUT_DEV_STORY_TITLE: { en: 'A bit about me.', es: 'Un poco sobre mí.' },
   ABOUT_DEV_STORY_CONTENT_1: {
-    en: 'I am an embedded systems and full-stack software engineer from Universidad Mondragón México with a strong passion for building high-quality solutions and applications. I have broad experience building front-end (mobile and web) and backend applications.',
-    es: 'Soy un ingeniero en sistemas embebidos y software full stack graduado de la Universidad Mondragón México con gran pasión por construir soluciones y aplicaciones de alta calidad. Tengo amplia experiencia construyendo aplicaciones front-end (móviles y web) y de backend.',
+    en: 'I am an embedded systems and full-stack software engineer from Universidad Mondragón México. I build mobile and web applications end to end: I define the architecture, develop the interface and the backend, and make sure everything integrates with the systems already in place.',
+    es: 'Soy ingeniero en sistemas embebidos y software full stack por la Universidad Mondragón México. Construyo aplicaciones móviles y web de extremo a extremo: defino la arquitectura, desarrollo la interfaz y el backend, y me encargo de que todo se integre con los sistemas que ya existen.',
   },
   ABOUT_DEV_STORY_CONTENT_2: {
-    en: 'I have experience working in international companies, which has allowed me to develop strong technical skills and excellent interpersonal skills to collaborate with teams and clients worldwide.',
-    es: 'Tengo experiencia trabajando en empresas de talla internacional, lo cual me ha permitido desarrollar sólidas habilidades técnicas y excelentes habilidades interpersonales para colaborar con equipos y clientes de todo el mundo.',
+    en: 'I have worked with teams at Bosch, Siemens, LeanCe Logistics and IENTC, in industrial and telecom environments where software has to work on the floor: intermittent connectivity, shared devices and users who cannot stop the line to file a ticket.',
+    es: 'He trabajado con equipos de Bosch, Siemens, LeanCe Logistics e IENTC, en entornos industriales y de telecomunicaciones donde el software tiene que funcionar en piso: conectividad intermitente, dispositivos compartidos y usuarios que no pueden detener la línea para levantar un ticket.',
   },
   ABOUT_DEV_STORY_CONTENT_3: {
-    en: 'I am very good at finding solutions to problems and have a keen eye for detail. I enjoy building fun/useful projects in my free time. I am a lover of all forms of art and music.',
-    es: 'Soy muy bueno encontrando soluciones a problemas y tengo un gran ojo para los detalles. Disfruto construyendo proyectos divertidos/útiles en mi tiempo libre. Soy amante de todas las formas de arte y música.',
+    en: 'What interests me is the detail nobody notices: the flow that prevents a data-entry error, the screen that loads in under a second, the process that stops being done on paper. That is where an app stops being a demo and starts being used.',
+    es: 'Me interesa el detalle que no se ve: el flujo que evita un error de captura, la pantalla que carga en menos de un segundo, el proceso que deja de hacerse en papel. Ahí es donde una aplicación deja de ser una demo y empieza a usarse.',
   },
   ABOUT_DEV_TECHNOLOGY: { en: 'Technology', es: 'Tecnología' },
-  ABOUT_DEV_TECHNOLOGY_TITLE: { en: 'What I Use.', es: 'Lo que uso.' },
+  ABOUT_DEV_TECHNOLOGY_TITLE: { en: 'What I use.', es: 'Lo que uso.' },
   ABOUT_DEV_TECHNOLOGY_CONTENT: {
-    en: "I use a variety of tools to facilitate my creative process in bringing ideas to life. Below are the tools and technologies I've used over the years.",
-    es: 'Utilizo una variedad de herramientas para facilitar mi proceso creativo al dar vida a las ideas. A continuación se enumeran las herramientas y tecnologías que he utilizado a lo largo de los años.',
+    en: 'These are the tools I actually work with, grouped by where I use them rather than by how many I can name.',
+    es: 'Estas son las herramientas con las que realmente trabajo, agrupadas por dónde las uso y no por cuántas puedo enumerar.',
   },
-  MOBILE_TECH: { en: 'Mobile Technologies', es: 'Tecnologías Móviles' },
-  OTHER_TECH: {
-    en: 'Web / Cloud / Design Technologies',
-    es: 'Tecnologías Web / Nube / Diseño',
-  },
+  MOBILE_TECH: { en: 'Mobile', es: 'Móvil' },
+  OTHER_TECH: { en: 'Web, backend and data', es: 'Web, backend y datos' },
   ABOUT_DEV_CONTACT: { en: 'Contact', es: 'Contacto' },
-  ABOUT_DEV_CONTACT_SOCIAL: { en: 'Social Networks', es: 'Redes Sociales.' },
+  ABOUT_DEV_CONTACT_SOCIAL: { en: 'Where to find me.', es: 'Dónde encontrarme.' },
   ABOUT_DEV_CONTACT_EMAIL: { en: 'Email', es: 'Correo Electrónico' },
   FAMOUS_QUOTE: {
     en: '“I have no special talents. I am only passionately curious.”',
@@ -164,44 +138,21 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
 
   // Trabajos y detalle de proyecto
   VIEW_PROJECT: { en: 'View Project', es: 'Ver Proyecto' },
-  MY_WORKS: { en: 'My Works.', es: 'Mis Trabajos.' },
-  NOTE_WORTHY_PROJECTS: {
-    en: 'Other Noteworthy Projects.',
-    es: 'Otros Proyectos Destacados.',
-  },
-  NOTE_WORTHY_PROJECTS_DESC: {
-    en: 'Here are a few projects worth mentioning.',
-    es: 'Aquí hay algunos proyectos que vale la pena mencionar.',
-  },
   ABOUT_PROJECT: { en: 'About Project', es: 'Acerca del Proyecto' },
   PLATFORM: { en: 'Platform', es: 'Plataforma' },
   CATEGORY: { en: 'Category', es: 'Categoría' },
   AUTHOR: { en: 'Author', es: 'Autor' },
   DESIGNER: { en: 'Designer', es: 'Diseñador' },
   TECHNOLOGY_USED: { en: 'Technology Used', es: 'Tecnología Utilizada' },
-  LAUNCH_APP: { en: 'Launch App', es: 'Lanzar Aplicación' },
   SOURCE_CODE: { en: 'Source Code', es: 'Código Fuente' },
+  VISIT_SITE: { en: 'Visit site', es: 'Ir a sitio web' },
   NEXT_PROJECT: { en: 'Next Project', es: 'Próximo Proyecto' },
 
-  // Redes y varios
-  CONNECT: { en: 'Follow Us', es: 'Síguenos' },
+  // Varios
   EMAIL: { en: 'Email', es: 'Correo' },
   LINKED_IN: { en: 'LinkedIn', es: 'LinkedIn' },
-  TWITTER: { en: 'Twitter', es: 'Twitter' },
-  INSTAGRAM: { en: 'Instagram', es: 'Instagram' },
-  TELEGRAM: { en: 'Telegram', es: 'Telegram' },
   GITHUB: { en: 'Github', es: 'Github' },
   DEV_NAME: { en: DEV_NAME, es: DEV_NAME },
-  PUNCH_LINE: {
-    en: 'I Build Things with Flutter',
-    es: 'Construyo cosas con Flutter',
-  },
-  SPECIALITY: { en: 'FLUTTER DEVELOPER', es: 'DESARROLLADOR FLUTTER' },
-  DESIGNED_IN: { en: 'Made in Mexico with ', es: 'Hecho en México con ' },
-  BUILT_BY: {
-    en: `Built by ${DEV_NAME}`,
-    es: `Desarrollado por ${DEV_NAME}`,
-  },
 };
 
 /** Datos de contacto que no dependen del idioma. */

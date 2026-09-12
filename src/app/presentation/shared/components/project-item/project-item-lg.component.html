@@ -27,15 +27,28 @@
   aria-hidden="true"
 ></span>
 
-<img
-  class="cover"
-  [src]="project().image"
-  [alt]="project().title"
-  loading="lazy"
-  [style.width.px]="imageWidth()"
-  [style.height.px]="containerHeight()"
-  [style.--origin-x.px]="imageOrigin()"
-/>
+@if (project().hasCover) {
+  <img
+    class="cover"
+    [src]="project().image"
+    [alt]="project().title"
+    loading="lazy"
+    [style.width.px]="imageWidth()"
+    [style.height.px]="containerHeight()"
+    [style.--origin-x.px]="imageOrigin()"
+  />
+} @else {
+  <span
+    class="cover cover--branded"
+    [style.width.px]="imageWidth()"
+    [style.height.px]="containerHeight()"
+    [style.--origin-x.px]="imageOrigin()"
+    [style.background-color]="project().primaryColor"
+    aria-hidden="true"
+  >
+    <span class="cover__word">{{ project().title }}</span>
+  </span>
+}
 
 <app-bubble-button
   class="view-btn"

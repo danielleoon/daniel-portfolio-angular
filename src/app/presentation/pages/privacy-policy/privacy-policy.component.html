@@ -12,7 +12,7 @@
     [style.padding-top.px]="metrics.paddingTop()"
   >
     <article class="content" [style.width.px]="metrics.contentWidth()">
-      @for (section of sections; track section.title) {
+      @for (section of sections(); track section.title) {
         <h2>{{ section.title }}</h2>
         <p>{{ section.body }}</p>
       }

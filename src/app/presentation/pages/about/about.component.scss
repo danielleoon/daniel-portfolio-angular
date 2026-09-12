@@ -58,34 +58,25 @@
   color: theme.$color-grey-750;
 }
 
-// Sección de tecnologías
+// Sección de tecnologías: un bloque por grupo, para que el stack se lea
+// organizado en lugar de como una lista plana de nombres sueltos.
 .tech {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 36px;
   width: 100%;
   margin-top: 40px;
 }
 
-.tech.is-stacked {
-  flex-direction: column;
-  gap: 40px;
-}
-
-.tech__column--mobile {
-  width: 25%;
-  flex: none;
-}
-
-.tech__column--other {
-  flex: 1;
-}
-
-.is-stacked .tech__column--mobile,
-.is-stacked .tech__column--other {
-  width: 100%;
+.tech__group {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
 }
 
 .tech__title {
+  flex: none;
+  width: 25%;
   font-family: theme.$font-visuelt;
   font-size: 16px;
   font-weight: 600;
@@ -93,8 +84,12 @@
 }
 
 .tech__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  flex: 1;
   list-style: none;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 0;
   font-family: theme.$font-visuelt;
   font-size: 15px;
@@ -102,25 +97,14 @@
   color: theme.$color-grey-750;
 }
 
-.tech__list--single li + li {
-  margin-top: 20px;
-}
-
-.tech__list--grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
-}
-
 @include theme.mobile-or-tablet {
-  .tech__list--grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .tech__group {
+    flex-direction: column;
+    gap: 12px;
   }
-}
 
-@include theme.mobile {
-  .tech__list--grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tech__title {
+    width: 100%;
   }
 }
 

@@ -6,4 +6,6 @@ export * from './nav-item.entity';
 export * from './social.entity';
 export * from './experience.entity';
 export * from './certification.entity';
+export * from './legal.entity';
+export * from './technology.entity';
 export * from './contact-message.entity';

@@ -116,3 +116,23 @@
 .view-btn {
   position: absolute;
 }
+
+// Portada para los proyectos que aún no tienen capturas: el color de la marca
+// con el nombre, en lugar de repetir la misma imagen genérica en varias
+// tarjetas (que es lo que delataba el relleno).
+.cover--branded {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.cover__word {
+  font-family: theme.$font-visuelt;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: theme.$color-white;
+  mix-blend-mode: difference;
+}

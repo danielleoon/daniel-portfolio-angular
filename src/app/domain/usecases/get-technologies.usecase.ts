@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { LanguageCode, TechnologyGroup } from '../entities';
 import { ProfileRepository } from '../repositories';
 
 /** Stacks mostrados en la sección "Lo que uso" de Sobre mí. */
@@ -6,10 +7,7 @@ import { ProfileRepository } from '../repositories';
 export class GetTechnologiesUseCase {
   private readonly profile = inject(ProfileRepository);
 
-  execute(): { readonly mobile: readonly string[]; readonly other: readonly string[] } {
-    return {
-      mobile: this.profile.getMobileTechnologies(),
-      other: this.profile.getOtherTechnologies(),
-    };
+  execute(language: LanguageCode): readonly TechnologyGroup[] {
+    return this.profile.getTechnologyGroups(language);
   }
 }

@@ -5,6 +5,7 @@ export * from './get-menu-items.usecase';
 export * from './get-social-links.usecase';
 export * from './get-experience.usecase';
 export * from './get-certifications.usecase';
+export * from './get-privacy-policy.usecase';
 export * from './get-technologies.usecase';
 export * from './change-language.usecase';
 export * from './translate.usecase';

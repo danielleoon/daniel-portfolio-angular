@@ -8,14 +8,26 @@
     aria-hidden="true"
   ></span>
 
-  <img
-    class="cover"
-    [src]="project().image"
-    [alt]="project().title"
-    loading="lazy"
-    [style.width.px]="coverWidth()"
-    [style.height.px]="coverHeight()"
-  />
+  @if (project().hasCover) {
+    <img
+      class="cover"
+      [src]="project().image"
+      [alt]="project().title"
+      loading="lazy"
+      [style.width.px]="coverWidth()"
+      [style.height.px]="coverHeight()"
+    />
+  } @else {
+    <span
+      class="cover cover--branded"
+      [style.width.px]="coverWidth()"
+      [style.height.px]="coverHeight()"
+      [style.background-color]="project().primaryColor"
+      aria-hidden="true"
+    >
+      <span class="cover__word">{{ project().title }}</span>
+    </span>
+  }
 </div>
 
 <div class="project-data">

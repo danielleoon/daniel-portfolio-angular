@@ -13,6 +13,12 @@ export interface Project {
 
   /** Portada mostrada en las listas. */
   readonly image: string;
+  /**
+   * `false` cuando el proyecto todavía no tiene capturas propias. La vista
+   * dibuja entonces una portada con el color de la marca en lugar de repetir
+   * una imagen genérica en varias tarjetas a la vez.
+   */
+  readonly hasCover: boolean;
   readonly coverUrl: string;
   readonly projectAssets: readonly string[];
 

@@ -4,6 +4,7 @@ import {
   Experience,
   LanguageCode,
   LocalizedText,
+  LegalSection,
   NavItem,
   SocialLink,
 } from '../../../domain/entities';
@@ -23,6 +24,10 @@ const MENU_SEEDS: ReadonlyArray<{ label: LocalizedText; route: string }> = [
   { label: UI_TEXT.CONTACT, route: AppRoute.contact },
 ];
 
+// Contenido tomado del CV. Se conservan las cifras verificables (2 días menos
+// de proceso, 2 proyectos liderados, integración con SAP) porque son lo que
+// distingue un logro de una tarea. Refac ya no figura aquí: según el CV es un
+// proyecto propio, y vive en el catálogo de proyectos.
 const EXPERIENCE_SEEDS: ReadonlyArray<{
   company: string;
   companyUrl?: string;
@@ -32,29 +37,33 @@ const EXPERIENCE_SEEDS: ReadonlyArray<{
   roles: readonly LocalizedText[];
 }> = [
   {
-    company: 'IENTC',
-    position: { en: 'Software Developer', es: 'Desarrollador de Software' },
+    company: 'IENTC Telecom',
+    position: { en: 'Flutter & Angular Developer', es: 'Desarrollador Flutter y Angular' },
     location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
     duration: { en: 'February 2025 - Present', es: 'Febrero 2025 - Actualidad' },
     roles: [
       {
-        en: 'Development and implementation of digital tools focused on customer contact, internal operation, and external technology projects.',
-        es: 'Desarrollo e implementación de herramientas digitales enfocadas en el contacto con el cliente, la operación interna y proyectos tecnológicos externos.',
+        en: 'I own the entire frontend of the company systems, internal and customer-facing, in Flutter and Angular — from architecture through deployment.',
+        es: 'Soy responsable de todo el frontend de los sistemas de la empresa, internos y de cara a cliente, en Flutter y Angular: desde la arquitectura hasta el despliegue.',
       },
       {
-        en: "Participation in enterprise connectivity and telecommunications initiatives aligned with IENTC's business ecosystem.",
-        es: 'Participación en iniciativas de conectividad empresarial y telecomunicaciones alineadas al ecosistema de negocio de IENTC.',
+        en: 'I applied Clean Architecture and BLoC state management to the Flutter applications so they stay maintainable as the team grows.',
+        es: 'Apliqué Clean Architecture y manejo de estado con BLoC en las aplicaciones Flutter para que sigan siendo mantenibles conforme crece el equipo.',
       },
       {
-        en: 'Creation of solutions for business processes, operational support, and customer-facing products, including web projects and internal applications.',
-        es: 'Creación de soluciones para procesos de negocio, soporte operativo y productos orientados al cliente, incluyendo proyectos web y aplicaciones internas.',
+        en: 'I built the Angular dashboards and internal tools, connected to Node.js backend services.',
+        es: 'Construí los tableros administrativos y las herramientas internas en Angular, conectados a servicios de backend en Node.js.',
+      },
+      {
+        en: 'I designed automation that improved service traceability, translating business requirements into solutions the other areas could actually adopt.',
+        es: 'Diseñé automatizaciones que mejoraron la trazabilidad del servicio, traduciendo requerimientos de negocio en soluciones que las demás áreas sí adoptaron.',
       },
     ],
   },
   {
     company: 'LeanCe Logistics',
     companyUrl: 'https://leance-logistics.com/',
-    position: { en: 'IT and Developer', es: 'IT y Desarrollador' },
+    position: { en: 'Developer and IT Lead', es: 'Desarrollador y responsable de TI' },
     location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
     duration: {
       en: 'March 2024 - February 2025',
@@ -62,25 +71,29 @@ const EXPERIENCE_SEEDS: ReadonlyArray<{
     },
     roles: [
       {
-        en: 'Development of mobile applications for inventory of assets in industrial plants using Flutter.',
-        es: 'Desarrollo de aplicaciones móviles para inventario de activos en plantas industriales en Flutter.',
+        en: 'I built the Flutter apps plant staff use to inventory assets on the floor. Both are published on Google Play.',
+        es: 'Construí en Flutter las aplicaciones con las que el personal inventaría activos dentro de planta. Ambas están publicadas en Google Play.',
       },
       {
-        en: 'Implementation of a web application to monitor order status in industrial plants.',
-        es: 'Implementación de una aplicación web para monitorear el estado de pedidos en plantas industriales.',
+        en: 'I developed the web application for real-time order monitoring, replacing follow-up by phone and email.',
+        es: 'Desarrollé la aplicación web de monitoreo de pedidos en tiempo real, sustituyendo el seguimiento por teléfono y correo.',
       },
       {
-        en: 'Development of a mobile tracking application for real-time inventory management.',
-        es: 'Desarrollo de una aplicación de seguimiento móvil para gestionar inventarios en tiempo real.',
+        en: 'I integrated IoT devices for real-time tracking and data collection on the plant floor.',
+        es: 'Integré dispositivos IoT para rastreo y captura de datos en tiempo real dentro de planta.',
+      },
+      {
+        en: 'I trained and supported the on-site staff who use these tools every day, and owned IT alongside development.',
+        es: 'Capacité y di soporte al personal en sitio que usa estas herramientas a diario, además de ser responsable de TI.',
       },
     ],
   },
   {
-    company: 'Siemens Querétaro',
+    company: 'Siemens',
     companyUrl: 'https://www.siemens.com/',
     position: {
-      en: 'Intern in Quality Team',
-      es: 'Intern en equipo de calidad',
+      en: 'Software Intern · Quality',
+      es: 'Intern de software · Calidad',
     },
     location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
     duration: {
@@ -89,25 +102,29 @@ const EXPERIENCE_SEEDS: ReadonlyArray<{
     },
     roles: [
       {
-        en: 'Development of an automated email system for collecting signatures on procedural documents.',
-        es: 'Desarrollo de un sistema automatizado de correos para la recolección de firmas en documentos de procedimientos.',
+        en: 'I automated the renewal and update of documents across the plant, saving man-hours on a process that until then was chased by hand.',
+        es: 'Automaticé la renovación y actualización de documentos en toda la planta, ahorrando horas-hombre en un proceso que hasta entonces se perseguía a mano.',
       },
       {
-        en: 'Creation of Power BI reports to control activities and performance in the plant.',
-        es: 'Creación de reportes en Power BI para el control de actividades y rendimiento en la planta.',
+        en: 'I designed the Power BI dashboards the quality team uses to monitor and analyse its processes.',
+        es: 'Diseñé los tableros de Power BI con los que el equipo de calidad monitorea y analiza sus procesos.',
       },
       {
-        en: 'Optimization of processes through automation to improve efficiency.',
-        es: 'Optimización de procesos mediante automatización para mejorar la eficiencia.',
+        en: 'I improved reporting accuracy by centralising data that lived in several disconnected sources.',
+        es: 'Mejoré la exactitud de los reportes centralizando datos que vivían en varias fuentes desconectadas.',
+      },
+      {
+        en: 'I supported quality audits by building the digital tools used to track them.',
+        es: 'Di soporte a las auditorías de calidad construyendo las herramientas digitales con las que se rastrean.',
       },
     ],
   },
   {
-    company: 'Bosch Querétaro',
+    company: 'Bosch',
     companyUrl: 'https://www.bosch.com/',
     position: {
-      en: 'Intern in ICO and BPS as Programmer',
-      es: 'Intern en ICO y BPS como Programador',
+      en: 'Software Intern · ICO and BPS, Digitalisation',
+      es: 'Intern de software · ICO y BPS, Digitalización',
     },
     location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
     duration: {
@@ -116,121 +133,163 @@ const EXPERIENCE_SEEDS: ReadonlyArray<{
     },
     roles: [
       {
-        en: 'Digitization and automation of processes for operational improvement in Querétaro and Florence plants, USA.',
-        es: 'Digitalización y automatización de procesos para la mejora operativa en plantas de Querétaro y Florence, EE.UU.',
+        en: 'I led and built a real-time inventory system integrated with SAP (Flutter + PHP) that cut processing time by 2 days.',
+        es: 'Lideré y construí un sistema de inventario en tiempo real integrado con SAP (Flutter + PHP) que redujo 2 días el tiempo de proceso.',
       },
       {
-        en: 'Implementation of systems to increase efficiency and reduce processing time.',
-        es: 'Implementación de sistemas para aumentar la eficiencia y reducir el tiempo de procesamiento.',
+        en: 'I developed the certification control application, which made status visible across the plant and stopped information getting lost between areas.',
+        es: 'Desarrollé la aplicación de control de certificaciones, que hizo visible el estatus en toda la planta y evitó que la información se perdiera entre áreas.',
       },
       {
-        en: 'Development of tools to optimize productivity in the plant.',
-        es: 'Desarrollo de herramientas para optimizar la productividad en la planta.',
-      },
-    ],
-  },
-  {
-    company: 'Refac',
-    position: { en: 'Partner and Programmer', es: 'Socio y Programador' },
-    location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
-    duration: { en: '2021 - Present', es: '2021 - Actualidad' },
-    roles: [
-      {
-        en: 'Development and programming of Refac platform, a real-time auction application for buying and selling auto parts.',
-        es: 'Desarrollo y programación de la plataforma Refac, una aplicación de subastas en tiempo real para la compra y venta de autopartes.',
+        en: 'I implemented embedded RPA automation on Raspberry Pi (Linux) to take repetitive plant operations off people.',
+        es: 'Implementé automatización RPA embebida sobre Raspberry Pi (Linux) para quitarle a las personas operaciones repetitivas de planta.',
       },
       {
-        en: 'Responsible for optimizing user experience and ensuring platform security and efficiency.',
-        es: 'Responsable de optimizar la experiencia del usuario y garantizar la seguridad y eficiencia de la plataforma.',
-      },
-      {
-        en: 'Implementation of new features and improvements to ensure market competitiveness.',
-        es: 'Implementación de nuevas funcionalidades y mejoras para asegurar la competitividad en el mercado.',
+        en: 'I ran cross-functional workshops in the Querétaro and Florence (USA) plants to find and remove bottlenecks.',
+        es: 'Conduje talleres multidisciplinarios en las plantas de Querétaro y Florence (EE. UU.) para detectar y eliminar cuellos de botella.',
       },
     ],
   },
 ];
 
+// Vacío a propósito. Las certificaciones que traía el portafolio (una maestría
+// de Carnegie Mellon, una certificación de Google y tres de Udacity) venían de
+// la plantilla en la que se basaba el sitio y no pertenecen a Daniel. Para
+// reactivar la sección basta con añadir aquí las reales y volver a registrar la
+// ruta /certifications.
 const CERTIFICATION_SEEDS: ReadonlyArray<{
   title: LocalizedText;
   image: string;
   imageSize: number;
   url: string;
   awardedBy: string;
+}> = [];
+
+// Agrupadas por dónde se usan. La lista sale del CV; se omite la suite
+// ofimática, que en un portafolio de ingeniería resta más de lo que suma.
+const TECHNOLOGY_GROUPS: ReadonlyArray<{
+  label: LocalizedText;
+  items: readonly string[];
 }> = [
   {
-    title: {
-      en: 'Msc In Information Technology',
-      es: 'Maestría en Tecnología de la Información',
-    },
-    image: AssetPath.cmuMastersCert,
-    imageSize: 0.325,
-    url: 'https://www.cmu.edu/hub/registrar/graduation/diplomas/electronic/validation/index.html',
-    awardedBy: 'Carnegie Mellon University',
+    label: { en: 'Mobile', es: 'Móvil' },
+    items: ['Flutter', 'Dart', 'Android', 'iOS', 'Kotlin'],
   },
   {
-    title: {
-      en: 'Associate Android Developer',
-      es: 'Desarrollador Asociado de Android',
-    },
-    image: AssetPath.associateAndroidDev,
-    imageSize: 0.325,
-    url: 'https://www.credential.net/b296da88-d6be-4bb5-9756-b13efea3a421',
-    awardedBy: 'Google',
+    label: { en: 'Web and backend', es: 'Web y backend' },
+    items: [
+      'Angular',
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Node.js',
+      'Express',
+      'PHP',
+      'C#',
+      'HTML 5',
+      'CSS 3',
+    ],
   },
   {
-    title: { en: 'Cloud Developer', es: 'Desarrollador de Nube' },
-    image: AssetPath.cloudDeveloperCert,
-    imageSize: 0.325,
-    url: 'https://confirm.udacity.com/PJU23DCP',
-    awardedBy: 'Udacity',
+    label: { en: 'Data and infrastructure', es: 'Datos e infraestructura' },
+    items: [
+      'SQL',
+      'MySQL',
+      'Firebase',
+      'DigitalOcean',
+      'Nginx',
+      'PM2',
+      'GitHub Actions',
+      'Google Cloud',
+      'Power BI',
+    ],
   },
   {
-    title: { en: 'Data Science', es: 'Ciencia de Datos' },
-    image: AssetPath.dataScienceCert,
-    imageSize: 0.325,
-    url: 'https://graduation.udacity.com/confirm/7CGEJAFR',
-    awardedBy: 'Udacity',
+    label: { en: 'Embedded systems', es: 'Sistemas embebidos' },
+    items: [
+      'Python',
+      'Embedded C',
+      'RTOS',
+      'Raspberry Pi',
+      'Microcontroladores',
+      'PCB Design',
+    ],
   },
   {
-    title: { en: 'Android Basics', es: 'Conceptos Básicos de Android' },
-    image: AssetPath.androidBasicsCert,
-    imageSize: 0.325,
-    url: 'https://graduation.udacity.com/confirm/9VTDRN5K',
-    awardedBy: 'Udacity',
+    label: { en: 'Architecture and practices', es: 'Arquitectura y prácticas' },
+    items: [
+      'Clean Architecture',
+      'BLoC',
+      'REST APIs',
+      'Git',
+      'CI/CD',
+      'Figma',
+    ],
   },
 ];
 
-const MOBILE_TECHNOLOGIES: readonly string[] = [
-  'Flutter',
-  'Dart',
-  '.NET',
-  'Android',
-  'Kotlin',
-];
 
-const OTHER_TECHNOLOGIES: readonly string[] = [
-  'Angular',
-  'React',
-  'TypeScript',
-  'Node JS',
-  'PHP',
-  'SQL',
-  'Git',
-  'JavaScript',
-  'Google Cloud',
-  'C#',
-  'C++',
-  'HTML 5',
-  'CSS 3',
-  'Firebase',
-  'Figma',
-  'Microsoft Word',
-  'Microsoft Excel',
-  'Microsoft Power Point',
-  'Power BI',
-  'FlutterFlow',
-];
+
+
+// Política de privacidad del propio sitio.
+//
+// La anterior venía de la plantilla en la que se basaba el portafolio: hablaba
+// de aplicaciones ajenas (Drop, FoodyBite, Roam) y daba el correo de otra
+// persona. Esta describe lo que realmente hace este sitio.
+const PRIVACY_SECTIONS: Record<LanguageCode, readonly LegalSection[]> = {
+  es: [
+    {
+      title: 'Qué es este sitio',
+      body: 'Este es el portafolio personal de José Daniel León Sánchez. Es un sitio estático: no tiene cuentas de usuario, no requiere registro y no hay ninguna base de datos detrás.',
+    },
+    {
+      title: 'Datos que se recogen',
+      body: 'Ninguno. El sitio no usa cookies, no incluye analítica ni píxeles de seguimiento, y no comparte información con terceros. Tampoco se registra tu navegación.',
+    },
+    {
+      title: 'Formulario de contacto',
+      body: 'El formulario no envía nada a ningún servidor. Al pulsar "Enviar mensaje" se abre tu propio cliente de correo con el texto ya redactado, y eres tú quien decide si lo envía. Si lo haces, recibo ese correo con los datos que hayas escrito y los uso únicamente para responderte.',
+    },
+    {
+      title: 'Alojamiento',
+      body: 'El sitio se publica en GitHub Pages. Como cualquier servidor web, GitHub puede registrar peticiones (dirección IP, navegador) según sus propias políticas, sobre las que no tengo control.',
+    },
+    {
+      title: 'Enlaces externos',
+      body: 'Hay enlaces a GitHub, LinkedIn, Google Play y App Store. Al seguirlos sales de este sitio y aplican las políticas de privacidad de cada uno.',
+    },
+    {
+      title: 'Contacto',
+      body: 'Si tienes dudas sobre esta política o quieres que elimine un correo que me enviaste, escríbeme a daniel.leon07@hotmail.com.',
+    },
+  ],
+  en: [
+    {
+      title: 'About this site',
+      body: 'This is the personal portfolio of José Daniel León Sánchez. It is a static site: there are no user accounts, no sign-up and no database behind it.',
+    },
+    {
+      title: 'Data collected',
+      body: 'None. The site uses no cookies, no analytics and no tracking pixels, and shares nothing with third parties. Your browsing is not logged.',
+    },
+    {
+      title: 'Contact form',
+      body: 'The form does not send anything to a server. Pressing "Send message" opens your own email client with the message already drafted, and you decide whether to send it. If you do, I receive that email with whatever you wrote and use it only to reply to you.',
+    },
+    {
+      title: 'Hosting',
+      body: 'The site is published on GitHub Pages. Like any web server, GitHub may log requests (IP address, browser) under its own policies, which are outside my control.',
+    },
+    {
+      title: 'External links',
+      body: 'There are links to GitHub, LinkedIn, Google Play and the App Store. Following them takes you off this site, where each provider\'s privacy policy applies.',
+    },
+    {
+      title: 'Contact',
+      body: 'If you have questions about this policy, or you want me to delete an email you sent me, write to daniel.leon07@hotmail.com.',
+    },
+  ],
+};
 
 export const ProfileDataSource = {
   menuItems(language: LanguageCode): readonly NavItem[] {
@@ -276,7 +335,15 @@ export const ProfileDataSource = {
     }));
   },
 
-  mobileTechnologies: (): readonly string[] => MOBILE_TECHNOLOGIES,
-  otherTechnologies: (): readonly string[] => OTHER_TECHNOLOGIES,
+  technologyGroups(language: LanguageCode) {
+    return TECHNOLOGY_GROUPS.map((group) => ({
+      label: t(group.label, language),
+      items: group.items,
+    }));
+  },
   resume: () => ({ path: AssetPath.resume, fileName: ResumeFileName }),
+
+  privacyPolicy(language: LanguageCode): readonly LegalSection[] {
+    return PRIVACY_SECTIONS[language];
+  },
 };

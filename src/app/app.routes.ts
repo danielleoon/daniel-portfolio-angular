@@ -41,14 +41,6 @@ export const routes: Routes = [
     title: 'Contacto · Daniel León',
   },
   {
-    path: 'certifications',
-    loadComponent: () =>
-      import('./presentation/pages/certifications/certifications.component').then(
-        (m) => m.CertificationsComponent,
-      ),
-    title: 'Certificaciones · Daniel León',
-  },
-  {
     path: 'privacy-policy',
     loadComponent: () =>
       import('./presentation/pages/privacy-policy/privacy-policy.component').then(

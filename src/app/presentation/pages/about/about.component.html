@@ -64,40 +64,25 @@
             <p class="body-text">{{ i18n.translate('ABOUT_DEV_TECHNOLOGY_CONTENT') }}</p>
           </app-slide-up>
 
-          <div footer class="tech" [class.is-stacked]="viewport.isMobileOrTablet()">
-            <div class="tech__column tech__column--mobile">
-              <app-slide-box-text
-                class="tech__title"
-                [text]="i18n.translate('MOBILE_TECH')"
-                [play]="tech.visible()"
-              />
-              <ul class="tech__list tech__list--single">
-                @for (item of technologies().mobile; track item) {
-                  <li>
-                    <app-slide-up [play]="tech.visible()">
-                      <span>{{ item }}</span>
-                    </app-slide-up>
-                  </li>
-                }
-              </ul>
-            </div>
-
-            <div class="tech__column tech__column--other">
-              <app-slide-box-text
-                class="tech__title"
-                [text]="i18n.translate('OTHER_TECH')"
-                [play]="tech.visible()"
-              />
-              <ul class="tech__list tech__list--grid">
-                @for (item of technologies().other; track item) {
-                  <li>
-                    <app-slide-up [play]="tech.visible()">
-                      <span>{{ item }}</span>
-                    </app-slide-up>
-                  </li>
-                }
-              </ul>
-            </div>
+          <div footer class="tech">
+            @for (group of technologyGroups(); track group.label) {
+              <div class="tech__group">
+                <app-slide-box-text
+                  class="tech__title"
+                  [text]="group.label"
+                  [play]="tech.visible()"
+                />
+                <ul class="tech__list">
+                  @for (item of group.items; track item) {
+                    <li>
+                      <app-slide-up [play]="tech.visible()">
+                        <span>{{ item }}</span>
+                      </app-slide-up>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
           </div>
         </app-content-builder>
       </section>

@@ -24,6 +24,10 @@
 }
 
 // Degradado que oscurece la parte baja para que el título se lea.
+.cover__image--branded {
+  display: block;
+}
+
 .cover__scrim {
   position: absolute;
   inset: 0;
