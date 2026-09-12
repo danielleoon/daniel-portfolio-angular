@@ -61,6 +61,31 @@ se traduce a CSS conservando los tiempos exactos:
   `IntersectionObserver`.
 - Todas las animaciones respetan `prefers-reduced-motion`.
 
+## Páginas
+
+| Ruta | Contenido |
+| --- | --- |
+| `/home` | Hero, proyectos destacados y pie con llamada a la acción |
+| `/about` | Presentación, historia, stack y contacto |
+| `/works` | Catálogo completo de proyectos |
+| `/experience` | Trayectoria profesional |
+| `/contact` | Formulario que abre el cliente de correo |
+| `/project-detail/:id` | Ficha del proyecto, álbum y siguiente proyecto |
+| `/privacy-policy` | Política de privacidad |
+| `/certifications` | Certificaciones (no enlazada desde el menú) |
+
+## Pendientes heredados del proyecto anterior
+
+Dos cosas vienen así del portafolio en Flutter y conviene resolverlas:
+
+- **Certificaciones**: las imágenes (`cmu_cert.png`, `associate_android_dev.png`,
+  `cloud_developer_cert.png`, `data_science_cert.png`, `android_basics_cert.png`)
+  no existen en el repositorio, así que las tarjetas salen vacías. La página
+  sigue fuera del menú, igual que antes.
+- **Política de privacidad**: el texto está en inglés, menciona apps ajenas
+  (Drop, FoodyBite, Roam…) y un correo que no es el de Daniel. Es contenido
+  heredado de la plantilla original y habría que reescribirlo.
+
 ## Despliegue
 
 `.github/workflows/deploy-gh-pages.yml` compila y publica en la rama `gh-pages`
