@@ -71,6 +71,77 @@
           <p>{{ info.project.portfolioDescription }}</p>
         </app-slide-up>
 
+        <!-- Lo que convierte una captura en un proyecto: qué resolvía, qué
+             cambió, cómo está construido y qué decisiones tiene detrás. -->
+        <div class="case" [style.max-width.px]="contentWidth() * 0.7">
+          <section class="case__block">
+            <app-slide-box-text
+              class="case__label"
+              [text]="i18n.translate('THE_PROBLEM')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <p class="case__text">{{ info.project.problem }}</p>
+            </app-slide-up>
+          </section>
+
+          <section class="case__block">
+            <app-slide-box-text
+              class="case__label"
+              [text]="i18n.translate('THE_RESULT')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <ul class="case__impact">
+              @for (item of info.project.impact; track item) {
+                <li>
+                  <span
+                    class="case__marker"
+                    [style.background-color]="info.project.primaryColor"
+                    aria-hidden="true"
+                  ></span>
+                  <app-slide-up [play]="about.visible()">
+                    <span>{{ item }}</span>
+                  </app-slide-up>
+                </li>
+              }
+            </ul>
+          </section>
+
+          <section class="case__block">
+            <app-slide-box-text
+              class="case__label"
+              [text]="i18n.translate('THE_ARCHITECTURE')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <p class="case__text">{{ info.project.architecture }}</p>
+            </app-slide-up>
+          </section>
+
+          @if (info.project.highlights.length) {
+            <section class="case__block">
+              <app-slide-box-text
+                class="case__label"
+                [text]="i18n.translate('TECHNICAL_DECISIONS')"
+                [play]="about.visible()"
+                [coverColor]="'#ffffff'"
+              />
+              <ul class="case__notes">
+                @for (item of info.project.highlights; track item) {
+                  <li>
+                    <app-slide-up [play]="about.visible()">
+                      <span>{{ item }}</span>
+                    </app-slide-up>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+
         <div class="facts" [style.width.px]="dataWidth()" [style.gap.px]="dataSpacing()">
           <div class="fact" [style.width.px]="dataItemWidth()">
             <app-slide-box-text

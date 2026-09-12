@@ -72,6 +72,10 @@ export const UI_TEXT_KEYS = [
   // Trabajos y detalle de proyecto
   'VIEW_PROJECT',
   'ABOUT_PROJECT',
+  'THE_PROBLEM',
+  'THE_RESULT',
+  'THE_ARCHITECTURE',
+  'TECHNICAL_DECISIONS',
   'PLATFORM',
   'CATEGORY',
   'AUTHOR',

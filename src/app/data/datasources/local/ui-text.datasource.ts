@@ -139,6 +139,10 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
   // Trabajos y detalle de proyecto
   VIEW_PROJECT: { en: 'View Project', es: 'Ver Proyecto' },
   ABOUT_PROJECT: { en: 'About Project', es: 'Acerca del Proyecto' },
+  THE_PROBLEM: { en: 'The problem', es: 'El problema' },
+  THE_RESULT: { en: 'The result', es: 'El resultado' },
+  THE_ARCHITECTURE: { en: 'Architecture', es: 'Arquitectura' },
+  TECHNICAL_DECISIONS: { en: 'Technical decisions', es: 'Decisiones técnicas' },
   PLATFORM: { en: 'Platform', es: 'Plataforma' },
   CATEGORY: { en: 'Category', es: 'Categoría' },
   AUTHOR: { en: 'Author', es: 'Autor' },

@@ -8,6 +8,15 @@ export interface Project {
   readonly category: string;
   readonly platform: string;
   readonly portfolioDescription: string;
+
+  /** Qué problema resolvía: sin esto, un proyecto es solo una captura bonita. */
+  readonly problem: string;
+  /** Resultados verificables. Si un proyecto no tiene ninguno, no entra al sitio. */
+  readonly impact: readonly string[];
+  /** Cómo está construido por dentro. */
+  readonly architecture: string;
+  /** Decisiones técnicas que lo hacen interesante: IoT, protocolos, seguridad… */
+  readonly highlights: readonly string[];
   readonly technologyUsed?: string;
   readonly designer?: string;
 
