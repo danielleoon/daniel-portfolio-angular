@@ -55,7 +55,6 @@ export const UI_TEXT_KEYS = [
 
   // Footer
   'COPYRIGHT',
-  'DESIGNED_BY',
   'BUILT_WITH',
   'WORK_TOGETHER',
   'AVAILABLE_FOR_FREELANCE',

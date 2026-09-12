@@ -1,10 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { GetSocialLinksUseCase } from '../../../domain/usecases';
-import { ContactInfo } from '../../../data/datasources/local/ui-text.datasource';
-import { openExternalLink } from '../../../core/utils/external-link';
 import { ViewportService } from '../../../core/layout/viewport.service';
 import { LanguageStore } from '../../state/language.store';
-import { LineThroughTextComponent } from '../../shared/components/line-through-text/line-through-text.component';
 import { SocialsComponent } from '../../shared/components/socials/socials.component';
 
 /**
@@ -13,20 +10,13 @@ import { SocialsComponent } from '../../shared/components/socials/socials.compon
  */
 @Component({
   selector: 'app-simple-footer',
-  imports: [SocialsComponent, LineThroughTextComponent],
+  imports: [SocialsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-socials [links]="socials()" [size]="18" [color]="'#ffffff'" />
 
     <div class="credits">
       <span class="copyright">{{ i18n.translate('COPYRIGHT') }}</span>
-      <app-line-through-text
-        class="design-link"
-        [text]="i18n.translate('DESIGNED_BY')"
-        [underlinedByDefault]="true"
-        [lineColor]="'#ffffff'"
-        (tapped)="openDesignLink()"
-      />
     </div>
 
     <p class="built-with">
@@ -48,8 +38,4 @@ export class SimpleFooterComponent {
   protected readonly socials = computed(() =>
     this.getSocialLinks.execute(this.i18n.language()),
   );
-
-  protected openDesignLink(): void {
-    openExternalLink(ContactInfo.designLink);
-  }
 }

@@ -1,0 +1,65 @@
+@use '../../../theme' as theme;
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 40px;
+}
+
+:host(.is-stacked) {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.marker {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 16px;
+  font-family: theme.$font-visuelt;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+:host(.is-stacked) .marker {
+  flex: none;
+  gap: 8px;
+}
+
+.number {
+  color: theme.$color-letter;
+  flex: none;
+}
+
+.section {
+  color: theme.$color-grey-600;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 75%;
+}
+
+:host(.is-stacked) .content {
+  width: 100%;
+}
+
+.title {
+  font-family: theme.$font-visuelt;
+  font-weight: 600;
+  color: theme.$color-letter;
+}
+
+.body {
+  width: 100%;
+  margin-top: 20px;
+}
+
+:host(.is-stacked) .body {
+  margin-top: 30px;
+}

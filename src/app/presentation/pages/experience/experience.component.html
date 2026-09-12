@@ -1,0 +1,58 @@
+<app-page-wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('EXPERIENCE')"
+  (loadingDone)="entered.set(true)"
+>
+  <app-page-header [heading]="i18n.translate('EXPERIENCE')" [play]="entered()" />
+
+  <div
+    class="page"
+    [style.padding-left.px]="metrics.paddingLeft()"
+    [style.padding-right.px]="metrics.paddingRight()"
+    [style.padding-top.px]="metrics.paddingTop()"
+  >
+    <div class="content" [style.width.px]="metrics.contentWidth()">
+      @for (item of experiences(); track item.company; let i = $index) {
+        <section [appRevealOnScroll]="0.4" #job="reveal">
+          <app-content-builder
+            [number]="sectionNumber(i)"
+            [section]="item.duration.toUpperCase()"
+            [play]="job.visible()"
+          >
+            <div heading class="job-heading">
+              <app-slide-box-text
+                class="company"
+                [text]="item.company"
+                [play]="job.visible()"
+                [style.font-size.px]="companySize()"
+              />
+              <app-slide-box-text
+                class="position"
+                [text]="item.position"
+                [play]="job.visible()"
+                [style.font-size.px]="positionSize()"
+              />
+            </div>
+
+            <ul class="roles" [style.max-width.px]="metrics.contentWidth() * 0.75">
+              @for (role of item.roles; track role) {
+                <li>
+                  <svg class="bullet" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <app-slide-up [play]="job.visible()">
+                    <span [style.font-size.px]="roleSize()">{{ role }}</span>
+                  </app-slide-up>
+                </li>
+              }
+            </ul>
+          </app-content-builder>
+        </section>
+
+        <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+      }
+    </div>
+  </div>
+
+  <app-animated-footer (contactTap)="goToContact()" />
+</app-page-wrapper>

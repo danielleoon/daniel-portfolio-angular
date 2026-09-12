@@ -1,0 +1,255 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+  background-color: theme.$color-white;
+}
+
+.spacer {
+  width: 100%;
+}
+
+// Portada
+.cover {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.cover__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Degradado que oscurece la parte baja para que el título se lea.
+.cover__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.55)
+  );
+}
+
+.cover__plate {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: calc(100% - 40px);
+  padding: 24px 32px;
+  border-radius: 24px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.48));
+  text-align: center;
+}
+
+.cover__title {
+  font-family: theme.$font-visuelt;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: theme.$color-white;
+  text-shadow:
+    0 3px 14px rgba(0, 0, 0, 0.55),
+    0 10px 28px rgba(0, 0, 0, 0.35),
+    0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.cover__subtitle {
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: theme.$color-white;
+  text-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.9),
+    0 12px 30px rgba(0, 0, 0, 0.7),
+    0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.cover__wave {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+// Ficha del proyecto
+.about__inner {
+  max-width: 100%;
+}
+
+.about__title {
+  font-family: theme.$font-visuelt;
+  font-size: 48px;
+  font-weight: 700;
+  color: theme.$color-black;
+}
+
+.about__description {
+  margin-top: 40px;
+}
+
+.about__description p {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 2;
+  color: theme.$color-grey-750;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 40px;
+  margin-top: 40px;
+  max-width: 100%;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fact--wide {
+  margin-top: 30px;
+}
+
+.fact__title {
+  font-family: theme.$font-visuelt;
+  font-size: 17px;
+  font-weight: 600;
+  color: theme.$color-black;
+}
+
+.fact__value {
+  font-family: theme.$font-visuelt;
+  font-size: 15px;
+  font-weight: 300;
+  color: theme.$color-secondary;
+}
+
+.links,
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+// Álbum
+.album__item {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+// Siguiente proyecto
+.next {
+  display: flex;
+  align-items: center;
+  gap: 15%;
+}
+
+.next.is-compact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.next__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-left: 16px;
+}
+
+.next__label {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: theme.$color-secondary;
+}
+
+.next__title {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -1.2px;
+  transition: color 400ms theme.$curve-ease;
+}
+
+.next__cover {
+  flex: 1;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.is-compact .next__cover {
+  width: 100%;
+}
+
+// En reposo la portada está en escala de grises y recupera el color al pasar
+// el ratón, igual que el `BlendMode.saturation` del original.
+.next__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  transform: scale(0.9);
+  transition:
+    filter 400ms theme.$curve-fast-out-slow-in,
+    transform 400ms theme.$curve-fast-out-slow-in;
+}
+
+.next__cover img.is-active {
+  filter: grayscale(0);
+  transform: scale(1);
+}
+
+.footer-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 20vh;
+  padding: 40px 20px;
+  background-color: theme.$color-letter;
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 80vh;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 34px;
+  font-weight: 700;
+  color: theme.$color-letter;
+}
+
+.not-found button {
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  text-decoration: underline;
+}

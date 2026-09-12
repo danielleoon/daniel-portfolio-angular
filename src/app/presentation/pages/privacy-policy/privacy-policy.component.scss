@@ -1,0 +1,31 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+}
+
+.content {
+  max-width: 100%;
+}
+
+h2 {
+  margin: 20px 0 12px;
+  font-family: theme.$font-visuelt;
+  font-size: 20px;
+  font-weight: 700;
+  color: theme.$color-black;
+}
+
+p {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: theme.$color-secondary;
+  white-space: pre-line;
+}

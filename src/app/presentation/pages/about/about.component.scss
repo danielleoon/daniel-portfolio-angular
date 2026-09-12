@@ -1,0 +1,189 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+}
+
+.content {
+  max-width: 100%;
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9%;
+}
+
+.about-header.is-compact {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.catch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.catch__line {
+  font-family: theme.$font-visuelt;
+  font-weight: 200;
+  line-height: 1.2;
+  color: theme.$color-secondary;
+}
+
+.portrait {
+  border-radius: 30px;
+  object-fit: cover;
+  height: auto;
+}
+
+.is-compact .portrait {
+  width: 100%;
+  aspect-ratio: 10 / 7;
+}
+
+.body-text {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 2;
+  color: theme.$color-grey-750;
+}
+
+// Sección de tecnologías
+.tech {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.tech.is-stacked {
+  flex-direction: column;
+  gap: 40px;
+}
+
+.tech__column--mobile {
+  width: 25%;
+  flex: none;
+}
+
+.tech__column--other {
+  flex: 1;
+}
+
+.is-stacked .tech__column--mobile,
+.is-stacked .tech__column--other {
+  width: 100%;
+}
+
+.tech__title {
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 600;
+  color: theme.$color-black;
+}
+
+.tech__list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  font-family: theme.$font-visuelt;
+  font-size: 15px;
+  font-weight: 400;
+  color: theme.$color-grey-750;
+}
+
+.tech__list--single li + li {
+  margin-top: 20px;
+}
+
+.tech__list--grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@include theme.mobile-or-tablet {
+  .tech__list--grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@include theme.mobile {
+  .tech__list--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Contacto
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: theme.$color-grey-750;
+}
+
+.slash {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.email-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.email-block__title {
+  font-family: theme.$font-visuelt;
+  font-size: 20px;
+  font-weight: 600;
+  color: theme.$color-black;
+}
+
+.email-block__link {
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 300;
+  color: theme.$color-grey-750;
+}
+
+// Cita
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.quote__text {
+  font-family: theme.$font-visuelt;
+  font-weight: 600;
+  line-height: 2;
+  color: theme.$color-black;
+  text-align: center;
+}
+
+.quote__author {
+  align-self: flex-end;
+  margin-top: 20px;
+  font-family: theme.$font-visuelt;
+  font-weight: 400;
+  color: theme.$color-grey-600;
+}

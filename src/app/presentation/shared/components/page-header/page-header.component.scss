@@ -1,0 +1,48 @@
+@use '../../../theme' as theme;
+
+.page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  object-fit: cover;
+}
+
+.heading {
+  position: relative;
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: theme.$color-letter;
+}
+
+// Vaivén continuo de la flecha, como el controller que se repite en el original.
+.arrow {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  margin-left: -12px;
+  animation: arrow-bob 3000ms theme.$curve-ease-in-out infinite;
+}
+
+@keyframes arrow-bob {
+  0% {
+    transform: translateY(50%);
+  }
+  50% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(50%);
+  }
+}

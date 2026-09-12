@@ -6,7 +6,6 @@ import {
   ProfileRepository,
   ProjectRepository,
 } from '../../domain/repositories';
-import { ContactApiDataSource } from '../../data/datasources/remote/contact-api.datasource';
 import { ContactRepositoryImpl } from '../../data/repositories/contact.repository.impl';
 import { FileDownloaderRepositoryImpl } from '../../data/repositories/file-downloader.repository.impl';
 import { LocalizationRepositoryImpl } from '../../data/repositories/localization.repository.impl';
@@ -18,7 +17,6 @@ import { ProjectRepositoryImpl } from '../../data/repositories/project.repositor
  * (por ejemplo, servir los proyectos desde una API) solo toca este archivo.
  */
 export const REPOSITORY_PROVIDERS: Provider[] = [
-  ContactApiDataSource,
   { provide: LocalizationRepository, useClass: LocalizationRepositoryImpl },
   { provide: ProjectRepository, useClass: ProjectRepositoryImpl },
   { provide: ProfileRepository, useClass: ProfileRepositoryImpl },

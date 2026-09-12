@@ -1,0 +1,257 @@
+@if (detail(); as info) {
+  <app-page-wrapper
+    [selectedRoute]="route"
+    [selectedPageName]="i18n.translate('PROJECT')"
+    [hasSideTitle]="false"
+    [navBarTitleColor]="info.project.navTitleColor"
+    [navBarSelectedTitleColor]="info.project.navSelectedTitleColor"
+    [appLogoColor]="info.project.appLogoColor"
+    (loadingDone)="entered.set(true)"
+  >
+    <!-- Portada a pantalla completa -->
+    <header class="cover">
+      <img class="cover__image" [src]="info.project.coverUrl" [alt]="info.project.title" />
+      <span class="cover__scrim" aria-hidden="true"></span>
+
+      <div class="cover__plate" [style.bottom.px]="waveHeight + 40">
+        <app-slide-box-text
+          class="cover__title"
+          [text]="info.project.title + '.'"
+          [play]="entered()"
+          [coverColor]="info.project.primaryColor"
+          [textAlign]="'center'"
+        />
+        <app-slide-box-text
+          class="cover__subtitle"
+          [text]="info.project.category"
+          [play]="entered()"
+          [coverColor]="info.project.primaryColor"
+          [textAlign]="'center'"
+        />
+      </div>
+
+      <app-wave-line
+        class="cover__wave"
+        [height]="waveHeight"
+        [color]="info.project.primaryColor"
+      />
+    </header>
+
+    <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+
+    <!-- Ficha del proyecto -->
+    <section
+      class="about"
+      [style.padding-left.px]="metrics.paddingLeft()"
+      [style.padding-right.px]="paddingRight()"
+      [appRevealOnScroll]="0.15"
+      #about="reveal"
+    >
+      <div class="about__inner" [style.width.px]="contentWidth()">
+        <app-slide-box-text
+          class="about__title"
+          [text]="i18n.translate('ABOUT_PROJECT')"
+          [play]="about.visible()"
+          [coverColor]="'#ffffff'"
+        />
+
+        <app-slide-up
+          class="about__description"
+          [play]="about.visible()"
+          [style.max-width.px]="contentWidth() * 0.7"
+        >
+          <p>{{ info.project.portfolioDescription }}</p>
+        </app-slide-up>
+
+        <div class="facts" [style.width.px]="dataWidth()" [style.gap.px]="dataSpacing()">
+          <div class="fact" [style.width.px]="dataItemWidth()">
+            <app-slide-box-text
+              class="fact__title"
+              [text]="i18n.translate('PLATFORM')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <span class="fact__value">{{ info.project.platform }}</span>
+            </app-slide-up>
+          </div>
+
+          <div class="fact" [style.width.px]="dataItemWidth()">
+            <app-slide-box-text
+              class="fact__title"
+              [text]="i18n.translate('CATEGORY')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <span class="fact__value">{{ info.project.category }}</span>
+            </app-slide-up>
+          </div>
+
+          <div class="fact" [style.width.px]="dataItemWidth()">
+            <app-slide-box-text
+              class="fact__title"
+              [text]="i18n.translate('AUTHOR')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <span class="fact__value">{{ i18n.translate('DEV_NAME') }}</span>
+            </app-slide-up>
+          </div>
+        </div>
+
+        @if (info.project.designer) {
+          <div class="fact fact--wide">
+            <app-slide-box-text
+              class="fact__title"
+              [text]="i18n.translate('DESIGNER')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <span class="fact__value">{{ info.project.designer }}</span>
+            </app-slide-up>
+          </div>
+        }
+
+        @if (info.project.technologyUsed) {
+          <div class="fact fact--wide">
+            <app-slide-box-text
+              class="fact__title"
+              [text]="i18n.translate('TECHNOLOGY_USED')"
+              [play]="about.visible()"
+              [coverColor]="'#ffffff'"
+            />
+            <app-slide-up [play]="about.visible()">
+              <span class="fact__value">{{ info.project.technologyUsed }}</span>
+            </app-slide-up>
+          </div>
+        }
+
+        <div class="links">
+          @if (info.project.webUrl) {
+            <app-slide-up [play]="about.visible()">
+              <app-bubble-button
+                [title]="'Ir a sitio web'"
+                [startWidth]="linkButtonStart()"
+                [height]="linkButtonStart()"
+                [targetWidth]="linkButtonWidth()"
+                [borderRadius]="100"
+                [color]="'#e8e8e8'"
+                [imageColor]="'#000000'"
+                [titleColor]="'#000000'"
+                (tapped)="open(info.project.webUrl)"
+              />
+            </app-slide-up>
+          }
+          @if (info.project.gitHubUrl) {
+            <app-slide-up [play]="about.visible()">
+              <app-bubble-button
+                [title]="i18n.translate('SOURCE_CODE')"
+                [startWidth]="linkButtonStart()"
+                [height]="linkButtonStart()"
+                [targetWidth]="linkButtonWidth()"
+                [borderRadius]="100"
+                [color]="'#e8e8e8'"
+                [imageColor]="'#000000'"
+                [titleColor]="'#000000'"
+                (tapped)="open(info.project.gitHubUrl)"
+              />
+            </app-slide-up>
+          }
+        </div>
+
+        <div class="stores">
+          @if (info.project.playStoreUrl) {
+            <app-slide-up [play]="about.visible()">
+              <app-store-badge
+                [store]="'play'"
+                [title]="'Google Play'"
+                [subtitle]="'GET IT ON'"
+                (pressed)="open(info.project.playStoreUrl)"
+              />
+            </app-slide-up>
+          }
+          @if (info.project.appStoreUrl) {
+            <app-slide-up [play]="about.visible()">
+              <app-store-badge
+                [store]="'appstore'"
+                [title]="'App Store'"
+                [subtitle]="'Download on the'"
+                (pressed)="open(info.project.appStoreUrl)"
+              />
+            </app-slide-up>
+          }
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+
+    <!-- Álbum de capturas -->
+    @for (asset of info.project.projectAssets; track asset) {
+      <img class="album__item" [src]="asset" [alt]="info.project.title" loading="lazy" />
+    }
+
+    <!-- Siguiente proyecto -->
+    @if (info.nextProject; as next) {
+      <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+
+      <section
+        class="next"
+        [class.is-compact]="viewport.isMobile()"
+        [style.padding-left.px]="metrics.paddingLeft()"
+        [style.padding-right.px]="paddingRight()"
+        (mouseenter)="nextHovered.set(true)"
+        (mouseleave)="nextHovered.set(false)"
+      >
+        <div class="next__info">
+          <p class="next__label">{{ i18n.translate('NEXT_PROJECT') }}</p>
+          <h2
+            class="next__title"
+            [style.font-size.px]="nextTitleSize()"
+            [style.color]="nextHovered() ? next.primaryColor : '#000000'"
+          >
+            {{ next.title }}
+          </h2>
+          <app-bubble-button
+            [title]="i18n.translate('VIEW_PROJECT')"
+            [borderRadius]="100"
+            [color]="'#e8e8e8'"
+            [imageColor]="'#000000'"
+            [titleColor]="'#000000'"
+            (tapped)="goToNext(next)"
+          />
+        </div>
+
+        <div class="next__cover" [style.height.px]="nextCoverHeight()">
+          <img
+            [src]="next.coverUrl"
+            [alt]="next.title"
+            loading="lazy"
+            [class.is-active]="nextHovered()"
+          />
+        </div>
+      </section>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+    }
+
+    <div class="footer-block">
+      <app-simple-footer />
+    </div>
+  </app-page-wrapper>
+} @else {
+  <app-page-wrapper
+    [selectedRoute]="route"
+    [selectedPageName]="i18n.translate('PROJECT')"
+    [hasSideTitle]="false"
+    (loadingDone)="entered.set(true)"
+  >
+    <div class="not-found">
+      <h1>Proyecto no encontrado.</h1>
+      <button type="button" (click)="goToWorks()">← {{ i18n.translate('WORKS') }}</button>
+    </div>
+  </app-page-wrapper>
+}

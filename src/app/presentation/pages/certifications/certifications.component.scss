@@ -1,0 +1,88 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5vw 5vw;
+  max-width: 100%;
+}
+
+.card {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.card.is-visible {
+  animation: card-in 550ms theme.$curve-fast-out-slow-in var(--card-delay, 0ms)
+    forwards;
+}
+
+@keyframes card-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background-color: rgba(46, 46, 46, 0.8);
+  opacity: 0;
+  transition: opacity 400ms theme.$curve-ease-in;
+}
+
+.card:hover .card__overlay,
+.card:focus-visible .card__overlay {
+  opacity: 1;
+}
+
+.card__title {
+  font-family: theme.$font-visuelt;
+  font-size: 20px;
+  font-weight: 600;
+  color: theme.$color-white;
+  text-align: center;
+}
+
+.card__awarded {
+  font-family: theme.$font-visuelt;
+  font-size: 14px;
+  font-weight: 300;
+  color: theme.$color-grey-300;
+}
+
+.footer-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 20vh;
+  padding: 40px 20px;
+  background-color: theme.$color-letter;
+}

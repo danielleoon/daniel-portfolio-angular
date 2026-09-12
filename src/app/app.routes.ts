@@ -1,71 +1,68 @@
 import { Routes } from '@angular/router';
-import { AppRoute } from './domain/entities';
 
 /** Mismas rutas que el `RouteConfiguration` de Flutter. */
 export const routes: Routes = [
   {
     path: 'home',
     loadComponent: () =>
-      import('./presentation/pages/home/home.component').then(
-        (m) => m.HomeComponent,
-      ),
+      import('./presentation/pages/home/home.component').then((m) => m.HomeComponent),
     title: 'Portafolio de Daniel León',
   },
   {
     path: 'about',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/about/about.component').then(
+        (m) => m.AboutComponent,
       ),
-    data: { route: AppRoute.about, titleKey: 'ABOUT' },
+    title: 'Sobre mí · Daniel León',
   },
   {
     path: 'works',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/works/works.component').then(
+        (m) => m.WorksComponent,
       ),
-    data: { route: AppRoute.works, titleKey: 'WORKS' },
+    title: 'Trabajos · Daniel León',
   },
   {
     path: 'experience',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/experience/experience.component').then(
+        (m) => m.ExperienceComponent,
       ),
-    data: { route: AppRoute.experience, titleKey: 'EXPERIENCE' },
+    title: 'Experiencia · Daniel León',
   },
   {
     path: 'contact',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/contact/contact.component').then(
+        (m) => m.ContactComponent,
       ),
-    data: { route: AppRoute.contact, titleKey: 'CONTACT' },
+    title: 'Contacto · Daniel León',
   },
   {
     path: 'certifications',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/certifications/certifications.component').then(
+        (m) => m.CertificationsComponent,
       ),
-    data: { route: AppRoute.certifications, titleKey: 'CERTIFICATIONS' },
+    title: 'Certificaciones · Daniel León',
   },
   {
     path: 'privacy-policy',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/privacy-policy/privacy-policy.component').then(
+        (m) => m.PrivacyPolicyComponent,
       ),
-    data: { route: AppRoute.privacyPolicy, titleKey: 'PRIVACY_POLICY' },
+    title: 'Política de Privacidad · Daniel León',
   },
   {
     path: 'project-detail/:routeId',
     loadComponent: () =>
-      import('./presentation/pages/placeholder/placeholder.component').then(
-        (m) => m.PlaceholderComponent,
+      import('./presentation/pages/project-detail/project-detail.component').then(
+        (m) => m.ProjectDetailComponent,
       ),
-    data: { route: AppRoute.projectDetail, titleKey: 'PROJECT' },
+    title: 'Proyecto · Daniel León',
   },
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: '**', redirectTo: 'home' },

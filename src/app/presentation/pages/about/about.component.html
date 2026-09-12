@@ -1,0 +1,172 @@
+<app-page-wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('ABOUT')"
+  (loadingDone)="entered.set(true)"
+>
+  <div
+    class="page"
+    [style.padding-left.px]="metrics.paddingLeft()"
+    [style.padding-right.px]="metrics.paddingRight()"
+    [style.padding-top.px]="metrics.paddingTop()"
+  >
+    <div class="content" [style.width.px]="metrics.contentWidth()">
+      <!-- Cabecera: frase de presentación + retrato -->
+      <header class="about-header" [class.is-compact]="isCompact()">
+        <div class="catch" [style.width.px]="descriptionWidth()">
+          @for (line of ['ABOUT_DEV_CATCH_LINE_1', 'ABOUT_DEV_CATCH_LINE_2', 'ABOUT_DEV_CATCH_LINE_4', 'ABOUT_DEV_CATCH_LINE_5']; track line) {
+            <app-slide-box-text
+              class="catch__line"
+              [text]="i18n.translate($any(line))"
+              [play]="entered()"
+              [maxWidth]="descriptionWidth()"
+              [style.font-size.px]="catchLineSize()"
+            />
+          }
+        </div>
+
+        <img
+          class="portrait"
+          [src]="portraitSrc"
+          alt="Daniel León"
+          [style.width.px]="isCompact() ? null : portraitWidth()"
+        />
+      </header>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+
+      <!-- /01 Historia -->
+      <section [appRevealOnScroll]="0.18" #story="reveal">
+        <app-content-builder
+          [number]="'/01 '"
+          [section]="i18n.translate('ABOUT_DEV_STORY').toUpperCase()"
+          [title]="i18n.translate('ABOUT_DEV_STORY_TITLE')"
+          [play]="story.visible()"
+        >
+          @for (p of ['ABOUT_DEV_STORY_CONTENT_1', 'ABOUT_DEV_STORY_CONTENT_2', 'ABOUT_DEV_STORY_CONTENT_3']; track p) {
+            <app-slide-up [play]="story.visible()" [style.max-width.px]="metrics.bodyWidth()">
+              <p class="body-text">{{ i18n.translate($any(p)) }}</p>
+            </app-slide-up>
+          }
+        </app-content-builder>
+      </section>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+
+      <!-- /02 Tecnología -->
+      <section [appRevealOnScroll]="0.16" #tech="reveal">
+        <app-content-builder
+          [number]="'/02 '"
+          [section]="i18n.translate('ABOUT_DEV_TECHNOLOGY').toUpperCase()"
+          [title]="i18n.translate('ABOUT_DEV_TECHNOLOGY_TITLE')"
+          [play]="tech.visible()"
+        >
+          <app-slide-up [play]="tech.visible()" [style.max-width.px]="metrics.bodyWidth()">
+            <p class="body-text">{{ i18n.translate('ABOUT_DEV_TECHNOLOGY_CONTENT') }}</p>
+          </app-slide-up>
+
+          <div footer class="tech" [class.is-stacked]="viewport.isMobileOrTablet()">
+            <div class="tech__column tech__column--mobile">
+              <app-slide-box-text
+                class="tech__title"
+                [text]="i18n.translate('MOBILE_TECH')"
+                [play]="tech.visible()"
+              />
+              <ul class="tech__list tech__list--single">
+                @for (item of technologies().mobile; track item) {
+                  <li>
+                    <app-slide-up [play]="tech.visible()">
+                      <span>{{ item }}</span>
+                    </app-slide-up>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="tech__column tech__column--other">
+              <app-slide-box-text
+                class="tech__title"
+                [text]="i18n.translate('OTHER_TECH')"
+                [play]="tech.visible()"
+              />
+              <ul class="tech__list tech__list--grid">
+                @for (item of technologies().other; track item) {
+                  <li>
+                    <app-slide-up [play]="tech.visible()">
+                      <span>{{ item }}</span>
+                    </app-slide-up>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        </app-content-builder>
+      </section>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+
+      <!-- /03 Contacto -->
+      <section [appRevealOnScroll]="0.16" #contact="reveal">
+        <app-content-builder
+          [number]="'/03 '"
+          [section]="i18n.translate('ABOUT_DEV_CONTACT').toUpperCase()"
+          [title]="i18n.translate('ABOUT_DEV_CONTACT_SOCIAL')"
+          [play]="contact.visible()"
+        >
+          <div class="socials">
+            @for (social of socials(); track social.url; let last = $last) {
+              <app-line-through-text
+                [text]="social.name"
+                [play]="contact.visible()"
+                [hasSlideBoxAnimation]="true"
+                [underlinedByDefault]="true"
+                (tapped)="openSocial(social.url)"
+              />
+              @if (!last) {
+                <span class="slash">/</span>
+              }
+            }
+          </div>
+
+          <div footer class="email-block">
+            <app-slide-box-text
+              class="email-block__title"
+              [text]="i18n.translate('ABOUT_DEV_CONTACT_EMAIL')"
+              [play]="contact.visible()"
+            />
+            <app-line-through-text
+              class="email-block__link"
+              [text]="email"
+              [play]="contact.visible()"
+              [hasSlideBoxAnimation]="true"
+              (tapped)="openEmail()"
+            />
+          </div>
+        </app-content-builder>
+      </section>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+
+      <!-- Cita final -->
+      <section class="quote" [appRevealOnScroll]="0.16" #quote="reveal">
+        <app-slide-box-text
+          class="quote__text"
+          [text]="i18n.translate('FAMOUS_QUOTE')"
+          [play]="quote.visible()"
+          [maxWidth]="metrics.contentWidth()"
+          [textAlign]="'center'"
+          [style.font-size.px]="quoteSize()"
+        />
+        <app-slide-box-text
+          class="quote__author"
+          [text]="'— ' + i18n.translate('FAMOUS_QUOTE_AUTHOR')"
+          [play]="quote.visible()"
+          [style.font-size.px]="quoteAuthorSize()"
+        />
+      </section>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.2)"></div>
+    </div>
+  </div>
+
+  <app-animated-footer (contactTap)="goToContact()" />
+</app-page-wrapper>

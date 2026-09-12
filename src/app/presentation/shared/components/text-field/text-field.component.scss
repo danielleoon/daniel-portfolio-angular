@@ -1,0 +1,54 @@
+@use '../../../theme' as theme;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+// El original reserva siempre el hueco del error (lo pinta en blanco cuando no
+// hay fallo) para que el formulario no dé saltos al validar.
+.error {
+  display: block;
+  font-family: theme.$font-visuelt;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: theme.$color-white;
+}
+
+.error.is-visible {
+  color: theme.$color-error-red;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 8px;
+  font-family: theme.$font-visuelt;
+  font-size: 16px;
+  font-weight: 400;
+  color: theme.$color-letter;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid theme.$color-grey;
+  outline: none;
+  resize: vertical;
+  transition:
+    border-color 200ms theme.$curve-ease,
+    background-color 200ms theme.$curve-ease;
+}
+
+:host(.is-filled) input,
+:host(.is-filled) textarea {
+  background-color: theme.$color-light-green;
+}
+
+input:focus,
+textarea:focus {
+  border-bottom-color: theme.$color-black;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: theme.$color-grey-600;
+}

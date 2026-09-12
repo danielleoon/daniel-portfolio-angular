@@ -1,0 +1,55 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+}
+
+.content {
+  max-width: 100%;
+}
+
+.heading {
+  font-family: theme.$font-visuelt;
+  font-weight: 700;
+  line-height: 1.18;
+  color: theme.$color-letter;
+}
+
+.intro {
+  margin: 0;
+  font-family: theme.$font-visuelt;
+  font-weight: 300;
+  line-height: 2;
+  color: theme.$color-grey-700;
+}
+
+.form-wrap {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// El pie de esta página es la versión simple sobre fondo oscuro.
+.footer-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 20vh;
+  padding: 40px 20px;
+  background-color: theme.$color-letter;
+}

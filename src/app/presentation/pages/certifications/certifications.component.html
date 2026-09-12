@@ -1,0 +1,41 @@
+<app-page-wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('CERTIFICATIONS')"
+  (loadingDone)="entered.set(true)"
+>
+  <app-page-header [heading]="i18n.translate('CERTIFICATIONS')" [play]="entered()" />
+
+  <div
+    class="page"
+    [style.padding-left.px]="metrics.paddingLeft()"
+    [style.padding-right.px]="metrics.paddingRight()"
+    [style.padding-top.px]="metrics.paddingTop()"
+    [appRevealOnScroll]="0.4"
+    #list="reveal"
+  >
+    <div class="grid" [style.width.px]="contentWidth()">
+      @for (item of certifications(); track item.url; let i = $index) {
+        <button
+          type="button"
+          class="card"
+          [class.is-visible]="list.visible()"
+          [style.--card-delay.ms]="stagger(i)"
+          [style.width.px]="cardWidth(item)"
+          (click)="open(item.url)"
+        >
+          <img [src]="item.image" [alt]="item.title" loading="lazy" />
+          <span class="card__overlay">
+            <span class="card__title">{{ item.title }}</span>
+            <span class="card__awarded">{{ item.awardedBy }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+
+  <div class="footer-block">
+    <app-simple-footer />
+  </div>
+</app-page-wrapper>

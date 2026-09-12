@@ -1,0 +1,90 @@
+<app-page-wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('CONTACT')"
+  (loadingDone)="entered.set(true)"
+>
+  <div
+    class="page"
+    [style.padding-left.px]="metrics.paddingLeft()"
+    [style.padding-right.px]="paddingRight()"
+    [style.padding-top.px]="paddingTop()"
+  >
+    <div class="content" [style.width.px]="contentWidth()">
+      <app-slide-box-text
+        class="heading"
+        [text]="i18n.translate('GET_IN_TOUCH')"
+        [play]="entered()"
+        [style.font-size.px]="headingSize()"
+      />
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.05)"></div>
+
+      <app-slide-up [play]="entered()">
+        <p class="intro" [style.font-size.px]="bodySize()">
+          {{ i18n.translate('CONTACT_MSG') }}
+        </p>
+      </app-slide-up>
+
+      <div class="spacer" [style.height.px]="metrics.spacer(0.05)"></div>
+
+      <!-- El formulario entra deslizándose desde abajo, como el SlideTransition
+           del original (Interval 0.6–1.0 sobre 700 ms). -->
+      <app-slide-up class="form-wrap" [play]="entered()" [delay]="420" [duration]="280">
+        <form class="form" (submit)="$event.preventDefault(); submit()">
+          <app-text-field
+            [value]="values().name"
+            [placeholder]="i18n.translate('YOUR_NAME')"
+            [errorText]="i18n.translate('NAME_ERROR_MSG')"
+            [hasError]="showError('name')"
+            [filled]="valid().name"
+            (valueChange)="update('name', $event)"
+          />
+          <app-text-field
+            [type]="'email'"
+            [value]="values().email"
+            [placeholder]="i18n.translate('EMAIL')"
+            [errorText]="i18n.translate('EMAIL_ERROR_MSG')"
+            [hasError]="showError('email')"
+            [filled]="valid().email"
+            (valueChange)="update('email', $event)"
+          />
+          <app-text-field
+            [value]="values().subject"
+            [placeholder]="i18n.translate('SUBJECT')"
+            [errorText]="i18n.translate('SUBJECT_ERROR_MSG')"
+            [hasError]="showError('subject')"
+            [filled]="valid().subject"
+            (valueChange)="update('subject', $event)"
+          />
+          <app-text-field
+            [multiline]="true"
+            [value]="values().message"
+            [placeholder]="i18n.translate('MESSAGE')"
+            [errorText]="i18n.translate('MESSAGE_ERROR_MSG')"
+            [hasError]="showError('message')"
+            [filled]="valid().message"
+            (valueChange)="update('message', $event)"
+          />
+
+          <div class="actions">
+            <app-outline-button
+              [title]="i18n.translate('SEND_MESSAGE').toUpperCase()"
+              [width]="buttonWidth()"
+              [height]="56"
+              [buttonColor]="'#2e2e2e'"
+              [borderColor]="'#2e2e2e'"
+              [onHoverColor]="'#ffffff'"
+              (pressed)="submit()"
+            />
+          </div>
+        </form>
+      </app-slide-up>
+    </div>
+  </div>
+
+  <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
+
+  <div class="footer-block">
+    <app-simple-footer />
+  </div>
+</app-page-wrapper>

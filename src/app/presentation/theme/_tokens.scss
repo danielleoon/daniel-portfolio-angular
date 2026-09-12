@@ -39,6 +39,7 @@ $curve-fast-out-slow-in: cubic-bezier(0.4, 0, 0.2, 1);
 $curve-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 $curve-ease-in: cubic-bezier(0.42, 0, 1, 1);
 $curve-ease-out: cubic-bezier(0, 0, 0.58, 1);
+$curve-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
 $curve-fast-linear-to-slow-ease-in: cubic-bezier(0.18, 1, 0.04, 1);
 
 @mixin mobile {

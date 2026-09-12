@@ -96,10 +96,9 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
 
   // Footer
   COPYRIGHT: {
-    en: `© 2024 Built by ${DEV_NAME},`,
-    es: `© 2024 Desarrollado por ${DEV_NAME},`,
+    en: `© 2024 Built by ${DEV_NAME}`,
+    es: `© 2024 Desarrollado por ${DEV_NAME}`,
   },
-  DESIGNED_BY: { en: 'Designed by Julius G.', es: 'Diseñado por Julius G.' },
   BUILT_WITH: { en: 'Built with Angular', es: 'Desarrollado con Angular' },
   WORK_TOGETHER: { en: 'Get in Touch', es: 'Ponte en contacto conmigo' },
   AVAILABLE_FOR_FREELANCE: {
@@ -211,6 +210,4 @@ export const ContactInfo = {
   githubUrl: 'https://github.com/danielleoon',
   linkedInUrl:
     'https://www.linkedin.com/in/jos%C3%A9-daniel-le%C3%B3n-s%C3%A1nchez-880a00136/',
-  designLink:
-    'https://www.behance.net/gallery/63574251/Personal-Portfolio-Website-Design',
 } as const;

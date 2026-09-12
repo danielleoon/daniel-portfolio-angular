@@ -1,0 +1,39 @@
+<app-page-wrapper
+  [selectedRoute]="route"
+  [selectedPageName]="i18n.translate('WORKS')"
+  [hasSideTitle]="false"
+  (loadingDone)="entered.set(true)"
+>
+  <app-page-header [heading]="i18n.translate('WORKS')" [play]="entered()" />
+
+  @if (isCompact()) {
+    <div class="projects projects--stacked">
+      @for (project of projects(); track project.routeId; let i = $index) {
+        <app-project-item-sm
+          [project]="project"
+          [projectNumber]="projectNumber(i)"
+          (opened)="openProject(project)"
+        />
+        <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+      }
+    </div>
+  } @else {
+    <div class="projects projects--overlapped" [style.height.px]="stackHeight()">
+      @for (project of projects(); track project.routeId; let i = $index) {
+        <app-project-item-lg
+          [style.top.px]="subHeight() * i"
+          [style.z-index]="stackZIndex(i)"
+          [project]="project"
+          [projectNumber]="projectNumber(i)"
+          [itemHeight]="itemHeight()"
+          [subHeight]="subHeight()"
+          (opened)="openProject(project)"
+        />
+      }
+    </div>
+  }
+
+  <div class="spacer" [style.height.px]="metrics.spacer(0.25)"></div>
+
+  <app-animated-footer (contactTap)="goToContact()" />
+</app-page-wrapper>

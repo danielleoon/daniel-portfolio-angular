@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.spacer {
+  width: 100%;
+}
+
+// Las tarjetas se solapan: cada una avanza solo el 75 % de su propia altura.
+.projects--overlapped {
+  position: relative;
+  width: 100%;
+}
+
+.projects--overlapped app-project-item-lg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
