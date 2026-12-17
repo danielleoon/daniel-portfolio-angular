@@ -1,0 +1,287 @@
+@use '../../theme' as theme;
+
+:host {
+  display: block;
+}
+
+.lens {
+  font-family: theme.$font-visuelt;
+  color: theme.$color-letter;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8b8b8b;
+}
+
+.title {
+  margin: 14px 0 0;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.chip {
+  padding: 11px 20px;
+  border-radius: 100px;
+  font-size: 15px;
+  color: theme.$color-grey-700;
+  background: theme.$color-white;
+  box-shadow: inset 0 0 0 1px theme.$color-grey;
+  transition: background-color 250ms ease, color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 1px theme.$color-grey-300;
+  }
+
+  &.is-active {
+    color: theme.$color-white;
+    background: theme.$color-letter;
+    box-shadow: inset 0 0 0 1px theme.$color-letter;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 36px;
+  align-items: start;
+
+  @include theme.mobile-or-tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Editor: la ficha del perfil escrita como código.
+.editor ::selection {
+  background: theme.$color-selection-bg-dark;
+  color: #fff;
+}
+
+.editor {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #141518;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.editor__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #1c1d21;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot--r { background: #ff5f57; }
+.dot--y { background: #febc2e; }
+.dot--g { background: #28c840; }
+
+.editor__file {
+  margin-left: 10px;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #8b8f98;
+}
+
+.editor__code {
+  margin: 0;
+  min-height: 300px;
+  padding: 20px 22px 24px 0;
+  overflow-x: auto;
+  font: 400 14px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+
+  @include theme.mobile {
+    font-size: 12px;
+  }
+}
+
+// Sangría colgante: si una línea se parte, continúa alineada con el código, no con el número.
+.line {
+  display: block;
+  padding-left: 44px;
+  text-indent: -44px;
+}
+
+.ln {
+  text-indent: 0;
+  display: inline-block;
+  width: 44px;
+  padding-right: 16px;
+  text-align: right;
+  color: #4b4f57;
+  user-select: none;
+}
+
+.tk-key { color: #c792ea; }
+.tk-str { color: #b9f18c; }
+.tk-num { color: #f78c6c; }
+.tk-punct { color: #89ddff; }
+.tk-comment { color: #6a737d; font-style: italic; }
+.tk-plain { color: #e6e6e6; }
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #b9f18c;
+  animation: blink 900ms steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+// Proyectos que respaldan el perfil.
+.proof__label {
+  margin: 4px 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: theme.$color-grey-500;
+}
+
+.proof__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid theme.$color-grey;
+}
+
+.proof__item {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 4px;
+  text-align: left;
+  border-bottom: 1px solid theme.$color-grey;
+  animation: enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 2px;
+    width: 0;
+    background: var(--accent, theme.$color-letter);
+    transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover::before { width: 100%; }
+  &:hover .proof__arrow { transform: translateX(4px); opacity: 1; }
+  &:hover .proof__title { transform: translateX(4px); }
+}
+
+li:nth-child(2) .proof__item { animation-delay: 60ms; }
+li:nth-child(3) .proof__item { animation-delay: 120ms; }
+li:nth-child(4) .proof__item { animation-delay: 180ms; }
+li:nth-child(5) .proof__item { animation-delay: 240ms; }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.proof__index {
+  font-size: 13px;
+  color: theme.$color-grey-500;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.proof__title {
+  font-size: 22px;
+  font-weight: 700;
+  transition: transform 300ms ease;
+}
+
+.proof__meta {
+  font-size: 13px;
+  color: theme.$color-grey-600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.proof__arrow {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: theme.$color-letter;
+  stroke-width: 1.6;
+  opacity: 0.35;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+// Cifras.
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid theme.$color-grey;
+
+  @include theme.mobile-or-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat__value {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__label {
+  font-size: 14px;
+  color: theme.$color-grey-600;
+}
+
+.hint {
+  margin: 28px 0 0;
+  font-size: 13px;
+  color: theme.$color-grey-500;
+}

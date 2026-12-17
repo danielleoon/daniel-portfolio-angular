@@ -17,7 +17,7 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
   PRIVACY_POLICY: { en: 'Privacy Policy', es: 'Política de Privacidad' },
   PROJECT: { en: 'Project', es: 'Proyecto' },
   CONTACT: { en: 'Contact', es: 'Contacto' },
-  DOWNLOAD: { en: 'Download CV', es: 'Descarga CV' },
+  DOWNLOAD: { en: 'Download CV', es: 'Descargar CV' },
   LANGUAGE_LABEL: { en: 'Language', es: 'Idioma' },
 
   // Home. El titular no menciona años de experiencia a propósito: son los
@@ -112,8 +112,12 @@ export const UI_TEXT: Record<TranslationKey, LocalizedText> = {
     es: 'Soy ingeniero en sistemas embebidos y software full stack por la Universidad Mondragón México. Construyo aplicaciones móviles y web de extremo a extremo: defino la arquitectura, desarrollo la interfaz y el backend, y me encargo de que todo se integre con los sistemas que ya existen.',
   },
   ABOUT_DEV_STORY_CONTENT_2: {
-    en: 'I have worked with teams at Bosch, Siemens, LeanCe Logistics and IENTC, in industrial and telecom environments where software has to work on the floor: intermittent connectivity, shared devices and users who cannot stop the line to file a ticket.',
-    es: 'He trabajado con equipos de Bosch, Siemens, LeanCe Logistics e IENTC, en entornos industriales y de telecomunicaciones donde el software tiene que funcionar en piso: conectividad intermitente, dispositivos compartidos y usuarios que no pueden detener la línea para levantar un ticket.',
+    en: 'I joined IENTC in 2025 as a mobile developer and in October 2026 I was promoted to project coordinator at Lulunet, the IENTC subsidiary that brings home internet to houses, buildings and new developments across Mexico. I lead a team of 4, manage projects and requirements, keep coding in Angular and Flutter, and design the new flows that make the operation run better.',
+    es: 'Entré a IENTC en 2025 como desarrollador móvil y en octubre de 2026 me ascendieron a coordinador de proyectos en Lulunet, la subsidiaria de IENTC que lleva internet residencial a casas, edificios y desarrollos en construcción en toda la República. Dirijo un equipo de 4 personas, gestiono proyectos y requerimientos, sigo programando en Angular y Flutter, y diseño los nuevos flujos que hacen que la operación funcione mejor.',
+  },
+  ABOUT_DEV_STORY_CONTENT_2B: {
+    en: 'Before that I worked with teams at Bosch, Siemens and LeanCe Logistics, in industrial environments where software has to work on the floor: intermittent connectivity, shared devices and users who cannot stop the line to file a ticket.',
+    es: 'Antes trabajé con equipos de Bosch, Siemens y LeanCe Logistics, en entornos industriales donde el software tiene que funcionar en piso: conectividad intermitente, dispositivos compartidos y usuarios que no pueden detener la línea para levantar un ticket.',
   },
   ABOUT_DEV_STORY_CONTENT_3: {
     en: 'What interests me is the detail nobody notices: the flow that prevents a data-entry error, the screen that loads in under a second, the process that stops being done on paper. That is where an app stops being a demo and starts being used.',

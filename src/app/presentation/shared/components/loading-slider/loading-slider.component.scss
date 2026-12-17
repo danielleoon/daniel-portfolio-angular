@@ -4,7 +4,7 @@
   left: 0;
   width: 100vw;
   height: 100dvh;
-  background-color: var(--slider-color, #2e2e2e);
+  background-color: var(--slider-color, var(--c-slider));
   transform-origin: left center;
   transform: scaleX(0);
   pointer-events: none;

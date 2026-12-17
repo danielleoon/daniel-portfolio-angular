@@ -78,45 +78,54 @@ function toProject(seed: ProjectSeed, language: LanguageCode): Project {
 const REFAC: ProjectSeed = {
   id: 'refac',
   title: 'Refac',
-  platform: 'Web',
+  subtitle: {
+    en: 'Reverse auction for auto parts: ask for the part, let sellers compete.',
+    es: 'Subasta inversa de autopartes: pides la pieza y los vendedores compiten.',
+  },
+  platform: 'iOS / Android / Web',
   category: { en: 'Marketplace', es: 'Marketplace' },
   designer: 'Daniel León',
   primaryColor: '#2E5086',
   navSelectedTitleColor: '#2E5086',
   appLogoColor: '#2E5086',
   image: AssetPath.refacCover,
+  coverUrl: AssetPath.refacHero,
   projectAssets: [
-    AssetPath.refac1,
-    AssetPath.refac2,
-    AssetPath.refac3,
-    AssetPath.refac4,
+    AssetPath.refacApp,
+    AssetPath.refac3d,
+    AssetPath.refacEcosystem,
+    AssetPath.refacWeb,
+    AssetPath.refacHow,
+    AssetPath.refacTrust,
+    AssetPath.refacPromo,
   ],
   portfolioDescription: {
-    en: 'A marketplace for collision auto parts that I designed and built end to end, on my own: public site, seller panel, admin panel, API, database and production infrastructure.',
-    es: 'Marketplace de autopartes de colisión que diseñé y construí de extremo a extremo, yo solo: sitio público, panel de vendedor, panel de administración, API, base de datos e infraestructura de producción.',
+    en: 'A reverse-auction marketplace for collision auto parts that I designed and built end to end, on my own: two Flutter apps (buyers and sellers), a 3D website, an admin panel and the API with payments and shipping behind them.',
+    es: 'Marketplace de subasta inversa de autopartes de colisión que diseñé y construí de extremo a extremo, yo solo: dos apps Flutter (compradores y vendedores), un sitio web en 3D, un panel de administración y la API con pagos y envíos detrás.',
   },
   problem: {
-    en: 'Buying a collision part means calling yard after yard: no comparable prices, no stock visibility and no guarantee the part arrives as described. The money moves before anyone has seen the piece.',
-    es: 'Comprar una pieza de colisión significa llamar a yonke tras yonke: sin precios comparables, sin saber qué hay en existencia y sin garantía de que la pieza llegue como la describieron. El dinero se mueve antes de que nadie haya visto la refacción.',
+    en: 'Buying a collision part means calling yard after yard or asking in WhatsApp groups: no comparable prices, no stock visibility and no guarantee the part arrives as described. The money moves before anyone has seen the piece.',
+    es: 'Comprar una pieza de colisión significa llamar a yonke tras yonke o preguntar en grupos de WhatsApp: sin precios comparables, sin saber qué hay en existencia y sin garantía de que la pieza llegue como la describieron. El dinero se mueve antes de que nadie haya visto la refacción.',
   },
   impact: [
-    { en: '14 functional modules in production scope, from catalog to dispute handling.', es: '14 módulos funcionales, del catálogo a la gestión de disputas.' },
-    { en: 'Payments held in escrow and released only after delivery, so neither side carries the risk alone.', es: 'Pagos retenidos en garantía que se liberan solo tras la entrega, para que ninguna de las dos partes cargue sola con el riesgo.' },
-    { en: 'Separate DEV and PROD environments with deployment automated through GitHub Actions.', es: 'Entornos DEV y PROD separados, con despliegue automatizado por GitHub Actions.' },
+    { en: 'The buyer asks once and salvage yards, parts stores and junkyards compete with price, shipping and reputation in plain sight.', es: 'El comprador pide una sola vez y desarmaderos, refaccionarias y yonkes compiten con precio, envío y reputación a la vista.' },
+    { en: 'Payment is held and released to the seller only after delivery, so neither side carries the risk alone.', es: 'El pago se retiene y se libera al vendedor solo tras la entrega, para que ninguna de las dos partes cargue sola con el riesgo.' },
+    { en: 'Shipping labels, rates and tracking come from DHL Express inside the order, with no manual step.', es: 'Guía, tarifa y rastreo de DHL Express se generan dentro del pedido, sin pasos manuales.' },
+    { en: 'A 215-endpoint API migrated from JavaScript to TypeScript with the same contract, so the live apps never noticed.', es: 'Una API de 215 endpoints migrada de JavaScript a TypeScript con el mismo contrato, sin que las apps en producción lo notaran.' },
   ],
   architecture: {
-    en: 'React single-page app against a versioned REST API (/api/v1) on Node.js and Express, with MySQL for persistence. The API is versioned from day one so the web client and a future mobile client can evolve without breaking each other.',
-    es: 'Aplicación React contra una API REST versionada (/api/v1) sobre Node.js y Express, con MySQL como persistencia. La API nace versionada para que el cliente web y un futuro cliente móvil puedan evolucionar sin romperse entre sí.',
+    en: 'Two Flutter apps with Clean Architecture and BLoC, a React + Three.js website, an Angular admin panel, and a TypeScript API on Express with Clean Architecture and Prisma over MySQL. Files live in DigitalOcean Spaces (S3); Nginx and PM2 serve separate DEV and PROD environments deployed with GitHub Actions.',
+    es: 'Dos apps Flutter con Clean Architecture y BLoC, un sitio en React + Three.js, un panel de administración en Angular y una API en TypeScript sobre Express con Clean Architecture y Prisma sobre MySQL. Los archivos viven en DigitalOcean Spaces (S3); Nginx y PM2 sirven entornos DEV y PROD separados, desplegados con GitHub Actions.',
   },
   highlights: [
-    { en: 'Bearer Token authentication with roles separating buyer, seller and administrator.', es: 'Autenticación por Bearer Token con roles que separan comprador, vendedor y administrador.' },
-    { en: 'Escrow payment flow with post-delivery release, refunds and fraud prevention.', es: 'Flujo de pago en garantía con liberación tras la entrega, reembolsos y prevención de fraude.' },
-    { en: 'Buyer-seller chat so the negotiation stays inside the platform and on record.', es: 'Chat entre comprador y vendedor para que la negociación quede dentro de la plataforma y registrada.' },
-    { en: 'DigitalOcean droplet with Nginx as reverse proxy, PM2 for process management and Spaces for object storage.', es: 'Droplet en DigitalOcean con Nginx como proxy inverso, PM2 para gestión de procesos y Spaces como almacenamiento de objetos.' },
+    { en: 'Payments and seller payouts with Stripe Connect, plus refunds and an internal ledger.', es: 'Pagos y pagos a vendedores con Stripe Connect, más reembolsos y un ledger contable interno.' },
+    { en: 'JWT authentication with rotating refresh tokens and reuse detection, coexisting with legacy sessions so nobody was logged out.', es: 'Autenticación JWT con refresh rotativo y detección de reuso, conviviendo con las sesiones anteriores para que nadie perdiera su sesión.' },
+    { en: 'AI with a strict JSON schema to estimate part dimensions and vehicle compatibility, with a fallback when the service is unavailable.', es: 'IA con esquema JSON estricto para estimar dimensiones de la pieza y compatibilidad con vehículos, con respaldo cuando el servicio no está disponible.' },
+    { en: 'Scheduled jobs for expired offers, payouts, deliveries and shipping deadlines; API documented with Swagger and tested with Vitest and Supertest.', es: 'Tareas programadas para ofertas vencidas, pagos, entregas y plazos de envío; API documentada con Swagger y probada con Vitest y Supertest.' },
   ],
   isLive: true,
   webUrl: 'https://refac.mx',
-  technologyUsed: 'React · Node.js · Express · MySQL · DigitalOcean',
+  technologyUsed: 'Flutter · React · Three.js · Angular · TypeScript · Express · Prisma · MySQL · Stripe · DHL API · OpenAI · DigitalOcean',
 };
 
 const BOSCH_INV: ProjectSeed = {
@@ -238,7 +247,8 @@ const LEANCEAF: ProjectSeed = {
   navSelectedTitleColor: '#212455',
   appLogoColor: '#273061',
   image: AssetPath.leanceafCover,
-  projectAssets: [AssetPath.leanceaf1, AssetPath.leanceaf2, AssetPath.leanceaf3],
+  coverUrl: AssetPath.leanceafHero,
+  projectAssets: [AssetPath.leanceafCapture, AssetPath.leanceafEvidence, AssetPath.leanceaf1, AssetPath.leanceaf2, AssetPath.leanceaf3],
   portfolioDescription: {
     en: 'Asset inventory for industrial plants, with IoT devices feeding tracking and capture in real time. Published on Google Play.',
     es: 'Inventario de activos para plantas industriales, con dispositivos IoT alimentando el rastreo y la captura en tiempo real. Publicada en Google Play.',
@@ -276,7 +286,10 @@ const LEANCEPREV: ProjectSeed = {
   navTitleColor: '#273061',
   navSelectedTitleColor: '#273061',
   image: AssetPath.leanceprevCover,
+  coverUrl: AssetPath.leanceprevHero,
   projectAssets: [
+    AssetPath.leanceprevCapture,
+    AssetPath.leanceprevList,
     AssetPath.leanceprev1,
     AssetPath.leanceprev2,
     AssetPath.leanceprev3,
@@ -316,8 +329,9 @@ const NOUMI: ProjectSeed = {
   navTitleColor: '#585391',
   navSelectedTitleColor: '#585391',
   appLogoColor: '#585391',
-  image: AssetPath.noumi1,
-  projectAssets: [AssetPath.noumi2],
+  image: AssetPath.noumiCover,
+  coverUrl: AssetPath.noumiHero,
+  projectAssets: [AssetPath.noumiApp, AssetPath.noumiJourney, AssetPath.noumi2],
   portfolioDescription: {
     en: 'Daily emotional tracking, journaling and personal metrics. Published on Google Play and the App Store, with a companion website.',
     es: 'Seguimiento emocional diario, journaling y métricas personales. Publicada en Google Play y App Store, con web acompañante.',
@@ -355,8 +369,9 @@ const LULUNET_VENTAS: ProjectSeed = {
   navTitleColor: '#000000',
   navSelectedTitleColor: '#EDFF00',
   appLogoColor: '#000000',
-  image: AssetPath.lulunetSales1,
-  projectAssets: [AssetPath.lulunetSales2],
+  image: AssetPath.lulunetCover,
+  coverUrl: AssetPath.lulunetHero,
+  projectAssets: [AssetPath.lulunetFlow, AssetPath.lulunetSteps, AssetPath.lulunetSales2],
   portfolioDescription: {
     en: 'The tool internet sales reps use to close a contract on the doorstep. Published on Google Play.',
     es: 'La herramienta con la que los vendedores de internet cierran un contrato en la puerta del cliente. Publicada en Google Play.',
@@ -370,8 +385,8 @@ const LULUNET_VENTAS: ProjectSeed = {
     { en: 'The contract is completed in a single visit instead of requiring a return trip.', es: 'El contrato se completa en una sola visita en lugar de exigir un segundo viaje.' },
   ],
   architecture: {
-    en: 'Flutter with Clean Architecture and a step-by-step flow: each screen asks for one thing and validates it before moving on, because a form that fails at the end loses the sale.',
-    es: 'Flutter con Clean Architecture y un flujo paso a paso: cada pantalla pide una cosa y la valida antes de avanzar, porque un formulario que falla al final pierde la venta.',
+    en: 'Flutter with Clean Architecture and BLoC, on a serverless AWS backend (Lambda and S3) with MongoDB. The flow is step by step: each screen asks for one thing and validates it before moving on, because a form that fails at the end loses the sale.',
+    es: 'Flutter con Clean Architecture y BLoC, sobre un backend serverless en AWS (Lambda y S3) con MongoDB. El flujo es paso a paso: cada pantalla pide una cosa y la valida antes de avanzar, porque un formulario que falla al final pierde la venta.',
   },
   highlights: [
     { en: 'Designed for daylight readability: high contrast and large touch targets.', es: 'Diseñada para leerse a plena luz: alto contraste y objetivos táctiles grandes.' },
@@ -380,45 +395,96 @@ const LULUNET_VENTAS: ProjectSeed = {
   isOnPlayStore: true,
   playStoreUrl:
     'https://play.google.com/store/apps/details?id=mx.lulunet.sales.app&hl=es',
-  technologyUsed: 'Flutter · Clean Architecture',
+  technologyUsed: 'Flutter · BLoC · AWS Lambda · S3 · MongoDB',
 };
 
 const ARSE_POLIZAS_JURIDICAS: ProjectSeed = {
   id: 'arse-polizas-juridicas',
-  title: {
-    en: 'Contract Automation System',
-    es: 'Automatización de Contratos',
+  title: 'ARSE',
+  subtitle: {
+    en: 'Lease contracts, policies and promissory notes, generated instead of copied.',
+    es: 'Contratos, pólizas y pagarés de arrendamiento que se generan, no que se copian.',
   },
-  platform: 'Web + Android / iOS',
-  category: { en: 'Legal document SaaS', es: 'SaaS legal documental' },
-  primaryColor: '#0F172A',
-  navTitleColor: '#0F172A',
-  navSelectedTitleColor: '#0F172A',
-  appLogoColor: '#0F172A',
-  image: AssetPath.works,
-  projectAssets: [],
+  platform: 'Web · Flutter + Angular',
+  category: { en: 'Legal tech · SaaS', es: 'Legal tech · SaaS' },
+  designer: 'Daniel León',
+  primaryColor: '#0F273D',
+  navTitleColor: '#0F273D',
+  navSelectedTitleColor: '#2B5590',
+  appLogoColor: '#0F273D',
+  image: AssetPath.arseCover,
+  coverUrl: AssetPath.arseHero,
+  projectAssets: [AssetPath.arse1, AssetPath.arse5, AssetPath.arse2, AssetPath.arse4, AssetPath.arse3],
   portfolioDescription: {
-    en: 'Full-stack system for a legal insurance firm that generates and manages contracts and legal policies, replacing a process done document by document.',
-    es: 'Sistema full stack para una firma de seguros jurídicos que genera y gestiona contratos y pólizas, sustituyendo un proceso que se hacía documento por documento.',
+    en: 'Full-stack system for ARSE, a lease-insurance firm: one case file generates the contract, the policy, the promissory notes, the receipt, the background report, the photo annex and the handover certificate.',
+    es: 'Sistema full stack para ARSE, firma de pólizas jurídicas de arrendamiento: un solo expediente genera el contrato, la póliza, los pagarés, el recibo, el dictamen, el anexo de imágenes y el acta de entrega.',
   },
   problem: {
-    en: 'Every policy was written by opening a previous contract, editing it by hand and saving it under a new name. Clauses drifted between copies, and finding which version a client actually signed meant opening folders one by one.',
-    es: 'Cada póliza se redactaba abriendo un contrato anterior, editándolo a mano y guardándolo con otro nombre. Las cláusulas se desviaban entre copias, y averiguar qué versión firmó realmente un cliente implicaba abrir carpetas una por una.',
+    en: 'Every policy was written by opening a previous contract, editing it by hand and saving it under a new name. Clauses drifted between copies, legally required bold text got lost, and finding which version a client actually signed meant opening folders one by one.',
+    es: 'Cada póliza se redactaba abriendo un contrato anterior, editándolo a mano y guardándolo con otro nombre. Las cláusulas se desviaban entre copias, las negritas que exige el formato se perdían y averiguar qué versión firmó un cliente implicaba abrir carpetas una por una.',
   },
   impact: [
+    { en: 'Data is captured once and feeds 7 documents, generated as PDF directly in the browser.', es: 'Los datos se capturan una vez y alimentan 7 documentos, generados en PDF directamente en el navegador.' },
     { en: 'Eliminated the document-by-document manual process the firm had been running on.', es: 'Eliminó el proceso manual documento por documento con el que venía operando la firma.' },
-    { en: 'Every contract is generated from the same versioned template, so clauses stop drifting between copies.', es: 'Cada contrato se genera desde la misma plantilla versionada, así las cláusulas dejan de desviarse entre copias.' },
+    { en: 'Every action on a contract is logged with user and time, and each user only sees what their role allows.', es: 'Cada acción sobre un contrato queda registrada con usuario y hora, y cada usuario solo ve lo que su rol le permite.' },
+    { en: 'Migrated from Flutter Web to Angular without breaking saved links, backed by 54 unit tests that check output parity with the previous version.', es: 'Migrado de Flutter Web a Angular sin romper los enlaces guardados, respaldado por 54 pruebas unitarias que verifican que la salida sea idéntica a la versión anterior.' },
   ],
   architecture: {
-    en: 'Two interfaces over one shared Node.js backend: a Flutter app for the field and an Angular panel for the office. I designed the SQL data model so a contract, its version and its signatory are separate entities rather than a file with a name.',
-    es: 'Dos interfaces sobre un mismo backend en Node.js: una app Flutter para campo y un panel Angular para oficina. Diseñé el modelo de datos en SQL para que un contrato, su versión y su firmante sean entidades separadas y no un archivo con un nombre.',
+    en: 'Angular with Clean Architecture per feature (domain → data → application → presentation), signal-based stores and repositories injected as DI tokens, so the UI can run against mocks. It talks to a versioned REST API (/api/v1) in Node.js and Express over MySQL, with documents in S3-compatible storage. Dev and prod are separate environments behind Nginx on DigitalOcean.',
+    es: 'Angular con Clean Architecture por módulo (domain → data → application → presentation), stores con signals y repositorios inyectados como tokens de DI, de modo que la interfaz puede correr contra mocks. Consume una API REST versionada (/api/v1) en Node.js y Express sobre MySQL, con los documentos en almacenamiento compatible con S3. Dev y prod son entornos separados detrás de Nginx en DigitalOcean.',
   },
   highlights: [
-    { en: 'Documents stored in S3-compatible object storage, kept out of the database and served through signed access.', es: 'Documentos en almacenamiento de objetos compatible con S3, fuera de la base de datos y servidos mediante acceso firmado.' },
-    { en: 'One backend serving two very different clients without duplicating business rules.', es: 'Un solo backend sirviendo a dos clientes muy distintos sin duplicar las reglas de negocio.' },
-    { en: 'Infrastructure on DigitalOcean, provisioned and deployed by me.', es: 'Infraestructura en DigitalOcean, aprovisionada y desplegada por mí.' },
+    { en: 'Rich-text clause editor with {{variables}} and mandatory bold fragments that survive any edit, covered by stress tests.', es: 'Editor de cláusulas con {{variables}} y negritas obligatorias que sobreviven a cualquier edición, cubiertas por pruebas de estrés.' },
+    { en: 'Three contract templates (condominium, standalone, commercial) plus policy and background-check templates.', es: 'Tres plantillas de contrato (condominio, sin condominio, local) más las de póliza y dictamen de investigación.' },
+    { en: 'Admin, editor and read-only roles enforced by route guards; OTP password recovery and email reminders through Resend.', es: 'Roles de administrador, editor y solo lectura aplicados con guards; recuperación de contraseña por OTP y recordatorios por correo con Resend.' },
+    { en: 'Scheduled jobs with node-cron, Helmet and bcrypt on the API, and a deploy script that backs up the live build before every release.', es: 'Tareas programadas con node-cron, Helmet y bcrypt en la API, y un script de despliegue que respalda la versión activa antes de cada publicación.' },
   ],
-  technologyUsed: 'Flutter · Angular · Node.js · SQL · DigitalOcean',
+  technologyUsed: 'Angular · Flutter · TypeScript · Tailwind CSS · Node.js · Express · MySQL · S3 · Nginx · DigitalOcean',
+};
+
+const AUTOCARE: ProjectSeed = {
+  id: 'autocare',
+  title: 'AutoCare · Voltra',
+  subtitle: {
+    en: 'The digital logbook of your car, with an AI assistant that knows it.',
+    es: 'El expediente digital de tu auto, con un asistente de IA que lo conoce.',
+  },
+  platform: 'iOS / Android / Web',
+  category: { en: 'Mobile · Full stack · AI', es: 'Móvil · Full stack · IA' },
+  designer: 'Daniel León',
+  primaryColor: '#0B111C',
+  navTitleColor: '#0B111C',
+  navSelectedTitleColor: '#FF8A3D',
+  appLogoColor: '#0B111C',
+  image: AssetPath.autocareCover,
+  coverUrl: AssetPath.autocareHero,
+  projectAssets: [AssetPath.autocare1, AssetPath.autocare2, AssetPath.autocare3, AssetPath.autocare4],
+  portfolioDescription: {
+    en: 'Product built end to end: a Flutter app and a TypeScript API that keep every service, expense, reminder and document of a vehicle, plus an AI assistant that answers questions about it.',
+    es: 'Producto construido de punta a punta: una app en Flutter y una API en TypeScript que guardan cada servicio, gasto, recordatorio y documento de un vehículo, más un asistente de IA que responde dudas sobre él.',
+  },
+  problem: {
+    en: 'A car\'s history lives in glovebox receipts, workshop stickers and memory. Owners forget when the oil is due, do not know how much the car really costs per kilometre and lose the documents they need when selling it or renewing insurance.',
+    es: 'La historia de un auto vive en notas de la guantera, calcomanías del taller y la memoria del dueño. Se olvida cuándo toca el cambio de aceite, no se sabe cuánto cuesta realmente por kilómetro y los documentos se pierden justo cuando hay que venderlo o renovar el seguro.',
+  },
+  impact: [
+    { en: 'One place for several vehicles: mileage, maintenance history, expenses, reminders and documents.', es: 'Un solo lugar para varios vehículos: kilometraje, historial de mantenimiento, gastos, recordatorios y documentos.' },
+    { en: 'Vehicle health score computed from maintenance, reminders, documentation and history, with concrete suggestions to improve it.', es: 'Índice de salud del vehículo calculado con mantenimiento, recordatorios, documentación e historial, con sugerencias concretas para mejorarlo.' },
+    { en: 'Cost of ownership by month, by category and per kilometre, with a monthly trend.', es: 'Costo de propiedad por mes, por categoría y por kilómetro, con tendencia mensual.' },
+    { en: 'REST API with 74 routes across 12 modules, documented with Swagger.', es: 'API REST con 74 rutas en 12 módulos, documentada con Swagger.' },
+  ],
+  architecture: {
+    en: 'Flutter app with Clean Architecture, BLoC with freezed and formz, get_it for dependency injection, go_router with a four-tab shell and a dio client that refreshes tokens. The backend is Node.js with strict TypeScript, Express and Prisma over MySQL 8, organised by module (auth, vehicles, maintenance, expenses, reminders, documents, notifications, subscriptions, AI). The AI layer is provider-agnostic: OpenAI, Anthropic or Google behind one interface, with a mock provider for development.',
+    es: 'App en Flutter con Clean Architecture, BLoC con freezed y formz, get_it para inyección de dependencias, go_router con un shell de cuatro pestañas y un cliente dio que renueva tokens. El backend es Node.js con TypeScript estricto, Express y Prisma sobre MySQL 8, organizado por módulos (auth, vehículos, mantenimiento, gastos, recordatorios, documentos, notificaciones, suscripciones, IA). La capa de IA no depende de un proveedor: OpenAI, Anthropic o Google detrás de una misma interfaz, con un proveedor mock para desarrollo.',
+  },
+  highlights: [
+    { en: 'Own design system shipped as a separate package, with light and dark themes.', es: 'Design system propio publicado como paquete aparte, con tema claro y oscuro.' },
+    { en: 'Spanish and English localization in its own package.', es: 'Localización en español e inglés en su propio paquete.' },
+    { en: 'Environment variables validated with Zod at startup, optional BullMQ queues and Docker for local infrastructure.', es: 'Variables de entorno validadas con Zod al arrancar, colas opcionales con BullMQ y Docker para la infraestructura local.' },
+    { en: 'Subscription plans built into the domain from day one.', es: 'Planes de suscripción integrados en el dominio desde el primer día.' },
+  ],
+  hasBeenReleased: false,
+  technologyUsed: 'Flutter · BLoC · Node.js · TypeScript · Express · Prisma · MySQL · OpenAI / Anthropic / Gemini · Docker',
 };
 
 /**
@@ -430,6 +496,8 @@ const ARSE_POLIZAS_JURIDICAS: ProjectSeed = {
  */
 const ALL_PROJECT_SEEDS: readonly ProjectSeed[] = [
   REFAC,
+  ARSE_POLIZAS_JURIDICAS,
+  AUTOCARE,
   BOSCH_INV,
   BOSCH_SS,
   BOSCH_CERT,
@@ -437,12 +505,13 @@ const ALL_PROJECT_SEEDS: readonly ProjectSeed[] = [
   LEANCEPREV,
   NOUMI,
   LULUNET_VENTAS,
-  ARSE_POLIZAS_JURIDICAS,
 ];
 
 /** Mismo orden que `Data.recentWorks`. */
 const RECENT_WORK_SEEDS: readonly ProjectSeed[] = [
   REFAC,
+  ARSE_POLIZAS_JURIDICAS,
+  AUTOCARE,
   BOSCH_INV,
   BOSCH_SS,
   BOSCH_CERT,

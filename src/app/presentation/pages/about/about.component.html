@@ -24,12 +24,9 @@
           }
         </div>
 
-        <img
-          class="portrait"
-          [src]="portraitSrc"
-          alt="Daniel León"
-          [style.width.px]="isCompact() ? null : portraitWidth()"
-        />
+        <div class="portrait-frame" [appTilt]="5" [style.width.px]="isCompact() ? null : portraitWidth()">
+          <img decoding="async" class="portrait" [src]="portraitSrc" alt="Daniel León" />
+        </div>
       </header>
 
       <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
@@ -42,7 +39,7 @@
           [title]="i18n.translate('ABOUT_DEV_STORY_TITLE')"
           [play]="story.visible()"
         >
-          @for (p of ['ABOUT_DEV_STORY_CONTENT_1', 'ABOUT_DEV_STORY_CONTENT_2', 'ABOUT_DEV_STORY_CONTENT_3']; track p) {
+          @for (p of ['ABOUT_DEV_STORY_CONTENT_1', 'ABOUT_DEV_STORY_CONTENT_2', 'ABOUT_DEV_STORY_CONTENT_2B', 'ABOUT_DEV_STORY_CONTENT_3']; track p) {
             <app-slide-up [play]="story.visible()" [style.max-width.px]="metrics.bodyWidth()">
               <p class="body-text">{{ i18n.translate($any(p)) }}</p>
             </app-slide-up>
@@ -65,20 +62,16 @@
           </app-slide-up>
 
           <div footer class="tech">
-            @for (group of technologyGroups(); track group.label) {
-              <div class="tech__group">
-                <app-slide-box-text
-                  class="tech__title"
-                  [text]="group.label"
-                  [play]="tech.visible()"
-                />
+            @for (group of technologyGroups(); track group.label; let g = $index) {
+              <div class="tech__group" appSpotlight [style.--i]="g">
+                <header class="tech__head">
+                  <span class="tech__index">{{ g + 1 < 10 ? '0' + (g + 1) : g + 1 }}</span>
+                  <app-slide-box-text class="tech__title" [text]="group.label" [play]="tech.visible()" />
+                  <span class="tech__count">{{ group.items.length }}</span>
+                </header>
                 <ul class="tech__list">
-                  @for (item of group.items; track item) {
-                    <li>
-                      <app-slide-up [play]="tech.visible()">
-                        <span>{{ item }}</span>
-                      </app-slide-up>
-                    </li>
+                  @for (item of group.items; track item; let i = $index) {
+                    <li class="pill" [class.is-in]="tech.visible()" [style.--d.ms]="g * 60 + i * 35">{{ item }}</li>
                   }
                 </ul>
               </div>

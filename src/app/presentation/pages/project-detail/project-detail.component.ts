@@ -21,6 +21,7 @@ import { SlideBoxTextComponent } from '../../shared/components/slide-box-text/sl
 import { SlideUpComponent } from '../../shared/components/slide-up/slide-up.component';
 import { StoreBadgeComponent } from '../../shared/components/store-badge/store-badge.component';
 import { WaveLineComponent } from '../../shared/components/wave-line/wave-line.component';
+import { ParallaxDirective } from '../../shared/directives/pointer-effects.directive';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 
 const WAVE_HEIGHT = 100;
@@ -41,10 +42,12 @@ const WAVE_HEIGHT = 100;
     StoreBadgeComponent,
     WaveLineComponent,
     RevealOnScrollDirective,
+    ParallaxDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.scss',
+  host: { '(document:keydown)': 'onKey($event)' },
 })
 export class ProjectDetailComponent {
   protected readonly route = AppRoute.projectDetail;
@@ -60,6 +63,25 @@ export class ProjectDetailComponent {
 
   protected readonly entered = signal(false);
   protected readonly nextHovered = signal(false);
+  /** Índice de la captura ampliada, o `null` si el visor está cerrado. */
+  protected readonly zoom = signal<number | null>(null);
+
+  /** Stack del proyecto, una píldora por tecnología. */
+  protected readonly stack = computed(() =>
+    (this.detail()?.project.technologyUsed ?? '')
+      .split('·')
+      .map((item) => item.trim())
+      .filter(Boolean),
+  );
+
+  protected onKey(event: KeyboardEvent): void {
+    const index = this.zoom();
+    if (index === null) return;
+    const total = this.detail()?.project.projectAssets.length ?? 0;
+    if (event.key === 'Escape') this.zoom.set(null);
+    if (event.key === 'ArrowRight') this.zoom.set((index + 1) % total);
+    if (event.key === 'ArrowLeft') this.zoom.set((index - 1 + total) % total);
+  }
 
   protected readonly detail = computed(() => {
     const routeId = this.params()?.get('routeId') ?? '';

@@ -25,6 +25,7 @@ import { LineThroughTextComponent } from '../../shared/components/line-through-t
 import { SlideBoxTextComponent } from '../../shared/components/slide-box-text/slide-box-text.component';
 import { SlideUpComponent } from '../../shared/components/slide-up/slide-up.component';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
+import { SpotlightDirective, TiltDirective } from '../../shared/directives/pointer-effects.directive';
 
 /**
  * Port de `AboutPage`: cabecera con retrato y tres bloques numerados
@@ -33,6 +34,8 @@ import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scrol
 @Component({
   selector: 'app-about',
   imports: [
+    SpotlightDirective,
+    TiltDirective,
     PageWrapperComponent,
     AnimatedFooterComponent,
     ContentBuilderComponent,

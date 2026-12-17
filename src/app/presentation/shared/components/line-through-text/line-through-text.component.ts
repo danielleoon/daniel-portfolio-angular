@@ -50,7 +50,7 @@ import { SlideBoxTextComponent } from '../slide-box-text/slide-box-text.componen
 })
 export class LineThroughTextComponent {
   readonly text = input.required<string>();
-  readonly lineColor = input('#2e2e2e');
+  readonly lineColor = input('var(--c-letter)');
   readonly lineThickness = input(2);
   readonly duration = input(Durations.hover);
   readonly underlinedByDefault = input(false);
@@ -59,8 +59,8 @@ export class LineThroughTextComponent {
   readonly offset = input(0.15);
   readonly hasSlideBoxAnimation = input(false);
   readonly play = input(false);
-  readonly slideBoxColor = input('#2e2e2e');
-  readonly slideBoxCoverColor = input('#f9f9f9');
+  readonly slideBoxColor = input('var(--c-letter)');
+  readonly slideBoxCoverColor = input('var(--c-primary)');
 
   readonly tapped = output<void>();
 

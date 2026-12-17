@@ -9,8 +9,8 @@
   justify-content: center;
   width: var(--btn-width, 120px);
   height: var(--btn-height, 44px);
-  background-color: var(--btn-hover, #2e2e2e);
-  border: 1px solid var(--btn-border, #2e2e2e);
+  background-color: var(--btn-hover, var(--c-letter));
+  border: 1px solid var(--btn-border, var(--c-letter));
   overflow: hidden;
 }
 
@@ -34,7 +34,7 @@
   padding: 0 8px;
   font-size: 12px;
   font-weight: 400;
-  color: var(--btn-hover, #2e2e2e);
+  color: var(--btn-hover, var(--c-letter));
   transition: color 200ms var(--btn-easing);
 }
 

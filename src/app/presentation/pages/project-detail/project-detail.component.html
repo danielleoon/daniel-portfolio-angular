@@ -9,9 +9,9 @@
     (loadingDone)="entered.set(true)"
   >
     <!-- Portada a pantalla completa -->
-    <header class="cover">
+    <header class="cover" appParallax>
       @if (info.project.hasCover) {
-        <img class="cover__image" [src]="info.project.coverUrl" [alt]="info.project.title" />
+        <img decoding="async" class="cover__image" [src]="info.project.coverUrl" [alt]="info.project.title" />
       } @else {
         <span
           class="cover__image cover__image--branded"
@@ -60,7 +60,7 @@
           class="about__title"
           [text]="i18n.translate('ABOUT_PROJECT')"
           [play]="about.visible()"
-          [coverColor]="'#ffffff'"
+          [coverColor]="'var(--c-white)'"
         />
 
         <app-slide-up
@@ -79,7 +79,7 @@
               class="case__label"
               [text]="i18n.translate('THE_PROBLEM')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <p class="case__text">{{ info.project.problem }}</p>
@@ -91,7 +91,7 @@
               class="case__label"
               [text]="i18n.translate('THE_RESULT')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <ul class="case__impact">
               @for (item of info.project.impact; track item) {
@@ -114,7 +114,7 @@
               class="case__label"
               [text]="i18n.translate('THE_ARCHITECTURE')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <p class="case__text">{{ info.project.architecture }}</p>
@@ -127,7 +127,7 @@
                 class="case__label"
                 [text]="i18n.translate('TECHNICAL_DECISIONS')"
                 [play]="about.visible()"
-                [coverColor]="'#ffffff'"
+                [coverColor]="'var(--c-white)'"
               />
               <ul class="case__notes">
                 @for (item of info.project.highlights; track item) {
@@ -148,7 +148,7 @@
               class="fact__title"
               [text]="i18n.translate('PLATFORM')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <span class="fact__value">{{ info.project.platform }}</span>
@@ -160,7 +160,7 @@
               class="fact__title"
               [text]="i18n.translate('CATEGORY')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <span class="fact__value">{{ info.project.category }}</span>
@@ -172,7 +172,7 @@
               class="fact__title"
               [text]="i18n.translate('AUTHOR')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <span class="fact__value">{{ i18n.translate('DEV_NAME') }}</span>
@@ -186,7 +186,7 @@
               class="fact__title"
               [text]="i18n.translate('DESIGNER')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
             <app-slide-up [play]="about.visible()">
               <span class="fact__value">{{ info.project.designer }}</span>
@@ -200,11 +200,13 @@
               class="fact__title"
               [text]="i18n.translate('TECHNOLOGY_USED')"
               [play]="about.visible()"
-              [coverColor]="'#ffffff'"
+              [coverColor]="'var(--c-white)'"
             />
-            <app-slide-up [play]="about.visible()">
-              <span class="fact__value">{{ info.project.technologyUsed }}</span>
-            </app-slide-up>
+            <ul class="stack">
+              @for (tech of stack(); track tech; let i = $index) {
+                <li class="stack__pill" [class.is-in]="about.visible()" [style.--d.ms]="i * 45">{{ tech }}</li>
+              }
+            </ul>
           </div>
         }
 
@@ -217,9 +219,9 @@
                 [height]="linkButtonStart()"
                 [targetWidth]="linkButtonWidth()"
                 [borderRadius]="100"
-                [color]="'#e8e8e8'"
-                [imageColor]="'#000000'"
-                [titleColor]="'#000000'"
+                [color]="'var(--c-grey-100)'"
+                [imageColor]="'var(--c-black)'"
+                [titleColor]="'var(--c-black)'"
                 (tapped)="open(info.project.webUrl)"
               />
             </app-slide-up>
@@ -232,9 +234,9 @@
                 [height]="linkButtonStart()"
                 [targetWidth]="linkButtonWidth()"
                 [borderRadius]="100"
-                [color]="'#e8e8e8'"
-                [imageColor]="'#000000'"
-                [titleColor]="'#000000'"
+                [color]="'var(--c-grey-100)'"
+                [imageColor]="'var(--c-black)'"
+                [titleColor]="'var(--c-black)'"
                 (tapped)="open(info.project.gitHubUrl)"
               />
             </app-slide-up>
@@ -269,8 +271,24 @@
     <div class="spacer" [style.height.px]="metrics.spacer(0.15)"></div>
 
     <!-- Álbum de capturas -->
-    @for (asset of info.project.projectAssets; track asset) {
-      <img class="album__item" [src]="asset" [alt]="info.project.title" loading="lazy" />
+    <div class="album">
+      @for (asset of info.project.projectAssets; track asset; let i = $index) {
+        <figure
+          class="album__item"
+          [attr.data-cursor]="i18n.language() === 'es' ? 'ampliar' : 'zoom'"
+          (click)="zoom.set(i)"
+        >
+          <img decoding="async" [src]="asset" [alt]="info.project.title" loading="lazy" />
+        </figure>
+      }
+    </div>
+
+    @if (zoom() !== null) {
+      <div class="lightbox" role="dialog" aria-modal="true" (click)="zoom.set(null)">
+        <img decoding="async" [src]="info.project.projectAssets[zoom()!]" [alt]="info.project.title" (click)="$event.stopPropagation()" />
+        <span class="lightbox__count">{{ zoom()! + 1 }} / {{ info.project.projectAssets.length }}</span>
+        <span class="lightbox__hint">← →  ·  esc</span>
+      </div>
     }
 
     <!-- Siguiente proyecto -->
@@ -290,22 +308,22 @@
           <h2
             class="next__title"
             [style.font-size.px]="nextTitleSize()"
-            [style.color]="nextHovered() ? next.primaryColor : '#000000'"
+            [style.color]="nextHovered() ? next.primaryColor : 'var(--c-black)'"
           >
             {{ next.title }}
           </h2>
           <app-bubble-button
             [title]="i18n.translate('VIEW_PROJECT')"
             [borderRadius]="100"
-            [color]="'#e8e8e8'"
-            [imageColor]="'#000000'"
-            [titleColor]="'#000000'"
+            [color]="'var(--c-grey-100)'"
+            [imageColor]="'var(--c-black)'"
+            [titleColor]="'var(--c-black)'"
             (tapped)="goToNext(next)"
           />
         </div>
 
         <div class="next__cover" [style.height.px]="nextCoverHeight()">
-          <img
+          <img decoding="async"
             [src]="next.coverUrl"
             [alt]="next.title"
             loading="lazy"

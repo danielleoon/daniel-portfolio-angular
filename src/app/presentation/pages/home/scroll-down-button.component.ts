@@ -10,7 +10,7 @@ import { TintedIconComponent } from '../../shared/components/tinted-icon/tinted-
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="label">{{ i18n.translate('SCROLL_DOWN').toUpperCase() }}</span>
-    <app-tinted-icon [src]="arrowSrc" [color]="'#2e2e2e'" [width]="24" [height]="24" />
+    <app-tinted-icon [src]="arrowSrc" [color]="'var(--c-letter)'" [width]="24" [height]="24" />
   `,
   styleUrl: './scroll-down-button.component.scss',
 })

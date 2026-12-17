@@ -1,3 +1,5 @@
+import { DotFieldComponent } from '../../shared/interactive/dot-field.component';
+import { MagneticDirective, TiltDirective } from '../../shared/directives/pointer-effects.directive';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,7 +27,7 @@ import { ScrollDownButtonComponent } from './scroll-down-button.component';
  */
 @Component({
   selector: 'app-home-header',
-  imports: [
+  imports: [DotFieldComponent, MagneticDirective, TiltDirective, 
     SlideBoxTextComponent,
     SlideUpComponent,
     BubbleButtonComponent,

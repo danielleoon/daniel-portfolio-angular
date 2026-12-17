@@ -1,0 +1,58 @@
+<section class="lens" [style.padding-left.px]="sideMargin()" [style.padding-right.px]="sideMargin()">
+  <p class="eyebrow">{{ t('eyebrow') }}</p>
+  <h2 class="title">{{ t('title') }}</h2>
+
+  <div class="chips" role="tablist" [attr.aria-label]="t('title')">
+    @for (lens of lenses; track lens.id) {
+      <button
+        type="button"
+        role="tab"
+        class="chip"
+        [class.is-active]="lens.id === activeId()"
+        [attr.aria-selected]="lens.id === activeId()"
+        (click)="select(lens.id)"
+      >
+        {{ label(lens) }}
+      </button>
+    }
+  </div>
+
+  <div class="grid">
+    <div class="editor" [appTilt]="3" role="tabpanel">
+      <header class="editor__bar">
+        <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+        <span class="editor__file">{{ active().file }}</span>
+      </header>
+      <pre class="editor__code"><code>@for (line of visibleCode(); track $index; let n = $index; let last = $last) {<span class="line"><span class="ln">{{ n + 1 }}</span>@for (seg of line; track $index) {<span [class]="'tk-' + seg[0]">{{ seg[1] }}</span>}@if (typing() && last) {<span class="caret"></span>}</span>}</code></pre>
+    </div>
+
+    <div class="proof">
+      <p class="proof__label">{{ t('proof') }}</p>
+      <ol class="proof__list">
+        @for (project of proof(); track project.routeId; let i = $index) {
+          <li>
+            <button type="button" class="proof__item" data-cursor="ver" (click)="open(project)" [style.--accent]="project.primaryColor">
+              <span class="proof__index">0{{ i + 1 }}</span>
+              <span class="proof__body">
+                <span class="proof__title">{{ project.title }}</span>
+                <span class="proof__meta">{{ project.category }} · {{ project.platform }}</span>
+              </span>
+              <svg class="proof__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+
+  <div class="stats">
+    @for (stat of stats(); track stat.label) {
+      <div class="stat">
+        <span class="stat__value">{{ statValue(stat.value) }}{{ stat.suffix }}</span>
+        <span class="stat__label">{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+
+  <p class="hint">{{ t('hint') }}</p>
+</section>

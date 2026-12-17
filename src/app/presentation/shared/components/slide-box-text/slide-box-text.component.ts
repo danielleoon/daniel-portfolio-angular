@@ -48,8 +48,8 @@ export class SlideBoxTextComponent {
   readonly play = input(false);
   /** Ancho máximo antes de que el texto rompa línea (`width` en Flutter). */
   readonly maxWidth = input<number | null>(null);
-  readonly boxColor = input('#2e2e2e');
-  readonly coverColor = input('#f9f9f9');
+  readonly boxColor = input('var(--c-letter)');
+  readonly coverColor = input('var(--c-primary)');
   readonly textAlign = input<'left' | 'center' | 'right'>('left');
   /**
    * El subrayado se aplica aquí dentro a propósito: `text-decoration` no se

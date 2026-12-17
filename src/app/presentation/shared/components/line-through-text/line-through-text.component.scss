@@ -27,7 +27,7 @@
   width: 100%;
   height: var(--line-thickness, 2px);
   margin-top: calc(var(--line-thickness, 2px) * -1);
-  background-color: var(--line-color, #2e2e2e);
+  background-color: var(--line-color, var(--c-letter));
   transform: scaleX(0);
   // Al salir, el origen vuelve a la derecha y la línea se "borra" desde la
   // izquierda, igual que la línea de cobertura del widget original.

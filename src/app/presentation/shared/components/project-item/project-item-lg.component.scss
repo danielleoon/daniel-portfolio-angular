@@ -11,7 +11,7 @@
 
 .text-block {
   width: 100%;
-  background-color: rgba(238, 238, 238, 0.35);
+  background-color: var(--hero-tint);
   transition: background-color 300ms theme.$curve-ease;
 }
 
@@ -133,6 +133,6 @@
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  color: theme.$color-white;
+  color: theme.$color-on-media;
   mix-blend-mode: difference;
 }

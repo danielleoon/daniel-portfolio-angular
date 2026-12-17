@@ -1,7 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
   computed,
+  viewChild,
   inject,
   signal,
 } from '@angular/core';
@@ -50,6 +55,39 @@ export class ExperienceComponent {
   private readonly getExperience = inject(GetExperienceUseCase);
 
   protected readonly entered = signal(false);
+
+  private readonly timeline = viewChild<ElementRef<HTMLElement>>('timeline');
+  private readonly zone = inject(NgZone);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    // La línea de tiempo se llena hasta la mitad de la pantalla mientras se
+    // recorre la página; se escribe como variable CSS, fuera de la zona.
+    afterNextRender(() => {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const element = this.timeline()?.nativeElement;
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        const progress = (window.innerHeight * 0.55 - rect.top) / rect.height;
+        element.style.setProperty('--progress', `${Math.min(Math.max(progress, 0), 1)}`);
+      };
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      this.zone.runOutsideAngular(() => {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+      });
+      update();
+      this.destroyRef.onDestroy(() => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      });
+    });
+  }
 
   protected readonly experiences = computed<readonly Experience[]>(() =>
     this.getExperience.execute(this.i18n.language()),

@@ -24,7 +24,7 @@ export class LoadingSliderComponent {
   readonly play = input(false);
   /** `true`: crece de izquierda a derecha. `false`: se retira hacia la derecha. */
   readonly forward = input(true);
-  readonly color = input('#2e2e2e');
+  readonly color = input('var(--c-slider)');
   readonly duration = input(Durations.pageSlider);
 
   protected readonly easing = Curves.fastLinearToSlowEaseIn;

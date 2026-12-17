@@ -65,3 +65,66 @@
   // El original desplaza el enlace un 5 % al pasar el ratón.
   transform: translateX(5%);
 }
+
+// Terminal incrustada: texto a la izquierda, consola a la derecha.
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 64px;
+
+  &.is-compact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.console__eyebrow {
+  margin: 0;
+  font: 600 12px/1 'VisueltPro', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--c-grey-500);
+}
+
+.console__title {
+  margin: 14px 0 0;
+  font: 700 clamp(30px, 3.6vw, 48px)/1.1 'VisueltPro', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--c-letter);
+}
+
+.console__body {
+  margin: 20px 0 0;
+  font: 300 17px/1.8 'VisueltPro', sans-serif;
+  color: var(--c-grey-750);
+}
+
+.console__keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+  font: 400 14px/1 'VisueltPro', sans-serif;
+  color: var(--c-grey-600);
+
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    margin-right: 6px;
+    padding: 0 7px;
+    border: 1px solid rgb(var(--ink) / 0.18);
+    border-bottom-width: 2px;
+    border-radius: 7px;
+    background: var(--c-white);
+    font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--c-letter);
+  }
+}
+
+.console__term {
+  display: block;
+  min-width: 0;
+}

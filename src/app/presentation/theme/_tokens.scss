@@ -1,24 +1,31 @@
-// Paleta portada de `values/colors.dart`.
-$color-primary: #f9f9f9;
-$color-secondary: #757575;
-$color-accent: #ffffff;
-$color-accent-2: #eeeeee;
-$color-letter: #2e2e2e;
+// Paleta portada de `values/colors.dart`, ahora como variables CSS: el tema
+// oscuro (html.theme-dark, en styles.scss) solo cambia sus valores.
+$color-primary: var(--c-primary);
+$color-secondary: var(--c-secondary);
+$color-accent: var(--c-accent);
+$color-accent-2: var(--c-accent-2);
+$color-letter: var(--c-letter);
 
-$color-white: #ffffff;
-$color-black: #000000;
-$color-black-100: #303030;
-$color-text-selection: #1c00ff;
+$color-white: var(--c-white);
+$color-black: var(--c-black);
+$color-black-100: var(--c-black-100);
+// Blanco que no cambia con el tema: texto sobre fotos y portadas de proyectos.
+$color-on-media: #ffffff;
+$color-surface-dark: var(--c-surface-dark);
+$color-on-dark: var(--c-on-dark);
+// Fondo del texto seleccionado; blanco translúcido en paneles oscuros.
+$color-selection-bg: var(--c-letter);
+$color-selection-bg-dark: rgba(255, 255, 255, 0.2);
 
-$color-grey: #e1e1e1;
-$color-grey-100: #e8e8e8;
-$color-grey-300: #b6b7b9;
-$color-grey-500: #868585;
-$color-grey-550: #8f8e8e;
-$color-grey-600: #757575;
-$color-grey-700: #515151;
-$color-grey-750: #474747;
-$color-grey-800: #3d3d3d;
+$color-grey: var(--c-grey);
+$color-grey-100: var(--c-grey-100);
+$color-grey-300: var(--c-grey-300);
+$color-grey-500: var(--c-grey-500);
+$color-grey-550: var(--c-grey-550);
+$color-grey-600: var(--c-grey-600);
+$color-grey-700: var(--c-grey-700);
+$color-grey-750: var(--c-grey-750);
+$color-grey-800: var(--c-grey-800);
 
 $color-light-green: #e4ffe1;
 $color-error-red: #ff2019;

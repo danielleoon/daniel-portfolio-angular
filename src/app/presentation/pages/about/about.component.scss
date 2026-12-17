@@ -39,13 +39,15 @@
 }
 
 .portrait {
-  border-radius: 30px;
   object-fit: cover;
   height: auto;
 }
 
-.is-compact .portrait {
+.is-compact .portrait-frame {
   width: 100%;
+}
+
+.is-compact .portrait {
   aspect-ratio: 10 / 7;
 }
 
@@ -61,50 +63,110 @@
 // Sección de tecnologías: un bloque por grupo, para que el stack se lea
 // organizado en lugar de como una lista plana de nombres sueltos.
 .tech {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
   width: 100%;
   margin-top: 40px;
 }
 
+// Al pasar sobre un grupo, los demás se atenúan para que destaque.
+.tech:has(.tech__group:hover) .tech__group:not(:hover) {
+  opacity: 0.45;
+}
+
 .tech__group {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid rgb(var(--ink) / 0.1);
+  border-radius: 20px;
+  background: rgb(var(--paper) / 0.92);
+  transition: opacity 300ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -30px rgb(var(--ink) / 0.45);
+  }
+}
+
+.tech__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech__index {
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: theme.$color-grey-750;
 }
 
 .tech__title {
-  flex: none;
-  width: 25%;
+  flex: 1;
   font-family: theme.$font-visuelt;
   font-size: 16px;
   font-weight: 600;
   color: theme.$color-black;
 }
 
-.tech__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  flex: 1;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-family: theme.$font-visuelt;
-  font-size: 15px;
-  font-weight: 400;
+.tech__count {
+  min-width: 26px;
+  padding: 5px 8px;
+  border-radius: 100px;
+  background: rgb(var(--ink) / 0.06);
+  font: 600 11px/1 theme.$font-visuelt;
+  text-align: center;
   color: theme.$color-grey-750;
 }
 
-@include theme.mobile-or-tablet {
-  .tech__group {
-    flex-direction: column;
-    gap: 12px;
+.tech__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pill {
+  padding: 8px 13px;
+  border: 1px solid rgb(var(--ink) / 0.12);
+  border-radius: 100px;
+  background: theme.$color-white;
+  font: 400 14px/1 theme.$font-visuelt;
+  color: var(--c-grey-800);
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transition:
+    opacity 450ms ease var(--d, 0ms),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
   }
 
-  .tech__title {
+  &:hover {
+    background: theme.$color-letter;
+    border-color: theme.$color-letter;
+    color: theme.$color-white;
+    transition-delay: 0ms;
+  }
+}
+
+.portrait-frame {
+  flex: none;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -50px rgb(var(--ink) / 0.6);
+
+  .portrait {
     width: 100%;
+    display: block;
   }
 }
 

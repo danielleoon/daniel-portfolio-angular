@@ -7,8 +7,10 @@
 .hero {
   position: relative;
   width: 100%;
-  // `AppColors.accentColor2.withOpacity(0.35)`
-  background-color: rgba(238, 238, 238, 0.35);
+  // `AppColors.accentColor2.withOpacity(0.35)` sobre el fondo de la página, ya
+  // compuesto y opaco: así la malla global no se ve debajo de la del hero.
+  background-color: theme.$color-primary;
+  background-image: linear-gradient(var(--hero-tint), var(--hero-tint));
   overflow: hidden;
 }
 
@@ -155,3 +157,14 @@
 }
 
 
+
+// Malla interactiva detrás del contenido, por encima de las diagonales.
+.dot-field {
+  z-index: 0;
+}
+
+// En tema oscuro los logos de las empresas pasan a monocromo claro: algunos
+// (LeanCe, IENTC) son oscuros y se perderían sobre el fondo.
+:host-context(html.theme-dark) .logos__item img {
+  filter: brightness(0) invert(0.88);
+}

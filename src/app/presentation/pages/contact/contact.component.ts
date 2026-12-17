@@ -16,6 +16,9 @@ import { OutlineButtonComponent } from '../../shared/components/outline-button/o
 import { SlideBoxTextComponent } from '../../shared/components/slide-box-text/slide-box-text.component';
 import { SlideUpComponent } from '../../shared/components/slide-up/slide-up.component';
 import { TextFieldComponent } from '../../shared/components/text-field/text-field.component';
+import { CommandService } from '../../shared/interactive/command.service';
+import { MagneticDirective, SpotlightDirective } from '../../shared/directives/pointer-effects.directive';
+import { ContactInfo } from '../../../data/datasources/local/ui-text.datasource';
 
 const EMAIL_PATTERN = /^[\w.!#$%&'*+/=?^`{|}~-]+@[\w-]+(?:\.[\w-]+)+$/;
 
@@ -37,6 +40,8 @@ type FieldName = 'name' | 'email' | 'subject' | 'message';
     SlideBoxTextComponent,
     SlideUpComponent,
     TextFieldComponent,
+    MagneticDirective,
+    SpotlightDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.component.html',
@@ -49,6 +54,44 @@ export class ContactComponent {
   protected readonly i18n = inject(LanguageStore);
 
   private readonly sendMessage = inject(SendContactMessageUseCase);
+  private readonly commands = inject(CommandService);
+
+  protected readonly email = ContactInfo.email;
+  protected readonly copied = signal(false);
+  protected readonly sent = signal(false);
+
+  /** Filas de la vista previa: el mensaje tal como viajaría a una API. */
+  protected readonly payload = computed(() => {
+    const v = this.values();
+    const ok = this.valid();
+    const clip = (text: string, max: number) => {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+    };
+    return (['name', 'email', 'subject', 'message'] as const).map((key, index, all) => ({
+      key,
+      value: clip(v[key], key === 'message' ? 90 : 34),
+      ok: ok[key],
+      last: index === all.length - 1,
+    }));
+  });
+
+  protected readonly status = computed(() => {
+    const es = this.i18n.language() === 'es';
+    if (this.sent()) return { code: '202', text: es ? 'Accepted · te respondo pronto' : 'Accepted · I will reply soon', tone: 'ok' };
+    if (this.isFormValid()) return { code: '200', text: es ? 'Listo para enviar' : 'Ready to send', tone: 'ok' };
+    const filled = Object.values(this.valid()).filter(Boolean).length;
+    return { code: '…', text: es ? `Validando · ${filled}/4 campos` : `Validating · ${filled}/4 fields`, tone: 'wait' };
+  });
+
+  protected readonly isSplit = computed(() => !this.viewport.isMobile());
+
+  protected async copyEmail(): Promise<void> {
+    if (await this.commands.copyEmail()) {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 1800);
+    }
+  }
 
   protected readonly entered = signal(false);
 
@@ -84,13 +127,13 @@ export class ContactComponent {
   protected readonly contentWidth = computed(() =>
     this.viewport.responsive({
       xs: this.viewport.assignWidth(0.8),
-      lg: this.viewport.assignWidth(0.6),
+      lg: this.viewport.assignWidth(0.74),
     }),
   );
   protected readonly paddingRight = computed(() =>
     this.viewport.responsive({
       xs: this.viewport.assignWidth(0.1),
-      lg: this.viewport.assignWidth(0.25),
+      lg: this.viewport.assignWidth(0.11),
     }),
   );
   protected readonly paddingTop = computed(() =>
@@ -102,7 +145,7 @@ export class ContactComponent {
   protected readonly buttonWidth = computed(() =>
     this.viewport.responsive({
       xs: this.contentWidth() * 0.6,
-      lg: this.contentWidth() * 0.25,
+      lg: this.contentWidth() * 0.22,
     }),
   );
   protected readonly headingSize = computed(() =>
@@ -128,5 +171,6 @@ export class ContactComponent {
     }
 
     await this.sendMessage.execute(this.values());
+    this.sent.set(true);
   }
 }

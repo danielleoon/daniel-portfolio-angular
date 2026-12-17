@@ -15,6 +15,6 @@ export abstract class ProfileRepository {
   abstract getExperience(language: LanguageCode): readonly Experience[];
   abstract getCertifications(language: LanguageCode): readonly Certification[];
   abstract getTechnologyGroups(language: LanguageCode): readonly TechnologyGroup[];
-  abstract getResume(): { readonly path: string; readonly fileName: string };
+  abstract getResume(language: LanguageCode): { readonly path: string; readonly fileName: string };
   abstract getPrivacyPolicy(language: LanguageCode): readonly LegalSection[];
 }

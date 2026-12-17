@@ -18,6 +18,36 @@ import { PageHeaderComponent } from '../../shared/components/page-header/page-he
 import { ProjectItemLgComponent } from '../../shared/components/project-item/project-item-lg.component';
 import { ProjectItemSmComponent } from '../../shared/components/project-item/project-item-sm.component';
 
+type WorkFilter = 'all' | 'mobile' | 'web' | 'industry' | 'ai';
+
+const has = (value: string | undefined, ...words: string[]) =>
+  words.some((word) => (value ?? '').toLowerCase().includes(word));
+
+/** Filtros del catálogo: se deducen de la plataforma, la categoría y el stack. */
+const FILTERS: readonly {
+  id: WorkFilter;
+  label: { en: string; es: string };
+  match: (project: Project) => boolean;
+}[] = [
+  { id: 'all', label: { en: 'All', es: 'Todos' }, match: () => true },
+  {
+    id: 'mobile',
+    label: { en: 'Mobile', es: 'Móvil' },
+    match: (p) => has(p.platform, 'ios', 'android', 'flutter') || has(p.category, 'móvil', 'mobile'),
+  },
+  { id: 'web', label: { en: 'Web', es: 'Web' }, match: (p) => has(p.platform, 'web') },
+  {
+    id: 'industry',
+    label: { en: 'Industry', es: 'Industria' },
+    match: (p) => has(p.routeId, 'bosch', 'leance'),
+  },
+  {
+    id: 'ai',
+    label: { en: 'AI', es: 'IA' },
+    match: (p) => has(p.technologyUsed, 'openai', 'anthropic', 'gemini') || /\b(ia|ai)\b/i.test(p.category),
+  },
+];
+
 /**
  * Port de `WorksPage`: portada a pantalla completa y el catálogo entero con
  * las mismas tarjetas solapadas de la Home.
@@ -47,9 +77,27 @@ export class WorksComponent {
 
   protected readonly entered = signal(false);
 
-  protected readonly projects = computed<readonly Project[]>(() =>
+  private readonly allProjects = computed<readonly Project[]>(() =>
     this.getAllProjects.execute(this.i18n.language()),
   );
+
+  /** Filtro activo del catálogo. */
+  protected readonly filter = signal<WorkFilter>('all');
+
+  protected readonly filters = computed(() =>
+    FILTERS.map((item) => ({
+      ...item,
+      label: item.label[this.i18n.language()],
+      count: this.allProjects().filter((project) => item.match(project)).length,
+    })).filter((item) => item.count > 0),
+  );
+
+  protected readonly projects = computed<readonly Project[]>(() => {
+    const active = FILTERS.find((item) => item.id === this.filter()) ?? FILTERS[0];
+    return this.allProjects().filter((project) => active.match(project));
+  });
+
+  protected readonly cursorLabel = computed(() => (this.i18n.language() === 'es' ? 'ver' : 'view'));
 
   protected readonly isCompact = computed(() => this.viewport.isMobile());
   protected readonly itemHeight = computed(() => this.viewport.assignHeight(0.4));

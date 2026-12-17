@@ -18,7 +18,7 @@ import { TintedIconComponent } from '../tinted-icon/tinted-icon.component';
   styles: [':host { display: inline-flex; align-items: center; }'],
 })
 export class AppLogoComponent {
-  readonly color = input('#2e2e2e');
+  readonly color = input('var(--c-letter)');
   /** El logo es cuadrado (609×609); el original lo dibuja a 60 px de alto. */
   readonly size = input(60);
 

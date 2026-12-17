@@ -22,7 +22,7 @@ import { LineThroughTextComponent } from '../line-through-text/line-through-text
       <span class="mobile-title">
         <app-line-through-text
           [text]="title().toLowerCase()"
-          [lineColor]="'#ffffff'"
+          [lineColor]="'var(--c-white)'"
           [lineThickness]="4"
           (tapped)="tapped.emit()"
         />
@@ -46,8 +46,8 @@ export class NavItemComponent {
   readonly selected = input(false);
   readonly mobile = input(false);
   readonly play = input(false);
-  readonly titleColor = input('#757575');
-  readonly selectedColor = input('#2e2e2e');
+  readonly titleColor = input('var(--c-grey-600)');
+  readonly selectedColor = input('var(--c-letter)');
 
   readonly tapped = output<void>();
 

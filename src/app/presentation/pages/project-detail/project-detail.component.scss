@@ -21,6 +21,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  // Paralaje: la portada se mueve en sentido contrario al cursor.
+  transform: scale(1.06) translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 // Degradado que oscurece la parte baja para que el título se lea.
@@ -59,7 +62,7 @@
   font-size: 50px;
   font-weight: 700;
   line-height: 1.18;
-  color: theme.$color-white;
+  color: theme.$color-on-media;
   text-shadow:
     0 3px 14px rgba(0, 0, 0, 0.55),
     0 10px 28px rgba(0, 0, 0, 0.35),
@@ -70,7 +73,7 @@
   font-family: theme.$font-visuelt;
   font-size: 16px;
   font-weight: 300;
-  color: theme.$color-white;
+  color: theme.$color-on-media;
   text-shadow:
     0 4px 18px rgba(0, 0, 0, 0.9),
     0 12px 30px rgba(0, 0, 0, 0.7),
@@ -150,10 +153,110 @@
 }
 
 // Álbum
+// Las capturas van de corrido, una pegada a la otra, sin cortes.
+.album {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
 .album__item {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.015);
+  }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+  background: rgba(12, 12, 14, 0.9);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+  animation: lightbox-in 300ms ease both;
+
+  img {
+    max-width: 100%;
+    max-height: 88vh;
+    border-radius: 12px;
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+    cursor: default;
+    animation: lightbox-img 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.lightbox__count,
+.lightbox__hint {
+  position: fixed;
+  bottom: 24px;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lightbox__count { left: 28px; }
+.lightbox__hint { right: 28px; }
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+}
+
+@keyframes lightbox-img {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+// Stack del proyecto.
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack__pill {
+  padding: 8px 14px;
+  border: 1px solid rgb(var(--ink) / 0.14);
+  border-radius: 100px;
+  font: 400 14px/1 theme.$font-visuelt;
+  color: var(--c-grey-800);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 450ms ease var(--d, 0ms),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    background-color 200ms ease,
+    color 200ms ease;
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  &:hover {
+    background: theme.$color-letter;
+    color: theme.$color-white;
+    transition-delay: 0ms;
+  }
 }
 
 // Siguiente proyecto
@@ -231,7 +334,7 @@
   width: 100%;
   min-height: 20vh;
   padding: 40px 20px;
-  background-color: theme.$color-letter;
+  background-color: theme.$color-surface-dark;
 }
 
 .not-found {

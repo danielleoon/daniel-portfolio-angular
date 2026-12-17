@@ -10,7 +10,7 @@
   align-items: center;
   width: 100%;
   min-height: 520px;
-  background-color: theme.$color-letter;
+  background-color: theme.$color-surface-dark;
   overflow: hidden;
 }
 
@@ -43,7 +43,7 @@
   position: relative;
   font-family: theme.$font-visuelt;
   font-weight: 700;
-  color: theme.$color-accent;
+  color: theme.$color-on-dark;
   text-align: center;
 }
 

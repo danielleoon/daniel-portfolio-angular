@@ -54,3 +54,87 @@
   margin-top: 6px;
   fill: theme.$color-black;
 }
+
+// Línea de tiempo: un riel que se llena con el scroll y un nodo por puesto.
+.timeline {
+  position: relative;
+  --rail-x: -56px;
+
+  &.is-compact {
+    --rail-x: -18px;
+  }
+}
+
+.rail {
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  left: var(--rail-x);
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--ink) / 0.1);
+  overflow: hidden;
+}
+
+.rail__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(var(--ink) / 0.25), var(--c-letter));
+  transform-origin: top;
+  transform: scaleY(var(--progress, 0));
+}
+
+.job {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  top: 6px;
+  left: var(--rail-x);
+  width: 14px;
+  height: 14px;
+  margin-left: -6px;
+  border: 2px solid rgb(var(--ink) / 0.25);
+  border-radius: 50%;
+  background: var(--c-primary);
+  transition: border-color 400ms ease, background-color 400ms ease, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.job.is-lit .node {
+  border-color: var(--c-letter);
+  background: var(--c-letter);
+  transform: scale(1.15);
+}
+
+// El puesto actual late suavemente.
+.job.is-current.is-lit .node::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--c-letter);
+  animation: node-pulse 2.2s ease-out infinite;
+}
+
+@keyframes node-pulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+// Las responsabilidades se marcan al pasar el cursor.
+.roles li {
+  border-radius: 8px;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+
+  &:hover {
+    transform: translateX(6px);
+    color: var(--c-letter);
+  }
+}

@@ -8,7 +8,7 @@ import {
   NavItem,
   SocialLink,
 } from '../../../domain/entities';
-import { AssetPath, ResumeFileName } from './asset-paths';
+import { AssetPath, ResumeFileName, ResumeFileNameEs } from './asset-paths';
 import { ContactInfo, UI_TEXT } from './ui-text.datasource';
 
 function t(value: LocalizedText, language: LanguageCode): string {
@@ -37,26 +37,53 @@ const EXPERIENCE_SEEDS: ReadonlyArray<{
   roles: readonly LocalizedText[];
 }> = [
   {
-    company: 'IENTC Telecom',
-    position: { en: 'Flutter & Angular Developer', es: 'Desarrollador Flutter y Angular' },
+    company: 'Lulunet · IENTC Telecom',
+    position: {
+      en: 'Project Coordinator & Full-Stack Developer',
+      es: 'Coordinador de Proyectos y Desarrollador Full Stack',
+    },
     location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
-    duration: { en: 'February 2025 - Present', es: 'Febrero 2025 - Actualidad' },
+    duration: { en: 'October 2026 - Present', es: 'Octubre 2026 - Actualidad' },
     roles: [
       {
-        en: 'I own the entire frontend of the company systems, internal and customer-facing, in Flutter and Angular — from architecture through deployment.',
-        es: 'Soy responsable de todo el frontend de los sistemas de la empresa, internos y de cara a cliente, en Flutter y Angular: desde la arquitectura hasta el despliegue.',
+        en: 'Promoted from mobile developer. I coordinate the projects of Lulunet, the IENTC subsidiary that brings home internet to houses, apartment buildings and new developments across Mexico, and lead a team of 4.',
+        es: 'Ascendido desde desarrollador móvil. Coordino los proyectos de Lulunet, la subsidiaria de IENTC que lleva internet residencial a casas, edificios y desarrollos en construcción en toda la República, y dirijo un equipo de 4 personas.',
+      },
+      {
+        en: 'I act as project manager: I gather and prioritise requirements with the business, turn them into a plan, assign the work and own the delivery.',
+        es: 'Soy el project manager: levanto y priorizo los requerimientos con el negocio, los convierto en un plan, reparto el trabajo y respondo por la entrega.',
+      },
+      {
+        en: 'I am also a hands-on full-stack developer: Angular and Flutter on the frontend (Clean Architecture, BLoC) and a serverless backend on AWS (Lambda, S3) with MongoDB, from architecture through deployment.',
+        es: 'Además desarrollo full stack: Angular y Flutter en el frontend (Clean Architecture, BLoC) y backend serverless en AWS (Lambda, S3) con MongoDB, de la arquitectura al despliegue.',
+      },
+      {
+        en: 'I design new operating flows and drive continuous improvement across areas, so sales, installation and support run with less friction and more traceability.',
+        es: 'Diseño nuevos flujos de operación e impulso la mejora continua entre áreas, para que venta, instalación y soporte funcionen con menos fricción y más trazabilidad.',
+      },
+    ],
+  },
+  {
+    company: 'IENTC Telecom',
+    position: { en: 'Mobile Developer (Flutter)', es: 'Desarrollador Móvil (Flutter)' },
+    location: { en: 'Queretaro - Mexico', es: 'Querétaro - México' },
+    duration: { en: 'February 2025 - October 2026', es: 'Febrero 2025 - Octubre 2026' },
+    roles: [
+      {
+        en: 'I built and published Lulunet Ventas on Google Play: the app field reps use to check coverage, choose a plan and close an internet contract at the customer\'s door.',
+        es: 'Construí y publiqué Lulunet Ventas en Google Play: la app con la que los vendedores en campo consultan cobertura, eligen plan y cierran un contrato de internet en la puerta del cliente.',
       },
       {
         en: 'I applied Clean Architecture and BLoC state management to the Flutter applications so they stay maintainable as the team grows.',
         es: 'Apliqué Clean Architecture y manejo de estado con BLoC en las aplicaciones Flutter para que sigan siendo mantenibles conforme crece el equipo.',
       },
       {
-        en: 'I built the Angular dashboards and internal tools, connected to Node.js backend services.',
-        es: 'Construí los tableros administrativos y las herramientas internas en Angular, conectados a servicios de backend en Node.js.',
+        en: 'I integrated the apps with AWS services (Lambda, S3) and MongoDB, plus maps and camera capture, and designed automation that improved service traceability.',
+        es: 'Integré las apps con servicios de AWS (Lambda, S3) y MongoDB, además de mapas y captura con cámara, y diseñé automatizaciones que mejoraron la trazabilidad del servicio.',
       },
       {
-        en: 'I designed automation that improved service traceability, translating business requirements into solutions the other areas could actually adopt.',
-        es: 'Diseñé automatizaciones que mejoraron la trazabilidad del servicio, traduciendo requerimientos de negocio en soluciones que las demás áreas sí adoptaron.',
+        en: 'I translated business requirements into flows the sales and operations teams actually adopted.',
+        es: 'Traduje requerimientos de negocio en flujos que los equipos de ventas y operación sí adoptaron.',
       },
     ],
   },
@@ -181,6 +208,7 @@ const TECHNOLOGY_GROUPS: ReadonlyArray<{
       'Angular',
       'React',
       'TypeScript',
+      'Tailwind CSS',
       'JavaScript',
       'Node.js',
       'Express',
@@ -195,6 +223,9 @@ const TECHNOLOGY_GROUPS: ReadonlyArray<{
     items: [
       'SQL',
       'MySQL',
+      'MongoDB',
+      'AWS Lambda',
+      'AWS S3 / Spaces',
       'Firebase',
       'DigitalOcean',
       'Nginx',
@@ -211,6 +242,8 @@ const TECHNOLOGY_GROUPS: ReadonlyArray<{
       'Embedded C',
       'RTOS',
       'Raspberry Pi',
+      'Embedded Linux',
+      'IoT',
       'Microcontroladores',
       'PCB Design',
     ],
@@ -220,10 +253,23 @@ const TECHNOLOGY_GROUPS: ReadonlyArray<{
     items: [
       'Clean Architecture',
       'BLoC',
+      'Angular Signals',
       'REST APIs',
+      'Unit testing (Vitest)',
       'Git',
       'CI/CD',
       'Figma',
+    ],
+  },
+  {
+    label: { en: 'Leadership and delivery', es: 'Liderazgo y entrega' },
+    items: [
+      'Project Management',
+      'Requirements Analysis',
+      'Team Leadership',
+      'Process Design',
+      'Continuous Improvement',
+      'Lean / BPS',
     ],
   },
 ];
@@ -341,7 +387,11 @@ export const ProfileDataSource = {
       items: group.items,
     }));
   },
-  resume: () => ({ path: AssetPath.resume, fileName: ResumeFileName }),
+  // Mismo contenido en los dos idiomas: se descarga el del idioma activo.
+  resume: (language: LanguageCode) =>
+    language === 'es'
+      ? { path: AssetPath.resumeEs, fileName: ResumeFileNameEs }
+      : { path: AssetPath.resume, fileName: ResumeFileName },
 
   privacyPolicy(language: LanguageCode): readonly LegalSection[] {
     return PRIVACY_SECTIONS[language];

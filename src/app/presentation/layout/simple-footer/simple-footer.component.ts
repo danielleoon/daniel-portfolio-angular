@@ -13,7 +13,7 @@ import { SocialsComponent } from '../../shared/components/socials/socials.compon
   imports: [SocialsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-socials [links]="socials()" [size]="18" [color]="'#ffffff'" />
+    <app-socials [links]="socials()" [size]="18" [color]="'var(--c-on-dark)'" />
 
     <div class="credits">
       <span class="copyright">© {{ year }} {{ i18n.translate('COPYRIGHT') }}</span>

@@ -11,9 +11,11 @@
     [style.padding-right.px]="metrics.paddingRight()"
     [style.padding-top.px]="metrics.paddingTop()"
   >
-    <div class="content" [style.width.px]="metrics.contentWidth()">
+    <div class="content timeline" #timeline [style.width.px]="metrics.contentWidth()" [class.is-compact]="viewport.isMobile()">
+      <span class="rail" aria-hidden="true"><span class="rail__fill"></span></span>
       @for (item of experiences(); track item.company; let i = $index) {
-        <section [appRevealOnScroll]="0.4" #job="reveal">
+        <section class="job" [appRevealOnScroll]="0.4" #job="reveal" [class.is-lit]="job.visible()" [class.is-current]="i === 0">
+          <span class="node" aria-hidden="true"></span>
           <app-content-builder
             [number]="sectionNumber(i)"
             [section]="item.duration.toUpperCase()"

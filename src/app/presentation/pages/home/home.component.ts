@@ -24,6 +24,10 @@ import { SlideUpComponent } from '../../shared/components/slide-up/slide-up.comp
 import { TintedIconComponent } from '../../shared/components/tinted-icon/tinted-icon.component';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 import { HomeHeaderComponent } from './home-header.component';
+import { TechMarqueeComponent } from './tech-marquee.component';
+import { ProcessTrackComponent } from './process-track.component';
+import { TerminalComponent } from '../../shared/interactive/terminal.component';
+import { EngineeringLensComponent } from './engineering-lens.component';
 import { LoadingHomeComponent } from './loading-home.component';
 
 /**
@@ -39,6 +43,10 @@ import { LoadingHomeComponent } from './loading-home.component';
     PageWrapperComponent,
     AnimatedFooterComponent,
     HomeHeaderComponent,
+    EngineeringLensComponent,
+    TechMarqueeComponent,
+    ProcessTrackComponent,
+    TerminalComponent,
     LoadingHomeComponent,
     ProjectItemLgComponent,
     ProjectItemSmComponent,
@@ -70,6 +78,7 @@ export class HomeComponent {
   );
 
   protected readonly isCompact = computed(() => this.viewport.isMobile());
+  protected readonly cursorLabel = computed(() => (this.i18n.language() === 'es' ? 'ver' : 'view'));
 
   /** La Home solo muestra la animación de bienvenida en la primera visita. */
   protected readonly hasUnveilAnimation = computed(() =>

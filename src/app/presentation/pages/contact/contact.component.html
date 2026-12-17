@@ -29,6 +29,7 @@
 
       <!-- El formulario entra deslizándose desde abajo, como el SlideTransition
            del original (Interval 0.6–1.0 sobre 700 ms). -->
+      <div class="split" [class.is-split]="isSplit()">
       <app-slide-up class="form-wrap" [play]="entered()" [delay]="420" [duration]="280">
         <form class="form" (submit)="$event.preventDefault(); submit()">
           <app-text-field
@@ -71,14 +72,35 @@
               [title]="i18n.translate('SEND_MESSAGE').toUpperCase()"
               [width]="buttonWidth()"
               [height]="56"
-              [buttonColor]="'#2e2e2e'"
-              [borderColor]="'#2e2e2e'"
-              [onHoverColor]="'#ffffff'"
+              [buttonColor]="'var(--c-letter)'"
+              [borderColor]="'var(--c-letter)'"
+              [onHoverColor]="'var(--c-white)'"
               (pressed)="submit()"
             />
           </div>
         </form>
       </app-slide-up>
+
+      <!-- Vista previa en vivo: el mensaje como la petición que lo enviaría. -->
+      <aside class="preview" appSpotlight [class.is-on]="entered()" aria-hidden="true">
+        <header class="preview__bar">
+          <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+          <span class="preview__file">contact.http</span>
+        </header>
+        <pre class="preview__code"><span class="line"><span class="m">POST</span> <span class="p">/api/v1/contact</span></span><span class="line"><span class="h">Content-Type:</span> application/json</span><span class="line">&nbsp;</span><span class="line">{{ '{' }}</span>@for (row of payload(); track row.key) {<span class="line" [class.is-ok]="row.ok">  <span class="k">"{{ row.key }}"</span>: <span class="s">"{{ row.value }}</span>@if (!row.value) {<span class="caret"></span>}<span class="s">"</span>{{ row.last ? '' : ',' }}<span class="check">{{ row.ok ? '✓' : '' }}</span></span>}<span class="line">{{ '}' }}</span></pre>
+        <footer class="preview__status" [attr.data-tone]="status().tone">
+          <span class="status__code">{{ status().code }}</span>
+          <span class="status__text">{{ status().text }}</span>
+        </footer>
+      </aside>
+      </div>
+
+      <div class="direct">
+        <span class="direct__label">{{ i18n.language() === 'es' ? 'O escríbeme directo' : 'Or write to me directly' }}</span>
+        <button type="button" class="direct__email" appMagnetic [attr.data-cursor]="i18n.language() === 'es' ? 'copiar' : 'copy'" (click)="copyEmail()">
+          {{ copied() ? (i18n.language() === 'es' ? 'Copiado ✓' : 'Copied ✓') : email }}
+        </button>
+      </div>
     </div>
   </div>
 

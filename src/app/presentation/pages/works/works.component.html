@@ -6,10 +6,33 @@
 >
   <app-page-header [heading]="i18n.translate('WORKS')" [play]="entered()" />
 
+  <div
+    class="filters"
+    role="tablist"
+    [class.is-on]="entered()"
+    [style.padding-left.px]="metrics.paddingLeft()"
+    [style.padding-right.px]="metrics.paddingRight()"
+  >
+    @for (item of filters(); track item.id) {
+      <button
+        type="button"
+        role="tab"
+        class="filter"
+        [class.is-active]="filter() === item.id"
+        [attr.aria-selected]="filter() === item.id"
+        (click)="filter.set(item.id)"
+      >
+        {{ item.label }}<span class="filter__count">{{ item.count }}</span>
+      </button>
+    }
+  </div>
+
   @if (isCompact()) {
     <div class="projects projects--stacked">
       @for (project of projects(); track project.routeId; let i = $index) {
         <app-project-item-sm
+          class="enter"
+          [attr.data-cursor]="cursorLabel()"
           [project]="project"
           [projectNumber]="projectNumber(i)"
           (opened)="openProject(project)"
@@ -21,6 +44,8 @@
     <div class="projects projects--overlapped" [style.height.px]="stackHeight()">
       @for (project of projects(); track project.routeId; let i = $index) {
         <app-project-item-lg
+          class="enter"
+          [attr.data-cursor]="cursorLabel()"
           [style.top.px]="subHeight() * i"
           [style.z-index]="stackZIndex(i)"
           [project]="project"

@@ -21,6 +21,18 @@
 
   <div class="spacer" [style.height.px]="spacer(0.1)"></div>
 
+  <div [appRevealOnScroll]="0.15" #lensReveal="reveal">
+    <app-engineering-lens [play]="lensReveal.visible()" [sideMargin]="sideMargin()" />
+  </div>
+
+  <div class="spacer" [style.height.px]="spacer(0.06)"></div>
+  <app-tech-marquee />
+
+  <div class="spacer" [style.height.px]="spacer(0.08)"></div>
+  <app-process-track [sideMargin]="sideMargin()" />
+
+  <div class="spacer" [style.height.px]="spacer(0.1)"></div>
+
   <section
     class="works-intro"
     #worksAnchor
@@ -46,6 +58,7 @@
     <div class="projects projects--stacked">
       @for (project of projects(); track project.routeId; let i = $index) {
         <app-project-item-sm
+          [attr.data-cursor]="cursorLabel()"
           [project]="project"
           [projectNumber]="projectNumber(i)"
           (opened)="openProject(project)"
@@ -57,6 +70,7 @@
     <div class="projects projects--overlapped" [style.height.px]="stackHeight()">
       @for (project of projects(); track project.routeId; let i = $index) {
         <app-project-item-lg
+          [attr.data-cursor]="cursorLabel()"
           [style.top.px]="subHeight() * i"
           [style.z-index]="stackZIndex(i)"
           [project]="project"
@@ -82,12 +96,40 @@
       <app-tinted-icon
         class="more__arrow"
         [src]="arrowRightSrc"
-        [color]="'#2e2e2e'"
+        [color]="'var(--c-letter)'"
         [width]="25"
         [height]="25"
         [style.margin-top.px]="linkFontSize() / 2"
       />
     </button>
+  </section>
+
+  <div class="spacer" [style.height.px]="spacer(0.12)"></div>
+
+  <!-- La terminal, incrustada: lista los proyectos sola al aparecer. -->
+  <section
+    class="console"
+    [class.is-compact]="isCompact()"
+    [style.padding-left.px]="sideMargin()"
+    [style.padding-right.px]="sideMargin()"
+    [appRevealOnScroll]="0.25"
+    #consoleReveal="reveal"
+  >
+    <div class="console__copy">
+      <p class="console__eyebrow">{{ i18n.language() === 'es' ? 'Para quien prefiere teclear' : 'For people who prefer typing' }}</p>
+      <h2 class="console__title">{{ i18n.language() === 'es' ? 'Explora todo desde la terminal.' : 'Explore everything from the terminal.' }}</h2>
+      <p class="console__body">
+        {{ i18n.language() === 'es'
+          ? 'Proyectos, stack, experiencia y contacto, con los mismos datos que el resto del sitio. Haz clic en un proyecto o escribe un comando.'
+          : 'Projects, stack, experience and contact, from the same data as the rest of the site. Click a project or type a command.' }}
+      </p>
+      <div class="console__keys">
+        <span><kbd>`</kbd> {{ i18n.language() === 'es' ? 'abre la terminal en cualquier página' : 'opens the terminal on any page' }}</span>
+        <span><kbd>⌘</kbd><kbd>K</kbd> {{ i18n.language() === 'es' ? 'búsqueda rápida' : 'quick search' }}</span>
+        <span><kbd>Tab</kbd> {{ i18n.language() === 'es' ? 'autocompleta' : 'autocompletes' }}</span>
+      </div>
+    </div>
+    <app-terminal class="console__term" [inline]="true" [play]="consoleReveal.visible()" />
   </section>
 
   <div class="spacer" [style.height.px]="spacer(0.15)"></div>

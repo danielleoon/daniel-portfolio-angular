@@ -10,9 +10,10 @@ import { LanguageCode, NavItem } from '../../../domain/entities';
 import { GetMenuItemsUseCase, DownloadResumeUseCase } from '../../../domain/usecases';
 import { ViewportService } from '../../../core/layout/viewport.service';
 import { LanguageStore } from '../../state/language.store';
+import { ThemeToggleComponent } from '../../shared/interactive/theme-toggle.component';
 import { AppLogoComponent } from '../../shared/components/app-logo/app-logo.component';
 import { NavItemComponent } from '../../shared/components/nav-item/nav-item.component';
-import { OutlineButtonComponent } from '../../shared/components/outline-button/outline-button.component';
+import { MagneticDirective } from '../../shared/directives/pointer-effects.directive';
 import { SlideBoxTextComponent } from '../../shared/components/slide-box-text/slide-box-text.component';
 
 /**
@@ -24,9 +25,10 @@ import { SlideBoxTextComponent } from '../../shared/components/slide-box-text/sl
 @Component({
   selector: 'app-nav-bar',
   imports: [
+    ThemeToggleComponent,
     AppLogoComponent,
     NavItemComponent,
-    OutlineButtonComponent,
+    MagneticDirective,
     SlideBoxTextComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,9 +40,9 @@ export class NavBarComponent {
   readonly selectedRouteTitle = input('');
   readonly hasSideTitle = input(true);
   readonly play = input(false);
-  readonly titleColor = input('#757575');
-  readonly selectedTitleColor = input('#2e2e2e');
-  readonly appLogoColor = input('#2e2e2e');
+  readonly titleColor = input('var(--c-grey-600)');
+  readonly selectedTitleColor = input('var(--c-letter)');
+  readonly appLogoColor = input('var(--c-letter)');
 
   readonly navigate = output<string>();
   readonly menuTap = output<void>();

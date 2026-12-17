@@ -32,9 +32,9 @@ export class OutlineButtonComponent {
   readonly height = input(44);
   /** Color del relleno en reposo. */
   readonly buttonColor = input('#ffffff');
-  readonly borderColor = input('#2e2e2e');
+  readonly borderColor = input('var(--c-letter)');
   /** Color que queda visible al hacer hover. */
-  readonly onHoverColor = input('#2e2e2e');
+  readonly onHoverColor = input('var(--c-letter)');
 
   readonly pressed = output<void>();
 

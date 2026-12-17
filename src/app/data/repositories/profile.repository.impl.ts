@@ -33,8 +33,8 @@ export class ProfileRepositoryImpl extends ProfileRepository {
     return ProfileDataSource.technologyGroups(language);
   }
 
-  getResume(): { path: string; fileName: string } {
-    return ProfileDataSource.resume();
+  getResume(language: LanguageCode): { path: string; fileName: string } {
+    return ProfileDataSource.resume(language);
   }
 
   getPrivacyPolicy(language: LanguageCode): readonly LegalSection[] {

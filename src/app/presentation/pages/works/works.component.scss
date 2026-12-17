@@ -17,3 +17,79 @@
   left: 0;
   width: 100%;
 }
+
+// Filtros del catálogo.
+.filters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 48px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 500ms ease 200ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+
+  &.is-on {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid rgb(var(--ink) / 0.16);
+  border-radius: 100px;
+  background: rgb(var(--paper) / 0.92);
+  color: var(--c-letter);
+  font: 500 15px/1 'VisueltPro', sans-serif;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, transform 250ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgb(var(--ink) / 0.4);
+  }
+
+  &.is-active {
+    background: var(--c-letter);
+    border-color: var(--c-letter);
+    color: var(--c-white);
+  }
+}
+
+.filter__count {
+  min-width: 22px;
+  padding: 4px 6px;
+  border-radius: 100px;
+  background: rgb(var(--ink) / 0.08);
+  font-size: 11px;
+  text-align: center;
+
+  .is-active & {
+    background: rgb(var(--paper) / 0.18);
+  }
+}
+
+// Al filtrar, las tarjetas se reacomodan y las nuevas entran desde abajo.
+app-project-item-lg {
+  transition: top 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enter {
+  animation: card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.projects--overlapped {
+  transition: height 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}

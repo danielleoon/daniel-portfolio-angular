@@ -42,7 +42,7 @@ const TOTAL = PHASE_SCALE + PHASE_LINE + PHASE_REVEAL + PHASE_PANELS;
       <app-tinted-icon
         class="logo"
         [src]="logoSrc"
-        [color]="'#2e2e2e'"
+        [color]="'var(--c-letter)'"
         [width]="100"
         [height]="100"
       />

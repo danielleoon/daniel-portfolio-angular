@@ -23,7 +23,7 @@
 
 .box--visible {
   inset: 2px;
-  background-color: var(--box-color, #2e2e2e);
+  background-color: var(--box-color, var(--c-letter));
 }
 
 .box--cover {

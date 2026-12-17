@@ -19,7 +19,7 @@
 {
   @font-face {
     font-family: 'VisueltPro';
-    src: url('../../../assets/fonts/visuelt/VisueltPro-#{$name}.ttf') format('truetype');
+    src: url('../../../assets/fonts/visuelt/VisueltPro-#{$name}.woff2') format('woff2');
     font-weight: $weight;
     font-style: $style;
     font-display: swap;

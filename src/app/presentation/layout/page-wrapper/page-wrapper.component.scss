@@ -8,3 +8,10 @@
   position: relative;
   z-index: 1;
 }
+
+// Fondo interactivo común: fijo al viewport, detrás del contenido.
+app-dot-field.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}

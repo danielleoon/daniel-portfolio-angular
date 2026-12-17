@@ -4,6 +4,7 @@
     <span class="diagonal diagonal--first"></span>
     <span class="diagonal diagonal--second"></span>
   </div>
+  <app-dot-field class="dot-field" />
 
   <div class="hero__content" [class.is-compact]="isCompact()">
     <div class="about" [style.width.px]="textColumnWidth()">
@@ -41,7 +42,7 @@
             [duration]="196"
             [style.padding.px]="logo.padding"
           >
-            <img [src]="logo.src" [alt]="logo.alt" [style.width.px]="logoWidth()" />
+            <img decoding="async" [src]="logo.src" [alt]="logo.alt" [style.width.px]="logoWidth()" />
           </app-slide-up>
         }
       </div>
@@ -50,15 +51,15 @@
         <p [style.font-size.px]="bodyFontSize()">{{ i18n.translate('DESCRIPTION2') }}</p>
       </app-slide-up>
 
-      <app-slide-up class="about__cta" [play]="play()">
+      <app-slide-up class="about__cta" [play]="play()" appMagnetic>
         <app-bubble-button
           [title]="i18n.translate('SEE_MY_WORKS').toUpperCase()"
           [targetWidth]="200"
           [height]="60"
           [borderRadius]="100"
-          [color]="'#e8e8e8'"
-          [imageColor]="'#2e2e2e'"
-          [titleColor]="'#2e2e2e'"
+          [color]="'var(--c-grey-100)'"
+          [imageColor]="'var(--c-letter)'"
+          [titleColor]="'var(--c-letter)'"
           [titleSize]="ctaFontSize()"
           (tapped)="worksTap.emit()"
         />
@@ -72,7 +73,7 @@
             [hasSlideBoxAnimation]="true"
             [hasOffsetAnimation]="true"
             [underlinedByDefault]="true"
-            [lineColor]="'#2e2e2e'"
+            [lineColor]="'var(--c-letter)'"
             (tapped)="openSocial(social.url)"
           />
           @if (!last) {
@@ -82,8 +83,9 @@
       </div>
     </div>
 
-    <div class="portrait">
+    <div class="portrait" [appTilt]="4">
       <img
+        fetchpriority="high"
         [src]="profileSrc"
         alt="Daniel León"
         [style.width.px]="isCompact() ? null : viewport.width() * 0.33"

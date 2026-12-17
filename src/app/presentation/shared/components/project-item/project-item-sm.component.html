@@ -9,7 +9,7 @@
   ></span>
 
   @if (project().hasCover) {
-    <img
+    <img decoding="async"
       class="cover"
       [src]="project().image"
       [alt]="project().title"
@@ -50,15 +50,15 @@
 <div class="actions">
   <app-bubble-button
     [title]="i18n.translate('VIEW_PROJECT').toUpperCase()"
-    [titleColor]="'#2e2e2e'"
+    [titleColor]="'var(--c-letter)'"
     [titleSize]="14"
     [hovering]="hovered()"
     [startWidth]="buttonStartWidth"
     [height]="buttonStartWidth"
     [targetWidth]="buttonTargetWidth"
     [borderRadius]="100"
-    [color]="'#e8e8e8'"
-    [imageColor]="'#2e2e2e'"
+    [color]="'var(--c-grey-100)'"
+    [imageColor]="'var(--c-letter)'"
     (tapped)="opened.emit()"
   />
 </div>
