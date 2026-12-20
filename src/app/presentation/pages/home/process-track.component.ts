@@ -137,7 +137,7 @@ const T = {
     .progress { position: relative; height: 2px; margin-top: 28px; max-width: 420px; border-radius: 2px; background: rgb(var(--ink) / 0.1); overflow: hidden; }
     .progress__fill { position: absolute; inset: 0; background: var(--c-letter); transform-origin: left; transform: scaleX(0); }
     .viewport { margin-top: 48px; }
-    .track { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; will-change: transform; }
+    .track { position: relative; display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; will-change: transform; }
     .process:not(.is-pinned) .track { flex-direction: column; }
     .card {
       flex: none; width: min(440px, 78vw); min-height: 320px; padding: 32px;
@@ -193,7 +193,11 @@ export class ProcessTrackComponent {
 
       // El ancho del recorrido solo cambia con el tamaño: se mide aparte.
       const measure = () => {
-        distance = Math.max(track.scrollWidth - track.clientWidth, 0);
+        // scrollWidth no incluye el padding final en un contenedor flex, así que la
+        // última tarjeta quedaba pegada al borde: se mide su orilla real.
+        const last = track.lastElementChild as HTMLElement | null;
+        const end = last ? last.offsetLeft + last.offsetWidth + this.sideMargin() : track.scrollWidth;
+        distance = Math.max(end - track.clientWidth, 0);
         onScroll();
       };
 
