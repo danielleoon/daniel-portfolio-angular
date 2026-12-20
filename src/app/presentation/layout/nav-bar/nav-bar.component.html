@@ -61,7 +61,7 @@
           [attr.aria-label]="i18n.translate('LANGUAGE_LABEL')"
         >
           @for (option of i18n.options; track option.code) {
-            <option [value]="option.code">{{ option.label }}</option>
+            <option [value]="option.code" [selected]="option.code === i18n.language()">{{ option.label }}</option>
           }
         </select>
         <svg class="language__chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>

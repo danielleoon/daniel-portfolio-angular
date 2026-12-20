@@ -19,7 +19,7 @@ import { LanguageStore } from '../../state/language.store';
 interface Step {
   readonly title: LocalizedText;
   readonly body: LocalizedText;
-  readonly tags: readonly string[];
+  readonly tags: readonly (string | LocalizedText)[];
 }
 
 const STEPS: readonly Step[] = [
@@ -29,7 +29,11 @@ const STEPS: readonly Step[] = [
       en: 'I sit with the people who will use it. Requirements become user flows and acceptance criteria before any code exists.',
       es: 'Me siento con quien lo va a usar. Los requerimientos se vuelven flujos de usuario y criterios de aceptación antes de escribir código.',
     },
-    tags: ['Requirements', 'User flows', 'Scope'],
+    tags: [
+      { en: 'Requirements', es: 'Requerimientos' },
+      { en: 'User flows', es: 'Flujos de usuario' },
+      { en: 'Scope', es: 'Alcance' },
+    ],
   },
   {
     title: { en: 'Design', es: 'Diseñar' },
@@ -37,7 +41,11 @@ const STEPS: readonly Step[] = [
       en: 'Architecture first: domain, data and presentation layers, API contracts and the data model, so the team can build in parallel.',
       es: 'Primero la arquitectura: capas de dominio, datos y presentación, contratos de API y modelo de datos, para que el equipo avance en paralelo.',
     },
-    tags: ['Clean Architecture', 'API contracts', 'Data model'],
+    tags: [
+      'Clean Architecture',
+      { en: 'API contracts', es: 'Contratos de API' },
+      { en: 'Data model', es: 'Modelo de datos' },
+    ],
   },
   {
     title: { en: 'Build', es: 'Construir' },
@@ -45,7 +53,7 @@ const STEPS: readonly Step[] = [
       en: 'Flutter and Angular on the front, TypeScript and serverless AWS behind. Typed end to end and covered by tests where it matters.',
       es: 'Flutter y Angular al frente, TypeScript y AWS serverless detrás. Tipado de punta a punta y con pruebas donde importa.',
     },
-    tags: ['Flutter', 'Angular', 'AWS', 'Tests'],
+    tags: ['Flutter', 'Angular', 'AWS', { en: 'Tests', es: 'Pruebas' }],
   },
   {
     title: { en: 'Ship', es: 'Entregar' },
@@ -61,9 +69,16 @@ const STEPS: readonly Step[] = [
       en: 'I keep more than 20 systems running. Every incident and every request is a chance to simplify a flow for the next person.',
       es: 'Doy mantenimiento a más de 20 sistemas. Cada incidencia y cada solicitud es una oportunidad de simplificar un flujo para el siguiente.',
     },
-    tags: ['Continuous improvement', 'Lean', 'Maintenance'],
+    tags: [
+      { en: 'Continuous improvement', es: 'Mejora continua' },
+      'Lean',
+      { en: 'Maintenance', es: 'Mantenimiento' },
+    ],
   },
 ];
+
+/** Fracción del recorrido que se queda quieta al inicio y al final. */
+const HOLD = 0.1;
 
 const T = {
   eyebrow: { en: 'How I work', es: 'Cómo trabajo' },
@@ -85,7 +100,7 @@ const T = {
       class="process"
       #section
       [class.is-pinned]="pinned()"
-      [style.height]="pinned() ? steps.length * 70 + 'vh' : null"
+      [style.height]="pinned() ? steps.length * 75 + 'vh' : null"
     >
       <div class="sticky">
         <header class="head" [style.padding-left.px]="sideMargin()" [style.padding-right.px]="sideMargin()">
@@ -101,8 +116,8 @@ const T = {
                 <h3 class="card__title">{{ step.title[lang()] }}</h3>
                 <p class="card__body">{{ step.body[lang()] }}</p>
                 <ul class="card__tags">
-                  @for (tag of step.tags; track tag) {
-                    <li>{{ tag }}</li>
+                  @for (tag of step.tags; track $index) {
+                    <li>{{ label(tag) }}</li>
                   }
                 </ul>
               </li>
@@ -129,15 +144,22 @@ const T = {
       display: flex; flex-direction: column; gap: 16px;
       border: 1px solid rgb(var(--ink) / 0.1); border-radius: 24px;
       background: rgb(var(--paper) / 0.92);
-      opacity: 0.45; transform: scale(0.96);
+      opacity: 0.62; transform: scale(0.97);
       transition: opacity 500ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1), border-color 400ms ease, box-shadow 500ms ease;
     }
     .process:not(.is-pinned) .card { width: auto; min-height: 0; opacity: 1; transform: none; }
-    .card.is-active { opacity: 1; transform: none; border-color: rgb(var(--ink) / 0.3); box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.45); }
+    .card.is-active { opacity: 1; transform: none; border-color: rgb(var(--ink) / 0.3); background: rgb(var(--paper)); box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.45); }
     .card__index { font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--c-grey-500); }
     .card__title { margin: 0; font: 700 34px/1.1 'VisueltPro', sans-serif; letter-spacing: -0.02em; color: var(--c-letter); }
     .card__body { margin: 0; font: 300 17px/1.7 'VisueltPro', sans-serif; color: var(--c-grey-750); }
     .card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; padding: 0; list-style: none; }
+    @media (max-height: 820px) {
+      .is-pinned .viewport { margin-top: 28px; }
+      .is-pinned .card { min-height: 0; padding: 26px; gap: 12px; }
+      .is-pinned .card__title { font-size: 28px; }
+      .is-pinned .card__body { font-size: 15px; line-height: 1.6; }
+      .is-pinned .progress { margin-top: 20px; }
+    }
     .card__tags li { padding: 7px 12px; border-radius: 100px; border: 1px solid rgb(var(--ink) / 0.12); font: 400 13px/1 'VisueltPro', sans-serif; color: var(--c-grey-700); }
   `,
 })
@@ -171,7 +193,7 @@ export class ProcessTrackComponent {
 
       // El ancho del recorrido solo cambia con el tamaño: se mide aparte.
       const measure = () => {
-        distance = Math.max(track.scrollWidth - window.innerWidth, 0);
+        distance = Math.max(track.scrollWidth - track.clientWidth, 0);
         onScroll();
       };
 
@@ -186,7 +208,10 @@ export class ProcessTrackComponent {
         }
         const rect = section.getBoundingClientRect();
         const travel = rect.height - window.innerHeight;
-        const progress = Math.min(Math.max(-rect.top / Math.max(travel, 1), 0), 1);
+        const raw = -rect.top / Math.max(travel, 1);
+        // Primero y último 10 % del scroll sin mover: la primera tarjeta se
+        // lee antes de arrancar y la última se queda quieta antes de soltar.
+        const progress = Math.min(Math.max((raw - HOLD) / (1 - HOLD * 2), 0), 1);
         track.style.transform = `translate3d(${-progress * distance}px, 0, 0)`;
         fill.style.transform = `scaleX(${progress})`;
         const active = Math.min(Math.round(progress * (STEPS.length - 1)), STEPS.length - 1);
@@ -228,6 +253,10 @@ export class ProcessTrackComponent {
         window.removeEventListener('resize', measure);
       });
     });
+  }
+
+  protected label(tag: string | LocalizedText): string {
+    return typeof tag === 'string' ? tag : tag[this.lang()];
   }
 
   protected t(key: keyof typeof T): string {

@@ -31,6 +31,8 @@ const TARGET_WIDTH_OF_BUTTON_MD = 160;
   host: {
     '(mouseenter)': 'hovered.set(true)',
     '(mouseleave)': 'hovered.set(false)',
+    // Toda la tarjeta abre el proyecto; el clic del botón sube hasta aquí.
+    '(click)': 'opened.emit()',
     '[class.is-hovered]': 'hovered()',
     '[style.height.px]': 'itemHeight()',
   },

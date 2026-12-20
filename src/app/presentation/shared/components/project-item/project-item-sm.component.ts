@@ -23,6 +23,8 @@ const TARGET_WIDTH_SM = 160;
   host: {
     '(mouseenter)': 'hovered.set(true)',
     '(mouseleave)': 'hovered.set(false)',
+    // Toda la tarjeta abre el proyecto; el clic del botón sube hasta aquí.
+    '(click)': 'opened.emit()',
     '[class.is-hovered]': 'hovered()',
   },
   templateUrl: './project-item-sm.component.html',

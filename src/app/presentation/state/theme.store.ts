@@ -7,7 +7,7 @@ const STORAGE_KEY = 'theme';
 /**
  * Tema claro u oscuro.
  *
- * Si el visitante ya eligió uno se respeta; si no, se sigue al sistema. El
+ * Si el visitante ya eligió uno se respeta; si no, empieza en claro. El
  * script en línea de `index.html` aplica la clase antes del primer pintado para
  * que no haya destello; este store solo la mantiene sincronizada.
  */
@@ -45,9 +45,9 @@ function readInitial(): Theme {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
-    // Ignorar: se cae al sistema.
+    // Ignorar: se queda en claro.
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 }
 
 let switchTimer: ReturnType<typeof setTimeout> | undefined;
