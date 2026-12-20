@@ -119,6 +119,12 @@ export const AssetPath = {
 
   // AutoCare (Voltra)
   autocareCover: `${PROJECTS_DIR}/autocare/autocare_cover.webp`,
+  // SGR · portal de administradores de edificios (Lulunet). Capturas con datos ficticios.
+  sgrCover: `${PROJECTS_DIR}/sgr/sgr_cover.webp`,
+  sgrHero: `${PROJECTS_DIR}/sgr/sgr_hero.webp`,
+  sgr1: `${PROJECTS_DIR}/sgr/sgr_1.webp`,
+  sgr2: `${PROJECTS_DIR}/sgr/sgr_2.webp`,
+  sgr3: `${PROJECTS_DIR}/sgr/sgr_3.webp`,
   autocare1: `${PROJECTS_DIR}/autocare/autocare_1.webp`,
   autocare2: `${PROJECTS_DIR}/autocare/autocare_2.webp`,
   autocare3: `${PROJECTS_DIR}/autocare/autocare_3.webp`,

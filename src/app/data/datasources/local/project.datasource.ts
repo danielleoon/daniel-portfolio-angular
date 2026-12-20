@@ -487,6 +487,50 @@ const AUTOCARE: ProjectSeed = {
   technologyUsed: 'Flutter · BLoC · Node.js · TypeScript · Express · Prisma · MySQL · OpenAI / Anthropic / Gemini · Docker',
 };
 
+const LULUNET_SGR: ProjectSeed = {
+  id: 'lulunet-sgr',
+  title: 'Lulunet SGR',
+  subtitle: {
+    en: 'The internet of an entire building, managed from one panel.',
+    es: 'El internet de todo un edificio, administrado desde un panel.',
+  },
+  platform: 'Web · Angular',
+  category: { en: 'Admin portal · Telecom', es: 'Portal de administración · Telecom' },
+  designer: 'Daniel León',
+  primaryColor: '#0C0D0B',
+  navTitleColor: '#0C0D0B',
+  navSelectedTitleColor: '#7A8700',
+  appLogoColor: '#0C0D0B',
+  image: AssetPath.sgrCover,
+  coverUrl: AssetPath.sgrHero,
+  projectAssets: [AssetPath.sgr1, AssetPath.sgr2, AssetPath.sgr3],
+  portfolioDescription: {
+    en: 'Admin portal for buildings served by Lulunet: the building manager activates, recharges and deactivates the internet of each apartment, follows the network status and opens support tickets, all from one place.',
+    es: 'Portal para los administradores de edificios con servicio Lulunet: activan, recargan y desactivan el internet de cada departamento, siguen el estado de la red y levantan tickets de soporte, todo desde un solo lugar.',
+  },
+  problem: {
+    en: 'In apartment buildings and short-stay developments the internet of each unit is turned on and off as tenants come and go. Every change depended on asking Lulunet, and the manager had no view of which units were active, which were about to expire or which equipment was offline.',
+    es: 'En edificios y desarrollos de estancias cortas el internet de cada departamento se enciende y se apaga según entran y salen los inquilinos. Cada cambio dependía de pedírselo a Lulunet, y el administrador no veía qué departamentos estaban activos, cuáles estaban por vencer ni qué equipo estaba desconectado.',
+  },
+  impact: [
+    { en: 'The building manager activates, recharges or deactivates a unit on their own, with the package and duration of their choice.', es: 'El administrador activa, recarga o desactiva un departamento por su cuenta, con el paquete y la duración que elija.' },
+    { en: 'Dashboard with active, expired and deactivated units, ONTs online, 7-day activity and live uptime per contract.', es: 'Tablero con departamentos activos, vencidos y desactivados, ONTs en línea, actividad de 7 días y tiempo activo en vivo por contrato.' },
+    { en: 'Every action is logged with user, date, result and technical detail, so any change can be audited.', es: 'Cada acción queda registrada con usuario, fecha, resultado y detalle técnico, así que cualquier cambio se puede auditar.' },
+    { en: 'Support tickets opened from the affected unit, with real-time chat with the Lulunet team.', es: 'Tickets de soporte levantados desde el departamento afectado, con chat en tiempo real con el equipo de Lulunet.' },
+  ],
+  architecture: {
+    en: 'Angular SPA with Bootstrap and a dark theme, on Lulunet\'s serverless backend (AWS) with MongoDB. One screen brings together three systems: the admin API (authentication, tenants and contracts), NetSuite for customers and services, and the network CMS that reports the state of each ONT and OLT on the GPON network.',
+    es: 'SPA en Angular con Bootstrap y tema oscuro, sobre el backend serverless de Lulunet (AWS) con MongoDB. Una sola pantalla reúne tres sistemas: la API de administración (autenticación, cuentas y contratos), NetSuite para clientes y servicios, y el CMS de red que reporta el estado de cada ONT y OLT de la red GPON.',
+  },
+  highlights: [
+    { en: 'Roles per user: a read-only role can consult units, log and tickets without changing anything.', es: 'Roles por usuario: el rol de consulta ve departamentos, bitácora y tickets sin poder modificar nada.' },
+    { en: 'Search by unit, NetSuite account or ONT serial, and filters by status, including units expiring within 48 hours.', es: 'Búsqueda por departamento, cuenta de NetSuite o serie de ONT, y filtros por estado, incluidos los que vencen en 48 horas.' },
+    { en: 'Failures from external systems are shown in the log instead of being hidden, so support knows exactly what to retry.', es: 'Las fallas de los sistemas externos se muestran en la bitácora en lugar de ocultarse, para que soporte sepa exactamente qué reintentar.' },
+  ],
+  isLive: true,
+  technologyUsed: 'Angular · TypeScript · Bootstrap · AWS · MongoDB · NetSuite · GPON / CMS',
+};
+
 /**
  * Catálogo completo.
  *
@@ -497,6 +541,7 @@ const AUTOCARE: ProjectSeed = {
 const ALL_PROJECT_SEEDS: readonly ProjectSeed[] = [
   REFAC,
   ARSE_POLIZAS_JURIDICAS,
+  LULUNET_SGR,
   AUTOCARE,
   BOSCH_INV,
   BOSCH_SS,
@@ -511,6 +556,7 @@ const ALL_PROJECT_SEEDS: readonly ProjectSeed[] = [
 const RECENT_WORK_SEEDS: readonly ProjectSeed[] = [
   REFAC,
   ARSE_POLIZAS_JURIDICAS,
+  LULUNET_SGR,
   AUTOCARE,
   BOSCH_INV,
   BOSCH_SS,
