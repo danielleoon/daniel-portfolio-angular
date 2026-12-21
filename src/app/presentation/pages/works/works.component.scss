@@ -6,29 +6,15 @@
   width: 100%;
 }
 
-// Las tarjetas se solapan: cada una avanza solo el 75 % de su propia altura.
-.projects--overlapped {
-  position: relative;
-  width: 100%;
-}
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-.projects--overlapped app-project-item-lg {
-  position: absolute;
-  left: 0;
-  width: 100%;
-}
-
-// Filtros del catálogo.
-.filters {
+.works {
   position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 48px;
+  z-index: 1;
+  padding: 0 var(--pad-r, 6vw) 0 var(--pad-l, 6vw);
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 500ms ease 200ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  transform: translateY(18px);
+  transition: opacity 600ms ease 150ms, transform 700ms $ease 150ms;
 
   &.is-on {
     opacity: 1;
@@ -36,14 +22,102 @@
   }
 }
 
+// Encabezado con cifras.
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  margin: 0;
+  font: 600 12px/1 'VisueltPro', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--c-grey-500);
+}
+
+.intro__title {
+  margin: 16px 0 0;
+  font: 700 clamp(32px, 4.2vw, 60px)/1.05 'VisueltPro', sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--c-letter);
+}
+
+.intro__lead {
+  margin: 20px 0 0;
+  max-width: 560px;
+  font: 300 18px/1.65 'VisueltPro', sans-serif;
+  color: var(--c-grey-750);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid rgb(var(--ink) / 0.12);
+}
+
+.stat {
+  padding: 22px 0 18px;
+  border-bottom: 1px solid rgb(var(--ink) / 0.12);
+
+  &:nth-child(odd) {
+    padding-right: 20px;
+    border-right: 1px solid rgb(var(--ink) / 0.12);
+  }
+
+  &:nth-child(even) {
+    padding-left: 24px;
+  }
+
+  dt {
+    font: 700 clamp(34px, 3.4vw, 48px)/1 'VisueltPro', sans-serif;
+    letter-spacing: -0.03em;
+    color: var(--c-letter);
+  }
+
+  dd {
+    margin: 8px 0 0;
+    font: 400 14px/1.35 'VisueltPro', sans-serif;
+    color: var(--c-grey-500);
+  }
+}
+
+// Barra de filtros: se queda bajo la navegación mientras se recorre la galería.
+.toolbar {
+  position: sticky;
+  top: 100px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 -14px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c-primary) 86%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .filter {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 18px;
+  height: 42px;
+  padding: 0 18px;
   border: 1px solid rgb(var(--ink) / 0.16);
   border-radius: 100px;
-  background: rgb(var(--paper) / 0.92);
+  background: rgb(var(--paper));
   color: var(--c-letter);
   font: 500 15px/1 'VisueltPro', sans-serif;
   cursor: pointer;
@@ -74,22 +148,385 @@
   }
 }
 
-// Al filtrar, las tarjetas se reacomodan y las nuevas entran desde abajo.
-app-project-item-lg {
-  transition: top 650ms cubic-bezier(0.22, 1, 0.36, 1);
+.filter__x {
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.7;
 }
 
-.enter {
-  animation: card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  width: min(320px, 100%);
+  padding: 0 16px;
+  border: 1px solid rgb(var(--ink) / 0.16);
+  border-radius: 100px;
+  background: rgb(var(--paper));
+  transition: border-color 250ms ease, box-shadow 250ms ease;
 
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
+  &:focus-within {
+    border-color: rgb(var(--ink) / 0.5);
+    box-shadow: 0 0 0 4px rgb(var(--ink) / 0.06);
+  }
+
+  svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: var(--c-grey-500);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--c-letter);
+    font: 400 15px/1 'VisueltPro', sans-serif;
+
+    &::placeholder {
+      color: var(--c-grey-500);
+    }
   }
 }
 
-.projects--overlapped {
-  transition: height 650ms cubic-bezier(0.22, 1, 0.36, 1);
+.results {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 22px;
+  font: 400 14px/1 'VisueltPro', sans-serif;
+  color: var(--c-grey-500);
+
+  b {
+    color: var(--c-letter);
+    font-weight: 600;
+  }
+}
+
+.results__clear {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-letter);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+// Galería: dos columnas; cada tercera tarjeta es destacada y horizontal.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(var(--ink) / 0.1);
+  border-radius: 28px;
+  background: rgb(var(--paper));
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 700ms ease,
+    transform 800ms $ease,
+    border-color 300ms ease,
+    box-shadow 500ms ease;
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  &:hover {
+    border-color: rgb(var(--ink) / 0.28);
+    box-shadow: 0 50px 90px -60px rgb(0 0 0 / 0.5);
+  }
+
+  &:focus-within {
+    border-color: rgb(var(--ink) / 0.4);
+  }
+}
+
+.card--feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+
+  .body {
+    justify-content: center;
+    padding: 40px 44px;
+  }
+
+  .title {
+    font-size: clamp(30px, 2.8vw, 44px);
+  }
+
+  .desc {
+    -webkit-line-clamp: 4;
+    font-size: 17px;
+  }
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--tone, #2e2e2e);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.01);
+    transition: transform 900ms $ease;
+  }
+
+  .card:hover & img {
+    transform: scale(1.06);
+  }
+}
+
+.media__index {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  padding: 6px 10px;
+  border-radius: 100px;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  backdrop-filter: blur(6px);
+}
+
+.badge {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  background: rgb(255 255 255 / 0.92);
+  color: #1d1d1d;
+  font: 600 12px/1 'VisueltPro', sans-serif;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9a9a9a;
+  }
+
+  &--live::before {
+    background: #2fbf71;
+    box-shadow: 0 0 0 4px rgb(47 191 113 / 0.18);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  &--store::before {
+    background: #2e2e2e;
+  }
+
+  &--dev::before {
+    background: #e0a23b;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgb(47 191 113 / 0);
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 28px 26px;
+}
+
+.meta {
+  margin: 0;
+  font: 500 12px/1.3 'VisueltPro', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--c-grey-500);
+
+  span {
+    margin: 0 4px;
+  }
+}
+
+.title {
+  margin: 0;
+  font: 700 clamp(24px, 2.2vw, 34px)/1.1 'VisueltPro', sans-serif;
+  letter-spacing: -0.02em;
+
+  a {
+    color: var(--c-letter);
+    text-decoration: none;
+  }
+}
+
+.desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: 300 16px/1.6 'VisueltPro', sans-serif;
+  color: var(--c-grey-750);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+
+  button,
+  .stack__more {
+    display: inline-block;
+    padding: 7px 11px;
+    border: 1px solid rgb(var(--ink) / 0.12);
+    border-radius: 100px;
+    background: transparent;
+    color: var(--c-grey-700);
+    font: 400 12.5px/1 'VisueltPro', sans-serif;
+  }
+
+  button {
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+
+    &:hover {
+      border-color: rgb(var(--ink) / 0.4);
+      color: var(--c-letter);
+    }
+
+    &.is-active {
+      background: var(--c-letter);
+      border-color: var(--c-letter);
+      color: var(--c-white);
+    }
+  }
+
+  .stack__more {
+    border-style: dashed;
+  }
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  font: 600 13px/1 'VisueltPro', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--c-letter);
+
+  i {
+    font-style: normal;
+    transition: transform 400ms $ease;
+  }
+
+  .card:hover & i {
+    transform: translateX(6px);
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 60px 0;
+
+  p {
+    margin: 0;
+    font: 500 22px/1.3 'VisueltPro', sans-serif;
+    color: var(--c-letter);
+  }
+}
+
+// Al filtrar, las tarjetas viajan a su nuevo lugar (View Transitions API).
+::view-transition-group(*) {
+  animation-duration: 550ms;
+  animation-timing-function: $ease;
+}
+
+// Tablet: la destacada pasa a vertical.
+@media (max-width: 1100px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .card--feature {
+    display: flex;
+
+    .body {
+      padding: 28px;
+    }
+  }
+}
+
+// Móvil: una columna; la barra deja de ser fija para no tapar la pantalla.
+@media (max-width: 720px) {
+  .toolbar {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -6vw;
+    padding: 2px 6vw;
+    scrollbar-width: none;
+  }
+
+  .filter {
+    flex: none;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .grid {
+    gap: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .body {
+    padding: 22px;
+  }
 }

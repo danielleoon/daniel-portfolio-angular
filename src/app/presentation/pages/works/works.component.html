@@ -7,56 +7,112 @@
   <app-page-header [heading]="i18n.translate('WORKS')" [play]="entered()" />
 
   <div
-    class="filters"
-    role="tablist"
+    class="works"
     [class.is-on]="entered()"
-    [style.padding-left.px]="metrics.paddingLeft()"
-    [style.padding-right.px]="metrics.paddingRight()"
+    [style.--pad-l.px]="metrics.paddingLeft()"
+    [style.--pad-r.px]="metrics.paddingRight()"
   >
-    @for (item of filters(); track item.id) {
-      <button
-        type="button"
-        role="tab"
-        class="filter"
-        [class.is-active]="filter() === item.id"
-        [attr.aria-selected]="filter() === item.id"
-        (click)="filter.set(item.id)"
-      >
-        {{ item.label }}<span class="filter__count">{{ item.count }}</span>
-      </button>
-    }
-  </div>
+    <section class="intro">
+      <div class="intro__copy">
+        <p class="eyebrow">{{ t('eyebrow') }}</p>
+        <h2 class="intro__title">{{ t('title') }}</h2>
+        <p class="intro__lead">{{ t('lead') }}</p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>{{ stats().here }}</dt><dd>{{ t('here') }}</dd></div>
+        <div class="stat"><dt>10+</dt><dd>{{ t('own') }}</dd></div>
+        <div class="stat"><dt>20+</dt><dd>{{ t('maintained') }}</dd></div>
+        <div class="stat"><dt>{{ stats().shipped }}</dt><dd>{{ t('shipped') }}</dd></div>
+      </dl>
+    </section>
 
-  @if (isCompact()) {
-    <div class="projects projects--stacked">
-      @for (project of projects(); track project.routeId; let i = $index) {
-        <app-project-item-sm
-          class="enter"
-          [attr.data-cursor]="cursorLabel()"
-          [project]="project"
-          [projectNumber]="projectNumber(i)"
-          (opened)="openProject(project)"
+    <div class="toolbar">
+      <div class="filters" role="tablist">
+        @for (item of filters(); track item.id) {
+          <button
+            type="button"
+            role="tab"
+            class="filter"
+            [class.is-active]="filter() === item.id"
+            [attr.aria-selected]="filter() === item.id"
+            (click)="setFilter(item.id)"
+          >
+            {{ item.label }}<span class="filter__count">{{ item.count }}</span>
+          </button>
+        }
+        @if (tech(); as active) {
+          <button type="button" class="filter filter--tech is-active" (click)="toggleTech(active, $event)">
+            {{ active }}<span class="filter__x" aria-hidden="true">×</span>
+          </button>
+        }
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input
+          type="search"
+          [value]="query()"
+          (input)="onSearch($event)"
+          [placeholder]="t('search')"
+          [attr.aria-label]="t('search')"
         />
-        <div class="spacer" [style.height.px]="metrics.spacer(0.1)"></div>
+      </label>
+    </div>
+
+    <p class="results" aria-live="polite">
+      <b>{{ projects().length }}</b> {{ t('results') }}
+      @if (isFiltered()) {
+        <button type="button" class="results__clear" (click)="clear()">{{ t('clear') }}</button>
+      }
+    </p>
+
+    <div class="grid">
+      @for (project of projects(); track project.routeId; let i = $index, total = $count) {
+        <article
+          class="card"
+          appSpotlight
+          [appRevealOnScroll]="0.12"
+          #reveal="reveal"
+          [class.is-in]="reveal.visible()"
+          [class]="'card card--' + size(i, total)"
+          [style.view-transition-name]="'work-' + project.routeId"
+          [style.--tone]="project.primaryColor"
+          [attr.data-cursor]="i18n.language() === 'es' ? 'ver' : 'view'"
+          (click)="openProject(project)"
+        >
+          <div class="media">
+            <img [src]="project.image" [alt]="project.title" loading="lazy" decoding="async" />
+            <span class="media__index">{{ number(i) }}</span>
+            @if (status(project); as s) {
+              <span class="badge" [class]="'badge badge--' + s.tone">{{ s.label }}</span>
+            }
+          </div>
+          <div class="body">
+            <p class="meta">{{ project.category }} <span>·</span> {{ project.platform }}</p>
+            <h3 class="title">
+              <a [href]="'/project-detail/' + project.routeId" (click)="$event.preventDefault()">{{ project.title }}</a>
+            </h3>
+            <p class="desc">{{ project.portfolioDescription }}</p>
+            <ul class="stack">
+              @for (item of stack(project).slice(0, 5); track item) {
+                <li>
+                  <button type="button" [class.is-active]="tech() === item" (click)="toggleTech(item, $event)">{{ item }}</button>
+                </li>
+              }
+              @if (stack(project).length > 5) {
+                <li class="stack__more">+{{ stack(project).length - 5 }}</li>
+              }
+            </ul>
+            <span class="go">{{ t('open') }} <i aria-hidden="true">→</i></span>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty">
+          <p>{{ t('empty') }}</p>
+          <button type="button" class="filter is-active" (click)="clear()">{{ t('clear') }}</button>
+        </div>
       }
     </div>
-  } @else {
-    <div class="projects projects--overlapped" [style.height.px]="stackHeight()">
-      @for (project of projects(); track project.routeId; let i = $index) {
-        <app-project-item-lg
-          class="enter"
-          [attr.data-cursor]="cursorLabel()"
-          [style.top.px]="subHeight() * i"
-          [style.z-index]="stackZIndex(i)"
-          [project]="project"
-          [projectNumber]="projectNumber(i)"
-          [itemHeight]="itemHeight()"
-          [subHeight]="subHeight()"
-          (opened)="openProject(project)"
-        />
-      }
-    </div>
-  }
+  </div>
 
   <div class="spacer" [style.height.px]="metrics.spacer(0.25)"></div>
 
